@@ -166,6 +166,62 @@ async function run() {
             httpStatus: response ? response.status() : null,
             ...measured,
           });
+          // Desktop A/B control: repeat the learning article without the legacy navigation script.
+          // This is read-only and isolates whether late navigation initialization contributes to CLS.
+          if (target.name === "desktop" && route === "/articles/what-is-learning-in-psychology/") {
+            const control = await context.newPage();
+            await control.addInitScript(() => {
+              window.__odLayoutShifts = [];
+              try {
+                new PerformanceObserver((list) => {
+                  for (const entry of list.getEntries()) {
+                    window.__odLayoutShifts.push({
+                      value: entry.value,
+                      hadRecentInput: entry.hadRecentInput,
+                      startTime: entry.startTime,
+                      sources: (entry.sources || []).map(source => ({
+                        node: source.node ? {
+                          selector: source.node.tagName.toLowerCase() + (source.node.className && typeof source.node.className === "string" ? "." + source.node.className.trim().split(/\\s+/).join(".") : ""),
+                          tag: source.node.tagName,
+                          className: typeof source.node.className === "string" ? source.node.className : ""
+                        } : null,
+                        previousRect: source.previousRect ? {x:source.previousRect.x,y:source.previousRect.y,width:source.previousRect.width,height:source.previousRect.height} : null,
+                        currentRect: source.currentRect ? {x:source.currentRect.x,y:source.currentRect.y,width:source.currentRect.width,height:source.currentRect.height} : null
+                      }))
+                    });
+                  }
+                }).observe({type:"layout-shift",buffered:true});
+              } catch (error) { window.__odLayoutShiftObserverError = String(error); }
+            });
+            await control.route("**/mobile-navigation.js*", routeRequest => routeRequest.abort());
+            let controlStatus = null;
+            try {
+              const controlResponse = await control.goto(new URL(route, BASE).href, {waitUntil:"load",timeout:45000});
+              controlStatus = controlResponse ? controlResponse.status() : null;
+              await control.evaluate(async () => {
+                await Promise.race([document.fonts.ready,new Promise(resolve=>setTimeout(resolve,5000))]);
+                await Promise.all([...document.images].map(img => img.complete ? Promise.resolve() : new Promise(resolve => {
+                  img.addEventListener("load",resolve,{once:true}); img.addEventListener("error",resolve,{once:true}); setTimeout(resolve,5000);
+                })));
+              });
+              await control.waitForTimeout(2500);
+              const controlMeasured = await control.evaluate(() => {
+                const entries = window.__odLayoutShifts || [];
+                const header = document.querySelector(".site-header");
+                const rect = header ? header.getBoundingClientRect() : null;
+                return {
+                  title:document.title,
+                  viewport:{width:innerWidth,height:innerHeight},
+                  cls:entries.filter(e=>!e.hadRecentInput).reduce((sum,e)=>sum+e.value,0),
+                  layoutShiftCount:entries.length,
+                  shifts:entries,
+                  header:header && rect ? {top:rect.top,height:rect.height,display:getComputedStyle(header).display,minHeight:getComputedStyle(header).minHeight}:null,
+                  navigationScriptBlocked:true
+                };
+              });
+              report.results.push({device:"desktop-control",route,httpStatus:controlStatus,...controlMeasured});
+            } finally { await control.close(); }
+          }
         } catch (error) {
           navigationError = String(error);
           report.results.push({ device: target.name, route, navigationError });
