@@ -32,23 +32,23 @@ jobs:
         id: cloudflare-production
         shell: bash
         env:
-          CLOUDFLARE_API_TOKEN: \${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: \${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           set -euo pipefail
           response="$(curl --fail-with-body --silent --show-error \
-            "https://api.cloudflare.com/client/v4/accounts/\${CLOUDFLARE_ACCOUNT_ID}/pages/projects/obaid-doctrine" \
-            --header "Authorization: Bearer \${CLOUDFLARE_API_TOKEN}" \
+            "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/pages/projects/obaid-doctrine" \
+            --header "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
             --header "Content-Type: application/json")"
           production_branch="$(printf '%s' "$response" | jq -er 'select(.success == true) | .result.production_branch | select(type == "string" and length > 0)')"
-          echo "Cloudflare Pages production branch: \${production_branch}"
-          echo "CLOUDFLARE_PRODUCTION_BRANCH=\${production_branch}" >> "$GITHUB_ENV"
+          echo "Cloudflare Pages production branch: ${production_branch}"
+          echo "CLOUDFLARE_PRODUCTION_BRANCH=${production_branch}" >> "$GITHUB_ENV"
 
       - name: Deploy to the configured production branch
         shell: bash
         env:
-          CLOUDFLARE_API_TOKEN: \${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: \${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           set -euo pipefail
           npx wrangler pages deploy . \
@@ -68,7 +68,7 @@ jobs:
       - name: Checkout the exact PR commit
         uses: actions/checkout@v6
         with:
-          ref: \${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.event.pull_request.head.sha }}
 
       - name: Inject consent-managed GA4 across all HTML routes
         run: python3 scripts/inject-consent-layer.py
@@ -78,23 +78,23 @@ jobs:
 
       - name: Deploy isolated preview branch
         env:
-          CLOUDFLARE_API_TOKEN: \${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: \${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          PR_NUMBER: \${{ github.event.pull_request.number }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
           set -euo pipefail
           test -n "$CLOUDFLARE_API_TOKEN" || { echo "::error::CLOUDFLARE_API_TOKEN repository secret is missing"; exit 1; }
           test -n "$CLOUDFLARE_ACCOUNT_ID" || { echo "::error::CLOUDFLARE_ACCOUNT_ID repository secret is missing"; exit 1; }
-          preview_branch="pr-\${PR_NUMBER}-preview"
+          preview_branch="pr-${PR_NUMBER}-preview"
           npx --yes wrangler@4 pages deploy . --project-name=obaid-doctrine --branch "$preview_branch"
 
       - name: Verify isolated preview responds with HTML
         env:
-          PR_NUMBER: \${{ github.event.pull_request.number }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
           set -euo pipefail
-          preview_branch="pr-\${PR_NUMBER}-preview"
-          preview_url="https://\${preview_branch}.obaid-doctrine.pages.dev/"
+          preview_branch="pr-${PR_NUMBER}-preview"
+          preview_url="https://${preview_branch}.obaid-doctrine.pages.dev/"
           for i in {1..18}; do
             status="$(curl --silent --output /tmp/preview.html --write-out '%{http_code}' "$preview_url" || true)"
             if [ "$status" = "200" ] && grep -qi '<html' /tmp/preview.html; then
