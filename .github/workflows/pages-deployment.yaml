@@ -63,13 +63,13 @@ jobs:
             "https://www.obaiddoctrine.com/privacy-policy/"
             "https://www.obaiddoctrine.com/cookie-policy/"
             "https://www.obaiddoctrine.com/ur/articles/read-psychology-claim-online/"
-            "https://main.obaid-doctrine.pages.dev/"
+            "https://obaid-doctrine.pages.dev/"
           )
           mkdir -p /tmp/od-live-check
           for i in {1..12}; do
             ok=true
             for index in "${!urls[@]}"; do
-              if ! curl --fail --silent --show-error --location \
+              if ! curl --connect-timeout 5 --max-time 20 --fail --silent --show-error --location \
                 --header "Cache-Control: no-cache" \
                 --header "Pragma: no-cache" \
                 "${urls[$index]}?__od_deploy=${GITHUB_SHA}" \
