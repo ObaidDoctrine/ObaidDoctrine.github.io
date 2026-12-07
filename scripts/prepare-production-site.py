@@ -103,9 +103,9 @@ for path in files:
                 content,
                 flags=re.I,
             )
-        if not og_match:
-            raise SystemExit(f"ERROR: missing og:image for article {relative}")
-        og_image = og_match.group(1)
+        # Do not fail the entire production deployment when an article has no
+        # Open Graph image. Add schema image only when a real page image exists.
+        og_image = og_match.group(1) if og_match else None
         schema_re = re.compile(
             r'(<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>)([\s\S]*?)(</script>)',
             flags=re.I,
@@ -121,7 +121,7 @@ for path in files:
                 article_found = True
                 if data.get("inLanguage") != language:
                     data["inLanguage"] = language
-                if not data.get("image"):
+                if not data.get("image") and og_image:
                     data["image"] = og_image
                 replacement = match.group(1) + json.dumps(data, ensure_ascii=False) + match.group(3)
                 content = content[:match.start()] + replacement + content[match.end():]
@@ -142,4 +142,4 @@ for path in files:
 
 print(f"Prepared {len(files)} HTML files; modified {changed}.")
 print(f"Verified CMP-first ordering and exactly one GA4 loader/config on all {len(files)} HTML files.")
-print(f"Normalized language and image fields for {article_schemas} article JSON-LD blocks; no publication dates were fabricated.")
+print(f"Normalized language and available image fields for {article_schemas} article JSON-LD blocks; pages without an OG image were not assigned a fabricated image. No publication dates were fabricated.")
