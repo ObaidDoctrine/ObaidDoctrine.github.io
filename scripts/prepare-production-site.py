@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CMP_SRC = "https://b.consentlayer.com/cl_live_bi0hhtz2z8iam0s589grmfkp/banner.js"
 GA_ID = "G-L4T240RQDK"
 CMP_TAG = f'<script src="{CMP_SRC}"></script>'
-GA_LOADER = f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>'
+GA_LOADER = f'<script type="text/plain" data-cl-category="statistics" async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>'
 GA_CONFIG = (
     '<script>\n'
     'window.dataLayer = window.dataLayer || [];\n'
@@ -80,8 +80,29 @@ for path in files:
             raise SystemExit(f"ERROR: GA4 loader insertion failed on {relative}")
         content = content[:loader_match.end()] + "\n" + GA_CONFIG + content[loader_match.end():]
 
+    # Static script tags in downloaded HTML execute before a consent manager can
+    # intercept dynamically-created scripts. Mark both the loader and inline
+    # config as statistics scripts so ConsentLayer activates them only after opt-in.
+    content = loader_re.sub(lambda _: GA_LOADER, content)
+    script_tag_re = re.compile(r'(<script\b[^>]*>)([\s\S]*?)(</script>)', flags=re.I)
+    def gate_ga_config(match):
+        opening, body, closing = match.groups()
+        if not config_re.search(body):
+            return match.group(0)
+        opening = re.sub(r'\s+type=["\'][^"\']*["\']', '', opening, flags=re.I)
+        opening = re.sub(r'\s+data-cl-category=["\'][^"\']*["\']', '', opening, flags=re.I)
+        opening = opening[:-1] + ' type="text/plain" data-cl-category="statistics">'
+        return opening + body + closing
+    content = script_tag_re.sub(gate_ga_config, content)
+
     if len(list(loader_re.finditer(content))) != 1 or len(list(config_re.finditer(content))) != 1:
         raise SystemExit(f"ERROR: GA4 coverage check failed on {relative}")
+    loader_tag = loader_re.search(content).group(0)
+    config_tag = next((m for m in script_tag_re.finditer(content) if config_re.search(m.group(2))), None)
+    if 'type="text/plain"' not in loader_tag or 'data-cl-category="statistics"' not in loader_tag:
+        raise SystemExit(f"ERROR: GA4 loader is not consent-gated on {relative}")
+    if not config_tag or 'type="text/plain"' not in config_tag.group(1) or 'data-cl-category="statistics"' not in config_tag.group(1):
+        raise SystemExit(f"ERROR: GA4 inline config is not consent-gated on {relative}")
 
     # Complete Article JSON-LD only with facts already present in the page.
     # Article collection hubs (articles/index.html and ur/articles/index.html)

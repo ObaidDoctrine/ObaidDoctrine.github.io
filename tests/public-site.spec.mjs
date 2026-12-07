@@ -76,6 +76,29 @@ test.describe("Public website smoke coverage", () => {
     await expect(page.locator('a[href="/mind-tests/"]:visible').first()).toBeVisible();
   });
 
+  test("GA4 loader and inline config are blocked until statistics consent on representative pages", async ({ page }) => {
+    for (const path of ["/", "/ur/mind-tests/emotional-intelligence/", "/articles/attachment-in-relationships/"]) {
+      await page.goto(path, { waitUntil: "domcontentloaded" });
+      const analytics = await page.evaluate(() => {
+        const loader = document.querySelector('script[src*="googletagmanager.com/gtag/js"]');
+        const configs = [...document.querySelectorAll('script[type="text/plain"][data-cl-category="statistics"]')]
+          .filter(script => script.textContent.includes("gtag('config', 'G-L4T240RQDK')"));
+        return {
+          loaderType: loader?.getAttribute("type") || null,
+          loaderCategory: loader?.getAttribute("data-cl-category") || null,
+          configCount: configs.length,
+          configType: configs[0]?.getAttribute("type") || null,
+          configCategory: configs[0]?.getAttribute("data-cl-category") || null,
+        };
+      });
+      expect(analytics.loaderType, "GA4 loader must be inert on " + path).toBe("text/plain");
+      expect(analytics.loaderCategory).toBe("statistics");
+      expect(analytics.configCount).toBe(1);
+      expect(analytics.configType).toBe("text/plain");
+      expect(analytics.configCategory).toBe("statistics");
+    }
+  });
+
   test("English and Urdu homepage heroes use the orange brand system and correct direction", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     for (const item of [{ path: "/", direction: "ltr" }, { path: "/ur/", direction: "rtl" }]) {
