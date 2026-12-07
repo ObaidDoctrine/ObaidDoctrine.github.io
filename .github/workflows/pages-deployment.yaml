@@ -162,6 +162,31 @@ jobs:
             --project-name=obaid-doctrine \
             --branch "$CLOUDFLARE_PRODUCTION_BRANCH"
 
+      - name: Wait for www custom domain activation
+        shell: bash
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          endpoint="https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/pages/projects/obaid-doctrine/domains"
+          status=""
+          for attempt in {1..36}; do
+            response="$(curl --connect-timeout 5 --max-time 15 --fail-with-body --silent --show-error "$endpoint" \
+              --header "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
+              --header "Content-Type: application/json")"
+            status="$(printf '%s' "$response" | jq -r '.result[]? | select(.name == "www.obaiddoctrine.com") | .status' | head -n 1)"
+            echo "www.obaiddoctrine.com Pages status: ${status:-not-attached} (check ${attempt}/36)"
+            if [ "$status" = "active" ]; then
+              echo "Custom domain is active on Cloudflare Pages."
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::www.obaiddoctrine.com did not become active on Cloudflare Pages within six minutes."
+          printf '%s' "$response" | jq '.result[]? | select(.name == "www.obaiddoctrine.com")'
+          exit 1
+
       - name: Verify consent and analytics on production URLs
         shell: bash
         env:
