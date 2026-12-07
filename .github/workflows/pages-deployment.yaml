@@ -237,6 +237,30 @@ jobs:
                       problems.append("ConsentLayer is not the first <head> script")
               if ga not in html:
                   problems.append("GA4 measurement ID missing")
+              loader_tags = re.findall(
+                  r'<script\b[^>]*src=["\']https://www\.googletagmanager\.com/gtag/js\?id=G-L4T240RQDK["\'][^>]*>',
+                  html, flags=re.I
+              )
+              if len(loader_tags) != 1:
+                  problems.append(f"expected one GA4 loader, found {len(loader_tags)}")
+              elif not (
+                  re.search(r'\btype=["\']text/plain["\']', loader_tags[0], re.I)
+                  and re.search(r'\bdata-cl-category=["\']statistics["\']', loader_tags[0], re.I)
+              ):
+                  problems.append("GA4 loader is not blocked as statistics before consent")
+              config_tags = [
+                  (attrs, body) for attrs, body in re.findall(
+                      r'<script\b([^>]*)>([\s\S]*?)</script>', html, flags=re.I
+                  )
+                  if re.search(r"gtag\(\s*['\"]config['\"]\s*,\s*['\"]G-L4T240RQDK['\"]", body, re.I)
+              ]
+              if len(config_tags) != 1:
+                  problems.append(f"expected one inline GA4 config, found {len(config_tags)}")
+              elif not (
+                  re.search(r'\btype=["\']text/plain["\']', config_tags[0][0], re.I)
+                  and re.search(r'\bdata-cl-category=["\']statistics["\']', config_tags[0][0], re.I)
+              ):
+                  problems.append("GA4 inline config is not blocked as statistics before consent")
               if problems:
                   failed = True
                   print(f"{path.name}: " + "; ".join(problems))
