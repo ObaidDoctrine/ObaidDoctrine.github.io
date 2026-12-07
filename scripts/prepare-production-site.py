@@ -15,7 +15,7 @@ GA_ID = "G-L4T240RQDK"
 CMP_TAG = f'<script src="{CMP_SRC}"></script>'
 GA_LOADER = f'<script type="text/plain" data-cl-category="statistics" async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>'
 GA_CONFIG = (
-    '<script>\n'
+    '<script type="text/plain" data-cl-category="statistics">\n'
     'window.dataLayer = window.dataLayer || [];\n'
     'function gtag(){dataLayer.push(arguments);}\n'
     "gtag('js', new Date());\n"
