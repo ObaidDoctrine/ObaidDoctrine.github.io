@@ -81,10 +81,10 @@ jobs:
           ga = "G-L4T240RQDK"
           for path in files:
               html = path.read_text(encoding="utf-8", errors="replace")
-              head = re.search(r"<head\\b[^>]*>([\\s\\S]*?)</head>", html, re.I)
+              head = re.search(r"<head\b[^>]*>([\s\S]*?)</head>", html, re.I)
               if not head or cmp not in head.group(1) or ga not in html:
                   sys.exit(f"Consent/GA tag missing in {path.name}")
-              scripts = list(re.finditer(r"<script\\b", head.group(1), re.I))
+              scripts = list(re.finditer(r"<script\b", head.group(1), re.I))
               if not scripts or not head.group(1)[scripts[0].start():].startswith(f'<script src="{cmp}"></script>'):
                   sys.exit(f"Consent script is not first in head: {path.name}")
           print("Verified CMP-first ordering and GA4 ID on 3 production URLs.")
