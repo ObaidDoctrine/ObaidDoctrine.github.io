@@ -22,6 +22,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
 
+      - name: Inject consent-managed GA4 across all HTML routes
+        run: python3 scripts/inject-consent-layer.py
+
+      - name: Verify sitewide consent and analytics injection
+        run: python3 scripts/inject-consent-layer.py --check
+
       - name: Resolve the configured Cloudflare production branch
         id: cloudflare-production
         shell: bash
@@ -49,36 +55,46 @@ jobs:
             --project-name=obaid-doctrine \
             --branch "$CLOUDFLARE_PRODUCTION_BRANCH"
 
-
-  deploy-pr58-preview:
-    # Isolated preview only for PR 58. This job can never target the production branch.
-    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'fix/mobile-header-and-home-test-card-contrast'
+  deploy-pr-preview:
+    # Preview deployments are isolated and never target the production branch.
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
       contents: read
       deployments: write
-    name: Deploy PR 58 preview to Cloudflare Pages
+    name: Deploy pull request preview to Cloudflare Pages
     steps:
       - name: Checkout the exact PR commit
         uses: actions/checkout@v6
         with:
           ref: ${{ github.event.pull_request.head.sha }}
 
+      - name: Inject consent-managed GA4 across all HTML routes
+        run: python3 scripts/inject-consent-layer.py
+
+      - name: Verify sitewide consent and analytics injection
+        run: python3 scripts/inject-consent-layer.py --check
+
       - name: Deploy isolated preview branch
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
           set -euo pipefail
           test -n "$CLOUDFLARE_API_TOKEN" || { echo "::error::CLOUDFLARE_API_TOKEN repository secret is missing"; exit 1; }
           test -n "$CLOUDFLARE_ACCOUNT_ID" || { echo "::error::CLOUDFLARE_ACCOUNT_ID repository secret is missing"; exit 1; }
-          npx --yes wrangler@4 pages deploy . --project-name=obaid-doctrine --branch=pr-58-preview
+          preview_branch="pr-${PR_NUMBER}-preview"
+          npx --yes wrangler@4 pages deploy . --project-name=obaid-doctrine --branch "$preview_branch"
 
       - name: Verify isolated preview responds with HTML
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
           set -euo pipefail
-          preview_url="https://pr-58-preview.obaid-doctrine.pages.dev/"
+          preview_branch="pr-${PR_NUMBER}-preview"
+          preview_url="https://${preview_branch}.obaid-doctrine.pages.dev/"
           for i in {1..18}; do
             status="$(curl --silent --output /tmp/preview.html --write-out '%{http_code}' "$preview_url" || true)"
             if [ "$status" = "200" ] && grep -qi '<html' /tmp/preview.html; then
