@@ -52,6 +52,52 @@ jobs:
             --project-name=obaid-doctrine \
             --branch "$CLOUDFLARE_PRODUCTION_BRANCH"
 
+      - name: Verify consent and analytics on production URLs
+        shell: bash
+        run: |
+          set -euo pipefail
+          urls=(
+            "https://www.obaiddoctrine.com/"
+            "https://www.obaiddoctrine.com/privacy-policy/"
+            "https://www.obaiddoctrine.com/ur/articles/read-psychology-claim-online/"
+          )
+          mkdir -p /tmp/od-live-check
+          for i in {1..12}; do
+            ok=true
+            for index in "${!urls[@]}"; do
+              if ! curl --fail --silent --show-error --location "${urls[$index]}" -o "/tmp/od-live-check/$index.html"; then
+                ok=false
+                break
+              fi
+            done
+            if [ "$ok" = true ]; then
+              if python3 - <<'PY'
+          from pathlib import Path
+          import re, sys
+          files = sorted(Path("/tmp/od-live-check").glob("*.html"))
+          if len(files) != 3:
+              sys.exit("Expected three production HTML responses")
+          cmp = "https://b.consentlayer.com/cl_live_bi0hhtz2z8iam0s589grmfkp/banner.js"
+          ga = "G-L4T240RQDK"
+          for path in files:
+              html = path.read_text(encoding="utf-8", errors="replace")
+              head = re.search(r"<head\\b[^>]*>([\\s\\S]*?)</head>", html, re.I)
+              if not head or cmp not in head.group(1) or ga not in html:
+                  sys.exit(f"Consent/GA tag missing in {path.name}")
+              scripts = list(re.finditer(r"<script\\b", head.group(1), re.I))
+              if not scripts or not head.group(1)[scripts[0].start():].startswith(f'<script src="{cmp}"></script>'):
+                  sys.exit(f"Consent script is not first in head: {path.name}")
+          print("Verified CMP-first ordering and GA4 ID on 3 production URLs.")
+          PY
+              then
+                exit 0
+              fi
+            fi
+            sleep 10
+          done
+          echo "::error::Production HTML did not pass consent/analytics verification."
+          exit 1
+
 
   deploy-pr58-preview:
     # Isolated preview only for PR 58. This job can never target the production branch.
