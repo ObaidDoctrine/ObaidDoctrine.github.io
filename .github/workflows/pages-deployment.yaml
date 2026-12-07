@@ -41,6 +41,23 @@ jobs:
           echo "Cloudflare Pages production branch: ${production_branch}"
           echo "CLOUDFLARE_PRODUCTION_BRANCH=${production_branch}" >> "$GITHUB_ENV"
 
+      - name: Inspect Cloudflare Pages custom-domain bindings
+        shell: bash
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          response="$(curl --fail-with-body --silent --show-error \
+            "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/pages/projects/obaid-doctrine/domains" \
+            --header "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
+            --header "Content-Type: application/json")"
+          echo "Cloudflare Pages custom-domain bindings:"
+          printf '%s' "$response" | jq -r 'select(.success == true) | .result[]? | "\(.name) | status=\(.status // "unknown")"'
+          echo "DNS answers for www.obaiddoctrine.com:"
+          getent ahosts www.obaiddoctrine.com | awk '{print $1}' | sort -u || true
+          echo "Production Pages hostname: https://obaid-doctrine.pages.dev/"
+
       - name: Deploy to the configured production branch
         shell: bash
         env:
@@ -111,6 +128,9 @@ jobs:
           PY
               then
                 exit 0
+              else
+                echo "::error::Live HTML returned successfully but ConsentLayer/GA4 verification failed; inspect per-URL diagnostics above."
+                exit 1
               fi
             fi
             sleep 10
