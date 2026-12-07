@@ -68,6 +68,49 @@ jobs:
             echo "No explicit www DNS record exists in this Cloudflare zone."
           fi
 
+      - name: Point www DNS to the verified Cloudflare Pages project
+        shell: bash
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          zones="$(curl --fail-with-body --silent --show-error \
+            "https://api.cloudflare.com/client/v4/zones?name=obaiddoctrine.com" \
+            --header "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
+            --header "Content-Type: application/json")"
+          zone_id="$(printf '%s' "$zones" | jq -r '.result[0].id // empty')"
+          [ -n "$zone_id" ] || { echo "::error::Cloudflare zone not found."; exit 1; }
+          records="$(curl --fail-with-body --silent --show-error \
+            "https://api.cloudflare.com/client/v4/zones/${zone_id}/dns_records?name=www.obaiddoctrine.com" \
+            --header "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
+            --header "Content-Type: application/json")"
+          count="$(printf '%s' "$records" | jq '.result | length')"
+          if [ "$count" -ne 1 ] || [ "$(printf '%s' "$records" | jq -r '.result[0].type')" != "CNAME" ]; then
+            echo "::error::Expected exactly one www CNAME record; refusing to modify ambiguous DNS."
+            printf '%s' "$records" | jq '.result[]? | {type,name,content,proxied}'
+            exit 1
+          fi
+          record_id="$(printf '%s' "$records" | jq -r '.result[0].id')"
+          current_target="$(printf '%s' "$records" | jq -r '.result[0].content')"
+          current_proxy="$(printf '%s' "$records" | jq -r '.result[0].proxied')"
+          if [ "$current_target" = "obaid-doctrine.pages.dev" ]; then
+            echo "www CNAME already points to obaid-doctrine.pages.dev; no DNS change needed."
+            exit 0
+          fi
+          if [ "$current_target" != "f6db4aa67edb9af1.vercel-dns-017.com" ]; then
+            echo "::error::www CNAME target changed from the verified Vercel target; refusing automatic overwrite."
+            echo "Current target: $current_target"
+            exit 1
+          fi
+          payload="$(jq -n --arg name "www.obaiddoctrine.com" --arg content "obaid-doctrine.pages.dev" --argjson proxied "$current_proxy" '{type:"CNAME",name:$name,content:$content,ttl:1,proxied:$proxied}')"
+          updated="$(curl --fail-with-body --silent --show-error --request PUT \
+            "https://api.cloudflare.com/client/v4/zones/${zone_id}/dns_records/${record_id}" \
+            --header "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
+            --header "Content-Type: application/json" \
+            --data "$payload")"
+          printf '%s' "$updated" | jq -e '.success == true' >/dev/null
+          printf '%s' "$updated" | jq -r '"Updated DNS: type=\(.result.type) name=\(.result.name) target=\(.result.content) proxied=\(.result.proxied)"'
+
       - name: Attach the canonical www domain to Cloudflare Pages when missing
         shell: bash
         env:
