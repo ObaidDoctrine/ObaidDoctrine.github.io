@@ -22,6 +22,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
 
+      - name: Prepare consent-first analytics for every HTML page
+        run: python3 scripts/prepare-production-site.py
+
       - name: Resolve the configured Cloudflare production branch
         id: cloudflare-production
         shell: bash
