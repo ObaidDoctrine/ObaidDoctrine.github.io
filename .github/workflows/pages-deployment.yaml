@@ -41,6 +41,29 @@ jobs:
           echo "Cloudflare Pages production branch: ${production_branch}"
           echo "CLOUDFLARE_PRODUCTION_BRANCH=${production_branch}" >> "$GITHUB_ENV"
 
+      - name: Attach the canonical www domain to Cloudflare Pages when missing
+        shell: bash
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          endpoint="https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/pages/projects/obaid-doctrine/domains"
+          response="$(curl --fail-with-body --silent --show-error "$endpoint" \
+            --header "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
+            --header "Content-Type: application/json")"
+          if printf '%s' "$response" | jq -e '.success == true and any(.result[]?; .name == "www.obaiddoctrine.com")' >/dev/null; then
+            echo "www.obaiddoctrine.com is already attached to this Pages project."
+          else
+            echo "Attaching www.obaiddoctrine.com to the existing Cloudflare Pages project."
+            added="$(curl --fail-with-body --silent --show-error --request POST "$endpoint" \
+              --header "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
+              --header "Content-Type: application/json" \
+              --data '{"name":"www.obaiddoctrine.com"}')"
+            printf '%s' "$added" | jq -e '.success == true' >/dev/null
+            printf '%s' "$added" | jq -r '.result.name // "Domain attachment accepted; status pending"'
+          fi
+
       - name: Inspect Cloudflare Pages custom-domain bindings
         shell: bash
         env:
