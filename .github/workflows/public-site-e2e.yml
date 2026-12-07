@@ -51,6 +51,12 @@ jobs:
           PLAYWRIGHT_TEST_BASE_URL: http://127.0.0.1:4173
         run: npx playwright test
 
+      - name: Verify live GA4 network consent behavior
+        if: ${{ github.event_name != 'pull_request' }}
+        env:
+          PLAYWRIGHT_TEST_BASE_URL: https://www.obaiddoctrine.com
+        run: npx playwright test tests/consent-network.spec.mjs
+
       - name: Upload Playwright report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v5
