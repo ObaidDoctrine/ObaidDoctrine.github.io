@@ -21,6 +21,15 @@ Design کیا تھا؟
 Effect کتنا تھا؟
 Alternative explanations کیا ہیں؟
 کیا headline evidence سے زیادہ certainty دکھا رہی ہے؟
+Research کی مختلف اقسام کیا بتا سکتی ہیں؟
+Research paper، survey، experiment، case study، longitudinal study اور systematic review ایک جیسے شواہد فراہم نہیں کرتے۔ Survey کسی وقت کے خیالات یا تجربات دکھا سکتا ہے؛ experiment بعض حالات میں cause-and-effect کے سوال کو بہتر طور پر جانچ سکتا ہے؛ longitudinal research وقت کے ساتھ تبدیلیوں کا جائزہ لیتی ہے۔ Systematic review کئی متعلقہ مطالعات کو پہلے سے طے شدہ طریقے سے جمع اور evaluate کرتی ہے۔ اس لیے کسی ایک study کو پوری research کا متبادل نہیں سمجھنا چاہیے۔
+Sample، measurement اور context
+کسی تحقیق کو پڑھتے وقت یہ دیکھیں کہ اس میں کون شامل تھا، sample کیسے منتخب ہوا، اور جس چیز کو measure کیا گیا وہ کس طرح define کی گئی۔ مثال کے طور پر “خوشی”، “stress” یا “relationship quality” مختلف مطالعات میں مختلف پیمانوں سے ناپے جا سکتے ہیں۔ اگر measurement یا population مختلف ہو تو نتائج کا براہِ راست موازنہ مشکل ہو سکتا ہے۔
+Statistical significance کا مطلب کیا ہے؟
+Statistical significance یہ نہیں بتاتی کہ اثر لازماً بڑا، اہم یا ہر فرد کے لیے یکساں ہے۔ Effect size، confidence interval، sample size اور study limitations کو ساتھ دیکھنا چاہیے۔ بعض اوقات ایک چھوٹا فرق بڑے sample میں نمایاں آ سکتا ہے، جبکہ ایک عملی طور پر اہم سوال پر چھوٹا sample غیر یقینی نتیجہ دے سکتا ہے۔
+Viral headline کو اصل finding سے ملائیں
+اگر headline کہتی ہے کہ “یہ عادت دماغ بدل دیتی ہے” تو اصل paper میں دیکھیں کہ دماغ میں کیا measure کیا گیا، کس population پر، کتنے عرصے تک، اور کیا نتیجہ واقعی cause-and-effect دکھاتا ہے۔ اگر research صرف association بتاتی ہے تو headline میں “سبب” یا “ہر شخص” جیسے الفاظ زیادہ مضبوط دعویٰ بن سکتے ہیں۔
+معتبر evidence بھی وقت کے ساتھ update ہوتا ہے۔ نئی تحقیق پہلے نتیجے کی تائید کر سکتی ہے، اسے محدود کر سکتی ہے یا مختلف وضاحت پیش کر سکتی ہے۔ اسی لیے responsible communication میں uncertainty چھپانے کے بجائے واضح کی جاتی ہے۔
 OBAID DOCTRINE FRAMEWORK
 Popularity ≠ Evidence
 Share ہونے کی رفتار الگ سوال ہے؛ evidence کی strength الگ۔ پہلے evidence دیکھیں، پھر claim کی حد مقرر کریں۔

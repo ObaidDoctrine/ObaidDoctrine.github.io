@@ -13,6 +13,17 @@ Dimension: کس چیز میں؟
 Evidence: میرے پاس پوری تصویر ہے یا صرف selected information؟
 Meaning: میں اس comparison سے اپنے بارے میں کیا conclusion نکال رہا ہوں؟
 Action: کیا کوئی realistic skill، habit یا goal ہے جس پر کام کیا جا سکتا ہے؟
+Upward، Downward اور اپنے جیسے لوگوں سے موازنہ
+Upward comparison میں ہم خود کو ایسے شخص سے compare کرتے ہیں جسے کسی خاص پہلو میں بہتر سمجھتے ہیں۔ یہ کبھی نئی مہارت سیکھنے یا مقصد واضح کرنے میں مدد دے سکتا ہے، لیکن اگر اسے اپنی قدر کا فیصلہ بنا لیا جائے تو احساسِ کمتری بڑھ سکتا ہے۔ Downward comparison میں ہم ایسے شخص سے موازنہ کرتے ہیں جسے نسبتاً مشکل حالت میں سمجھتے ہیں؛ اس سے وقتی اطمینان بھی مل سکتا ہے، مگر یہ ہمیشہ حقیقت پسندانہ یا ہمدردانہ perspective نہیں دیتا۔ اپنے جیسے لوگوں سے موازنہ بھی context کے مطابق معلومات یا دباؤ پیدا کر سکتا ہے۔
+موازنہ کس چیز پر ہو رہا ہے؟
+تعلیم، آمدنی، شکل و صورت، career، تعلقات اور زندگی کے مواقع ایک جیسے پیمانے نہیں۔ کسی دوسرے شخص کا نتیجہ دیکھتے وقت اس کے وسائل، پس منظر، وقت، مدد اور مشکلات کا پورا علم اکثر ہمارے پاس نہیں ہوتا۔ صرف آخری نتیجہ دیکھ کر اپنی پوری زندگی کا فیصلہ کرنا نامکمل معلومات پر مبنی ہو سکتا ہے۔
+Social media پر موازنہ
+آن لائن پوسٹس اکثر منتخب لمحات دکھاتی ہیں، مکمل روزمرہ زندگی نہیں۔ اگر ہم کسی کی بہترین تصویر یا کامیابی کو اپنی عام روزمرہ کیفیت سے compare کریں تو موازنہ غیر متوازن ہو سکتا ہے۔ اس کا مطلب یہ نہیں کہ ہر social-media استعمال نقصان دہ ہے؛ content، استعمال کا مقصد، تعلقات اور فرد کی صورتحال اہم ہیں۔
+موازنہ کو مفید سوال میں بدلیں
+میں کس پہلو میں موازنہ کر رہا ہوں؟
+کیا میرے پاس دونوں طرف کی کافی معلومات ہیں؟
+کیا یہ موازنہ کسی قابلِ عمل ہنر یا مقصد کی نشاندہی کرتا ہے؟
+کیا میں اپنے حالات اور دستیاب وسائل کو بھی مدِنظر رکھ رہا ہوں؟
 OBAID DOCTRINE FRAMEWORK
 Target → Dimension → Context → Meaning → Action
 comparison کو self-worth کا فیصلہ بنانے کے بجائے information اور realistic action کے لیے استعمال کریں۔
@@ -23,3 +34,4 @@ Social comparison اور wellbeing پر research میں مختلف populations،
 تحقیق اور ماخذ
 سوشل میڈیا اور psychological effects کے بنیادی پس منظر کے لیے American Psychological Association کا resource۔
 American Psychological Association
+Hoppen et al. (2025) — Meta-analysis of randomized controlled trials examining social comparison as a behaviour change technique

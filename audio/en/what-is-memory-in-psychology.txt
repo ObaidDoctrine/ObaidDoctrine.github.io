@@ -1,5 +1,6 @@
-The short answer
-In psychology, memory refers to processes that allow information and experiences to be encoded, retained and later retrieved. A common framework describes encoding → storage/consolidation → retrieval . Modern research also emphasizes that memory involves multiple interacting systems rather than one single mechanism.
+Definition of memory in psychology
+In psychology, memory is the set of processes that lets people encode information, retain it over time and retrieve it later. A useful framework is encoding → consolidation and storage → retrieval . Memory is not one single mechanism: different kinds of information rely on interacting systems.
+Example: When you study a concept, you first process it (encoding), some of that learning becomes more stable over time (consolidation and storage), and you try to bring it to mind during an exam (retrieval). Trouble at any stage can make remembering harder.
 1. Encoding: getting information into memory
 Encoding is the initial processing of information into a form that can contribute to later remembering. Attention matters here: information that receives little processing may be less likely to become a durable memory. Meaning, emotion, repetition and the context in which information is encountered can also influence encoding.
 2. Consolidation: making memories more stable

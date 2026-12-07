@@ -11,6 +11,18 @@ Experience: استعمال کے دوران اور بعد میں mood/attention �
 Impact: کیا sleep، study، relationships یا daily responsibilities متاثر ہو رہی ہیں؟
 “Social media خراب ہے” کیوں کافی explanation نہیں؟
 Research میں associations مل سکتی ہیں، مگر causality اور effect size context کے مطابق مختلف ہو سکتے ہیں۔ بعض لوگوں کے لیے online communities support اور belonging فراہم کر سکتی ہیں؛ بعض patterns comparison یا distraction بڑھا سکتے ہیں۔
+Active اور Passive استعمال میں فرق
+کسی دوست سے بات کرنا، تعلیمی گروپ میں سوال پوچھنا یا کسی کمیونٹی سے مدد لینا active اور باہمی رابطے کی مثالیں ہو سکتی ہیں۔ اس کے برعکس مسلسل feed دیکھنا یا دوسروں کی زندگی سے اپنا موازنہ کرتے رہنا نسبتاً passive pattern بن سکتا ہے۔ یہ تقسیم ہر platform پر یکساں نہیں، مگر اس سے یہ سمجھنے میں مدد ملتی ہے کہ صرف screen time گننا مکمل تصویر کیوں نہیں دیتا۔
+Platform design اور توجہ
+Notifications، autoplay، endless scrolling اور recommendation feeds صارف کو بار بار واپس آنے کی ترغیب دے سکتے ہیں۔ ہر شخص پر ان کا اثر ایک جیسا نہیں ہوتا، لیکن یہ design features توجہ اور وقت کے استعمال کو متاثر کر سکتے ہیں۔ اگر آپ کسی خاص app کے بعد بار بار وقت ضائع ہونے یا نیند متاثر ہونے کا تجربہ کرتے ہیں تو اسی مخصوص pattern کو دیکھیں، تمام digital technology کو ایک جیسا نہ سمجھیں۔
+سوشل میڈیا کے ممکنہ فائدے اور مشکلات
+آن لائن پلیٹ فارم معلومات، سیکھنے، تخلیقی اظہار، دوستوں سے رابطے اور ایسے لوگوں کی کمیونٹی تک رسائی دے سکتے ہیں جو آف لائن دستیاب نہ ہوں۔ دوسری طرف مسلسل comparison، غلط معلومات، unwanted contact یا بار بار notifications کچھ لوگوں کے لیے مشکل پیدا کر سکتی ہیں۔ نتیجہ content، شخص، عمر، platform اور استعمال کے مقصد کے مطابق بدل سکتا ہے۔
+اپنے استعمال کا جائزہ کیسے لیں؟
+کون سا وقت یا احساس app کھولنے کا trigger بنتا ہے؟
+کیا استعمال کے دوران آپ active گفتگو کرتے ہیں یا صرف scroll کرتے ہیں؟
+استعمال کے بعد mood، توجہ اور نیند پر کیا اثر محسوس ہوتا ہے؟
+کیا notifications بند کرنا، وقت کی حد رکھنا یا مخصوص content کم کرنا مددگار ہوگا؟
+ایک چھوٹی تبدیلی آزمائیں اور کچھ دن بعد اس کے اثرات دیکھیں۔ اگر تبدیلی فائدہ نہ دے تو دوسری حکمتِ عملی آزمائیں؛ ایک ہی حل ہر شخص کے لیے ضروری نہیں۔
 OBAID DOCTRINE FRAMEWORK
 Notice → Identify → Adjust → Recheck
 اپنا pattern notice کریں، مسئلہ identify کریں، ایک specific change کریں، پھر outcome دوبارہ check کریں۔
@@ -21,3 +33,4 @@ Social media کو سمجھنے کے لیے platform، content، behaviour، pers
 تحقیق اور ماخذ
 سوشل میڈیا اور نفسیات کے تعلق کے بنیادی پس منظر کے لیے American Psychological Association کا resource۔
 American Psychological Association
+Social comparison on social networking sites — research review
