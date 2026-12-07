@@ -37,34 +37,34 @@ changed = 0
 for path in files:
     original = path.read_text(encoding="utf-8")
     content = original
-    head = re.search(r"<head\\b[^>]*>", content, flags=re.I)
+    head = re.search(r"<head\b[^>]*>", content, flags=re.I)
     if not head:
         raise SystemExit(f"ERROR: missing <head> in {path.relative_to(ROOT)}")
 
     # CMP must be the first script in <head> so it can block optional tags.
     if CMP_SRC not in content:
-        content = content[:head.end()] + "\\n" + CMP_TAG + content[head.end():]
+        content = content[:head.end()] + "\n" + CMP_TAG + content[head.end():]
     else:
         # If a CMP tag already exists, move it to the start of <head>.
         content = re.sub(
-            r'<script\\b[^>]*src=["\\']' + re.escape(CMP_SRC) + r'["\\'][^>]*></script>',
+            r'<script\b[^>]*src=["\']' + re.escape(CMP_SRC) + r'["\'][^>]*></script>',
             "",
             content,
             count=1,
             flags=re.I,
         )
-        head = re.search(r"<head\\b[^>]*>", content, flags=re.I)
-        content = content[:head.end()] + "\\n" + CMP_TAG + content[head.end():]
+        head = re.search(r"<head\b[^>]*>", content, flags=re.I)
+        content = content[:head.end()] + "\n" + CMP_TAG + content[head.end():]
 
     # Keep exactly one GA4 implementation per page; existing valid instances
     # are retained, while pages without the configured ID receive one.
     if GA_ID not in content:
         cmp_end = content.find(CMP_TAG) + len(CMP_TAG)
-        content = content[:cmp_end] + "\\n" + GA_TAG + content[cmp_end:]
+        content = content[:cmp_end] + "\n" + GA_TAG + content[cmp_end:]
 
     # Fail closed if the CMP is not the first script element in <head>.
-    head_match = re.search(r"<head\\b[^>]*>([\\s\\S]*?)</head>", content, flags=re.I)
-    scripts = list(re.finditer(r"<script\\b", head_match.group(1), flags=re.I))
+    head_match = re.search(r"<head\b[^>]*>([\s\S]*?)</head>", content, flags=re.I)
+    scripts = list(re.finditer(r"<script\b", head_match.group(1), flags=re.I))
     if not scripts:
         raise SystemExit(f"ERROR: scripts missing after preparation: {path.relative_to(ROOT)}")
     first_script = head_match.group(1)[scripts[0].start():]
