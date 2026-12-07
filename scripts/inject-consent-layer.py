@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""Inject ConsentLayer before a consent-gated, sitewide GA4 tag at deploy time.
-
-The source HTML remains unchanged. This script runs in the Cloudflare Pages
-deployment workflow after checkout, so every published HTML route receives the
-same consent bootstrap and exactly one GA4 configuration.
-"""
+"""Inject ConsentLayer before a consent-gated, sitewide GA4 tag at deploy time."""
 from __future__ import annotations
 
 import argparse
@@ -27,67 +22,69 @@ GA_INLINE = (
 
 
 def transform(source: str, path: Path) -> str:
-    # Remove any existing GA4 external tag and its matching inline bootstrap.
+    # Remove any existing GA4 external tag and matching inline config to avoid duplicates.
     source = re.sub(
-        r'<script\\b(?=[^>]*\\bsrc=[\"\\']https://www\\.googletagmanager\\.com/gtag/js\\?id='
+        r'<script\b(?=[^>]*\bsrc=["\']https://www\.googletagmanager\.com/gtag/js\?id='
         + re.escape(GA_ID)
-        + r'[\"\\'])[^>]*>\\s*</script>',
+        + r'["\'])[^>]*>\s*</script>',
         "",
         source,
         flags=re.IGNORECASE,
     )
     source = re.sub(
-        r'<script\\b(?![^>]*\\bsrc=)[^>]*>[\\s\\S]*?gtag\\s*\\(\\s*[\"\\']config[\"\\']'
-        + r'\\s*,\\s*[\"\\']'
+        r'<script\b(?![^>]*\bsrc=)[^>]*>[\s\S]*?gtag\s*\(\s*["\']config["\']'
+        + r'\s*,\s*["\']'
         + re.escape(GA_ID)
-        + r'[\"\\'][\\s\\S]*?</script>',
+        + r'["\'][\s\S]*?</script>',
         "",
         source,
         flags=re.IGNORECASE,
     )
-    source = re.sub(r'<!--\\s*Google tag \\(gtag\\.js\\)\\s*-->\\s*', "", source, flags=re.IGNORECASE)
+    source = re.sub(r'<!--\s*Google tag \(gtag\.js\)\s*-->\s*', "", source, flags=re.IGNORECASE)
 
-    # Remove any old ConsentLayer tag for this project before inserting one canonical copy.
+    # Remove any old copy of this CMP tag, then insert it once before GA4.
     source = re.sub(
-        r'<script\\b(?=[^>]*\\bsrc=[\"\\']'
+        r'<script\b(?=[^>]*\bsrc=["\']'
         + re.escape(CMP_URL)
-        + r'[\"\\'])[^>]*>\\s*</script>',
+        + r'["\'])[^>]*>\s*</script>',
         "",
         source,
         flags=re.IGNORECASE,
     )
 
-    head = re.search(r'<head\\b[^>]*>', source, flags=re.IGNORECASE)
+    head = re.search(r'<head\b[^>]*>', source, flags=re.IGNORECASE)
     if not head:
         raise ValueError(f"{path}: no <head> element found")
 
-    bootstrap = "\\n" + CMP_TAG + "\\n" + GA_SCRIPT_TAG + "\\n" + GA_INLINE + "\\n"
-    return source[: head.end()] + bootstrap + source[head.end() :]
+    bootstrap = "\n" + CMP_TAG + "\n" + GA_SCRIPT_TAG + "\n" + GA_INLINE + "\n"
+    return source[:head.end()] + bootstrap + source[head.end():]
 
 
 def check(source: str, path: Path) -> None:
     cmp_count = len(re.findall(re.escape(CMP_TAG), source, flags=re.IGNORECASE))
     ga_script_count = len(re.findall(re.escape(GA_SCRIPT_TAG), source, flags=re.IGNORECASE))
     ga_config_count = len(
-        re.findall(r"gtag\\(\\s*['\"]config['\"]\\s*,\\s*['\"]" + re.escape(GA_ID) + r"['\"]", source, flags=re.IGNORECASE)
+        re.findall(r"gtag\(\s*['\"]config['\"]\s*,\s*['\"]" + re.escape(GA_ID) + r"['\"]", source, flags=re.IGNORECASE)
     )
     if (cmp_count, ga_script_count, ga_config_count) != (1, 1, 1):
         raise ValueError(
             f"{path}: expected exactly one CMP tag, GA4 script and GA4 config; "
             f"found {cmp_count}, {ga_script_count}, {ga_config_count}"
         )
-    cmp_pos = source.find(CMP_TAG)
-    ga_pos = source.find(GA_SCRIPT_TAG)
-    if cmp_pos < 0 or ga_pos < 0 or cmp_pos > ga_pos:
+    if source.find(CMP_TAG) > source.find(GA_SCRIPT_TAG):
         raise ValueError(f"{path}: ConsentLayer must load before the GA4 script")
-    if re.search(r'<script\\b[^>]*src=[\"\\']' + re.escape(CMP_URL) + r'[\"\\'][^>]*(?:async|defer)', source, flags=re.IGNORECASE):
+    if re.search(
+        r'<script\b[^>]*src=["\']' + re.escape(CMP_URL) + r'["\'][^>]*(?:async|defer)',
+        source,
+        flags=re.IGNORECASE,
+    ):
         raise ValueError(f"{path}: ConsentLayer script must not be async or deferred")
 
 
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", default=".")
-    parser.add_argument("--check", action="store_true", help="verify already-injected HTML without writing")
+    parser.add_argument("--check", action="store_true", help="verify injected HTML without writing")
     args = parser.parse_args()
 
     root = Path(args.root).resolve()
@@ -111,8 +108,10 @@ def main() -> int:
             path.write_text(updated, encoding="utf-8")
             changed += 1
 
-    print(f"Consent/GA4 injection {'verified' if args.check else 'applied'}: "
-          f"{len(html_files)} HTML files; {changed} changed.")
+    print(
+        f"Consent/GA4 injection {'verified' if args.check else 'applied'}: "
+        f"{len(html_files)} HTML files; {changed} changed."
+    )
     return 0
 
 
