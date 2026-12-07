@@ -87,12 +87,13 @@ for path in files:
     # Article collection hubs (articles/index.html and ur/articles/index.html)
     # correctly use CollectionPage/ItemList schema, not Article schema.
     is_article = (
-        relative.parts[0] == "articles" and relative.name.lower() != "index.html"
+        relative.parts[0] == "articles"
+        and relative.as_posix() != "articles/index.html"
     ) or (
         len(relative.parts) > 1
         and relative.parts[0] == "ur"
         and relative.parts[1] == "articles"
-        and relative.name.lower() != "index.html"
+        and relative.as_posix() != "ur/articles/index.html"
     )
     if is_article:
         lang_match = re.search(r"<html\b[^>]*\blang=[\"']([^\"']+)", content, flags=re.I)
