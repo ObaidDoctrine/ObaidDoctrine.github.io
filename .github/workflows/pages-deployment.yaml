@@ -198,6 +198,9 @@ jobs:
             "https://www.obaiddoctrine.com/privacy-policy/"
             "https://www.obaiddoctrine.com/cookie-policy/"
             "https://www.obaiddoctrine.com/ur/articles/read-psychology-claim-online/"
+            "https://www.obaiddoctrine.com/ur/articles/cognitive-biases-everyday-decisions/"
+            "https://www.obaiddoctrine.com/ur/articles/perception-shapes-interpretation/"
+            "https://www.obaiddoctrine.com/ur/articles/loneliness-social-connection/"
             "https://obaid-doctrine.pages.dev/"
           )
           mkdir -p /tmp/od-live-check
@@ -218,13 +221,23 @@ jobs:
           from pathlib import Path
           import re, sys
           files = sorted(Path("/tmp/od-live-check").glob("*.html"))
-          if len(files) != 5:
-              sys.exit(f"Expected five production HTML responses, received {len(files)}")
+          if len(files) != 8:
+              sys.exit(f"Expected eight production HTML responses, received {len(files)}")
           cmp = "https://b.consentlayer.com/cl_live_bi0hhtz2z8iam0s589grmfkp/banner.js"
           ga = "G-L4T240RQDK"
           failed = False
+          expected_content = {
+              "4.html": ["cognitive-biases.pdf", "dictionary.apa.org/bias"],
+              "5.html": ["dictionary.apa.org/perception"],
+              "6.html": ["41129341", "280 مطالعات"],
+          }
           for path in files:
               html = path.read_text(encoding="utf-8", errors="replace")
+              for required in expected_content.get(path.name, []):
+                  if required not in html:
+                      problems_placeholder = f"expected updated content marker missing: {required}"
+                      print(f"{path.name}: {problems_placeholder}")
+                      failed = True
               head = re.search(r"<head\b[^>]*>([\s\S]*?)</head>", html, re.I)
               problems = []
               if not head:
