@@ -84,8 +84,15 @@ for path in files:
         raise SystemExit(f"ERROR: GA4 coverage check failed on {relative}")
 
     # Complete Article JSON-LD only with facts already present in the page.
-    is_article = relative.parts[0] == "articles" or (
-        len(relative.parts) > 1 and relative.parts[0] == "ur" and relative.parts[1] == "articles"
+    # Article collection hubs (articles/index.html and ur/articles/index.html)
+    # correctly use CollectionPage/ItemList schema, not Article schema.
+    is_article = (
+        relative.parts[0] == "articles" and relative.name.lower() != "index.html"
+    ) or (
+        len(relative.parts) > 1
+        and relative.parts[0] == "ur"
+        and relative.parts[1] == "articles"
+        and relative.name.lower() != "index.html"
     )
     if is_article:
         lang_match = re.search(r"<html\b[^>]*\blang=[\"']([^\"']+)", content, flags=re.I)
