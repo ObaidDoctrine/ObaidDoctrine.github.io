@@ -38,6 +38,24 @@ const authRoutes = [
   "/ur/member/dashboard/",
 ];
 
+
+async function dismissConsentBanner(page) {
+  const rejectName = /Reject optional cookies|اختیاری کوکیز مسترد کریں/i;
+  const deadline = Date.now() + 3500;
+  while (Date.now() < deadline) {
+    for (const frame of page.frames()) {
+      const button = frame.getByRole("button", { name: rejectName });
+      if (await button.isVisible().catch(() => false)) {
+        await button.click();
+        await expect(button).toBeHidden({ timeout: 4000 }).catch(() => {});
+        return true;
+      }
+    }
+    await page.waitForTimeout(150);
+  }
+  return false;
+}
+
 async function assertPublicPage(page, path) {
   const errors = [];
   const failedStylesheets = [];
@@ -360,6 +378,7 @@ test.describe("Mind Tests", () => {
         }
       });
       await assertPublicPage(page, item.path);
+      await dismissConsentBanner(page);
       const options = page.locator(".od-test-option:not(.od-locked)");
       await expect(options.first()).toBeVisible();
 
@@ -439,6 +458,7 @@ test.describe("Mind Tests mobile viewport", () => {
     try {
       const page = await context.newPage();
       await assertPublicPage(page, "/mind-tests/emotional-intelligence/");
+      await dismissConsentBanner(page);
       await expect(page.locator(".od-test-option").first()).toBeVisible();
       for (let i = 0; i < 10; i++) {
         const option = page.locator(".od-test-option:not(.od-locked)").first();
@@ -466,6 +486,7 @@ test.describe("Mind Tests mobile viewport", () => {
     try {
       const page = await context.newPage();
       await assertPublicPage(page, "/ur/mind-tests/emotional-intelligence/");
+      await dismissConsentBanner(page);
       await expect(page.locator(".od-test-option").first()).toBeVisible();
       for (let i = 0; i < 10; i++) {
         const option = page.locator(".od-test-option:not(.od-locked)").first();
