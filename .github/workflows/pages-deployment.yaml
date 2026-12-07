@@ -41,6 +41,33 @@ jobs:
           echo "Cloudflare Pages production branch: ${production_branch}"
           echo "CLOUDFLARE_PRODUCTION_BRANCH=${production_branch}" >> "$GITHUB_ENV"
 
+      - name: Inspect canonical DNS records in Cloudflare (read-only)
+        shell: bash
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          zones="$(curl --fail-with-body --silent --show-error \
+            "https://api.cloudflare.com/client/v4/zones?name=obaiddoctrine.com" \
+            --header "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
+            --header "Content-Type: application/json")"
+          printf '%s' "$zones" | jq -e '.success == true' >/dev/null
+          zone_id="$(printf '%s' "$zones" | jq -r '.result[0].id // empty')"
+          if [ -z "$zone_id" ]; then
+            echo "::error::Cloudflare zone obaiddoctrine.com not found or token lacks Zone Read permission."
+            exit 1
+          fi
+          echo "Cloudflare DNS records for www.obaiddoctrine.com (read-only):"
+          records="$(curl --fail-with-body --silent --show-error \
+            "https://api.cloudflare.com/client/v4/zones/${zone_id}/dns_records?name=www.obaiddoctrine.com" \
+            --header "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
+            --header "Content-Type: application/json")"
+          printf '%s' "$records" | jq -e '.success == true' >/dev/null
+          printf '%s' "$records" | jq -r '.result[]? | "type=\(.type) name=\(.name) content=\(.content) proxied=\(.proxied) ttl=\(.ttl)"'
+          if [ "$(printf '%s' "$records" | jq '.result | length')" -eq 0 ]; then
+            echo "No explicit www DNS record exists in this Cloudflare zone."
+          fi
+
       - name: Attach the canonical www domain to Cloudflare Pages when missing
         shell: bash
         env:
