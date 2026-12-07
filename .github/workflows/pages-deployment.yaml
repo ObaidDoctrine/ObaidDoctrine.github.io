@@ -90,14 +90,14 @@ jobs:
           failed = False
           for path in files:
               html = path.read_text(encoding="utf-8", errors="replace")
-              head = re.search(r"<head\\b[^>]*>([\\s\\S]*?)</head>", html, re.I)
+              head = re.search(r"<head\b[^>]*>([\s\S]*?)</head>", html, re.I)
               problems = []
               if not head:
                   problems.append("missing <head>")
               else:
                   if cmp not in head.group(1):
                       problems.append("ConsentLayer script missing from <head>")
-                  scripts = list(re.finditer(r"<script\\b", head.group(1), re.I))
+                  scripts = list(re.finditer(r"<script\b", head.group(1), re.I))
                   if not scripts or not head.group(1)[scripts[0].start():].startswith(f'<script src="{cmp}"></script>'):
                       problems.append("ConsentLayer is not the first <head> script")
               if ga not in html:
