@@ -18,13 +18,19 @@ test("site-wide rendered language purity (sitemap coverage)", async ({ page, req
       violations.push({ path, issue: "page did not return HTTP 200" });
       continue;
     }
-    const text = await page.locator("body").innerText();
-    if (path === "/ur/" || path.startsWith("/ur/")) {
-      const words = [...new Set((text.match(LATIN_WORD) || [])
+    const pageData = await page.locator("body").evaluate(body => {
+      const copy = body.cloneNode(true);
+      // Language names in the language picker identify the alternate version;
+      // they are not body copy and are assessed separately as UI controls.
+      copy.querySelectorAll(".lang").forEach(el => el.remove());
+      return { text: copy.innerText, lang: document.documentElement.lang };
+    });
+    if ((pageData.lang || "").toLowerCase().startsWith("ur")) {
+      const words = [...new Set((pageData.text.match(LATIN_WORD) || [])
         .filter(word => !APPROVED_LATIN_IN_URDU.has(word.toUpperCase())))];
       if (words.length) violations.push({ path, issue: "Latin words on Urdu page", words: words.slice(0, 40) });
     } else {
-      const letters = [...new Set(text.match(URDU_LETTER) || [])];
+      const letters = [...new Set(pageData.text.match(URDU_LETTER) || [])];
       if (letters.length) violations.push({ path, issue: "Urdu-script letters on English page", letters });
     }
   }
