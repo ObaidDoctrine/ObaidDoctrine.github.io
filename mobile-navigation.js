@@ -103,18 +103,34 @@
     const path = window.location.pathname || "/";
     const isUrdu = path === "/ur" || path.startsWith("/ur/");
     const prefix = isUrdu ? "/ur" : "";
+
+    // Keep the visible language selector in the current page language.
+    document.querySelectorAll(".site-header .lang a, .site-header .od-language-switch a").forEach(link => {
+      const targetIsUrdu = /^(?:\\/ur(?:\\/|$))/.test(new URL(link.href, window.location.origin).pathname);
+      link.textContent = isUrdu ? (targetIsUrdu ? "اردو" : "انگریزی") : (targetIsUrdu ? "Urdu" : "English");
+    });
+
+    // Translate the repeated English brand strapline on Urdu pages.
+    if (isUrdu) {
+      document.querySelectorAll(".site-header .brand small").forEach(node => {
+        if (/BETTER\\s+MIND/i.test(node.textContent)) {
+          node.textContent = "بہتر ذہن • بہتر کردار • بہتر زندگی";
+        }
+      });
+    }
+
     const label = isUrdu ? {
       menu: "مینو کھولیں", close: "مینو بند کریں", home: "ہوم", psychology: "نفسیات",
       behaviour: "انسانی رویّے", relationships: "تعلقات", family: "شادی اور خاندان",
       articles: "مضامین", tests: "مائنڈ ٹیسٹس", research: "تحقیق", about: "ہمارے بارے میں",
       contact: "رابطہ", privacy: "پرائیویسی پالیسی", terms: "شرائط و ضوابط",
-      language: "زبان تبدیل کریں", other: "English"
+      language: "زبان تبدیل کریں", other: "انگریزی"
     } : {
       menu: "Open menu", close: "Close menu", home: "Home", psychology: "Psychology",
       behaviour: "Human Behaviour", relationships: "Relationships", family: "Marriage & Family",
       articles: "Articles", tests: "Mind Tests", research: "Research Insights", about: "About",
       contact: "Contact", privacy: "Privacy Policy", terms: "Terms & Conditions",
-      language: "Language", other: "اردو"
+      language: "Language", other: "Urdu"
     };
 
     const englishPath = isUrdu ? path.replace(/^\/ur(?=\/|$)/, "") || "/" : path;
@@ -135,7 +151,7 @@
       languageBar = document.createElement("div");
       languageBar.className = "od-visible-language-switch";
       languageBar.setAttribute("aria-label", "Choose language");
-      languageBar.innerHTML = '<a href="' + englishPath + '"' + (!isUrdu ? ' aria-current="page"' : '') + '>English</a><a href="' + urduPath + '"' + (isUrdu ? ' aria-current="page"' : '') + '>اردو</a>';
+      languageBar.innerHTML = '<a href="' + englishPath + '"' + (!isUrdu ? ' aria-current="page"' : '') + '>' + (isUrdu ? 'انگریزی' : 'English') + '</a><a href="' + urduPath + '"' + (isUrdu ? ' aria-current="page"' : '') + '>' + (isUrdu ? 'اردو' : 'Urdu') + '</a>';
     }
 
     const overlay = document.createElement("div");
@@ -161,7 +177,7 @@
     ];
     panel.innerHTML = '<div class="od-side-menu-heading" id="od-side-menu-heading"><strong>OBAID DOCTRINE</strong><button type="button" class="od-side-menu-close" aria-label="' + label.close + '">×</button></div>' +
       '<nav>' + links.map(item => '<a href="' + item[1] + '">' + label[item[0]] + '</a>').join("") + '</nav>' +
-      '<div class="od-side-menu-languages"><span>' + label.language + '</span><a href="' + englishPath + '">English</a><a href="' + urduPath + '">اردو</a></div>';
+      '<div class="od-side-menu-languages"><span>' + label.language + '</span><a href="' + englishPath + '">' + (isUrdu ? 'انگریزی' : 'English') + '</a><a href="' + urduPath + '">' + (isUrdu ? 'اردو' : 'Urdu') + '</a></div>';
 
     const style = document.createElement("style");
     style.textContent = `
