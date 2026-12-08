@@ -110,6 +110,13 @@
       link.textContent = isUrdu ? (targetIsUrdu ? "اردو" : "انگریزی") : (targetIsUrdu ? "Urdu" : "English");
     });
 
+    // Normalize legacy header language links as well as the modern selector.
+    document.querySelectorAll(".site-header a[href]").forEach(link => {
+      const text = link.textContent.trim();
+      if (isUrdu && text === "English") link.textContent = "انگریزی";
+      if (!isUrdu && text === "اردو") link.textContent = "Urdu";
+    });
+
     // Translate the repeated English brand strapline on Urdu pages.
     if (isUrdu) {
       document.querySelectorAll(".site-header .brand small").forEach(node => {
