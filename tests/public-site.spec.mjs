@@ -56,6 +56,14 @@ async function dismissConsentBanner(page) {
 }
 
 async function assertPublicPage(page, path) {
+  // Keep the local functional suite deterministic: do not load the external
+  // ConsentLayer overlay on the local test server. Real production consent
+  // acceptance/rejection and GA4 network blocking are tested in the dedicated
+  // live-consent workflow, not by these UI interaction tests.
+  if (!page.__odConsentLayerRouteInstalled) {
+    await page.route("https://b.consentlayer.com/**", route => route.abort());
+    page.__odConsentLayerRouteInstalled = true;
+  }
   const errors = [];
   const failedStylesheets = [];
   const baseOrigin = new URL(BASE).origin;
