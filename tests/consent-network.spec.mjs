@@ -13,35 +13,36 @@ function isGARequest(rawUrl) {
   return isLoader || isCollection;
 }
 
-function nodeText(node) {
-  let value = node.nodeValue || "";
-  for (const child of node.children || []) value += " " + nodeText(child);
-  for (const child of node.shadowRoots || []) value += " " + nodeText(child);
-  return value;
-}
-
-function findConsentButton(node, expected) {
-  if (node.nodeName === "BUTTON") {
-    const attrs = node.attributes || [];
-    const attrText = [];
-    for (let i = 0; i < attrs.length; i += 2) attrText.push(attrs[i + 1]);
-    const text = (nodeText(node) + " " + attrText.join(" ")).toLowerCase();
-    if (text.includes(expected.toLowerCase())) return node;
-  }
-  for (const child of node.children || []) {
-    const found = findConsentButton(child, expected);
-    if (found) return found;
-  }
-  for (const child of node.shadowRoots || []) {
-    const found = findConsentButton(child, expected);
-    if (found) return found;
+// ConsentLayer renders its controls inside a closed shadow root. The flattened
+// CDP document exposes those nodes as a flat list, not nested children.
+async function findConsentButton(session, expected) {
+  const { nodes } = await session.send("DOM.getFlattenedDocument", {
+    depth: -1,
+    pierce: true
+  });
+  const byId = new Map(nodes.map(node => [node.nodeId, node]));
+  for (const button of nodes) {
+    if (button.nodeName !== "BUTTON") continue;
+    const attrs = button.attributes || [];
+    const ownText = attrs.join(" ").toLowerCase();
+    let descendantText = "";
+    for (const node of nodes) {
+      let parentId = node.parentId;
+      while (parentId) {
+        if (parentId === button.nodeId) {
+          descendantText += " " + (node.nodeValue || "") + " " + (node.attributes || []).join(" ");
+          break;
+        }
+        parentId = byId.get(parentId)?.parentId;
+      }
+    }
+    if ((ownText + " " + descendantText).toLowerCase().includes(expected.toLowerCase())) {
+      return button;
+    }
   }
   return null;
 }
 
-// ConsentLayer uses a closed shadow root. Chromium's CDP DOM inspection with
-// pierce:true can locate its actual labelled button without guessing screen
-// coordinates. Click the resolved backend node, then verify the banner closes.
 async function chooseConsent(page, choice) {
   await expect(page.locator("[data-consentlayer]").first()).toBeVisible({ timeout: 20000 });
   const expected = choice === "accept" ? "Accept optional cookies" : "Reject optional cookies";
@@ -49,8 +50,7 @@ async function chooseConsent(page, choice) {
   try {
     let button = null;
     await expect.poll(async () => {
-      const { root } = await session.send("DOM.getDocument", { depth: -1, pierce: true });
-      button = findConsentButton(root, expected);
+      button = await findConsentButton(session, expected);
       return Boolean(button?.backendNodeId);
     }, { timeout: 10000, message: "Could not locate ConsentLayer button: " + expected }).toBeTruthy();
 
@@ -65,8 +65,6 @@ async function chooseConsent(page, choice) {
   } finally {
     await session.detach();
   }
-  // ConsentLayer may keep its shadow-host wrapper mounted after a choice.
-  // The meaningful pass condition is the observed GA4 network behavior below.
 }
 
 async function openFreshPage(browser) {
