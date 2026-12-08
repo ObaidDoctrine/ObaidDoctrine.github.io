@@ -1,7 +1,17 @@
 import { test, expect } from "@playwright/test";
 
 const GA_ID = "G-L4T240RQDK";
-const GA_REQUEST = /googletagmanager\\.com\\/gtag\\/js\\?id=G-L4T240RQDK|(?:google-analytics|analytics)\\.com\\/g\\/collect/i;
+
+function isGARequest(rawUrl) {
+  const url = new URL(rawUrl);
+  const isLoader = url.hostname.endsWith("googletagmanager.com")
+    && url.pathname === "/gtag/js"
+    && url.searchParams.get("id") === GA_ID;
+  const isCollection = (url.hostname.endsWith("google-analytics.com")
+    || url.hostname.endsWith("analytics.google.com"))
+    && url.pathname.includes("/g/collect");
+  return isLoader || isCollection;
+}
 
 // ConsentLayer renders its banner inside a closed shadow root. Playwright's
 // role/text locators cannot pierce that closed root, so target the visible
@@ -32,7 +42,7 @@ async function openFreshPage(browser) {
   const page = await context.newPage();
   const requests = [];
   page.on("request", request => {
-    if (GA_REQUEST.test(request.url())) requests.push(request.url());
+    if (isGARequest(request.url())) requests.push(request.url());
   });
   await page.goto("/", { waitUntil: "domcontentloaded" });
   await expect(page.locator("[data-consentlayer]").first()).toBeVisible({ timeout: 20000 });
