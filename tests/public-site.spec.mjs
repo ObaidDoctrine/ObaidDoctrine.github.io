@@ -41,19 +41,26 @@ const authRoutes = [
 
 async function dismissConsentBanner(page) {
   const rejectName = /Reject optional cookies|اختیاری کوکیز مسترد کریں/i;
-  const deadline = Date.now() + 3500;
+  const deadline = Date.now() + 8000;
   while (Date.now() < deadline) {
     for (const frame of page.frames()) {
-      const button = frame.getByRole("button", { name: rejectName });
-      if (await button.isVisible().catch(() => false)) {
-        await button.click();
-        await expect(button).toBeHidden({ timeout: 4000 }).catch(() => {});
-        return true;
+      const candidates = [
+        frame.getByRole("button", { name: rejectName }),
+        frame.locator("button").filter({ hasText: rejectName }),
+        frame.locator('[role="button"]').filter({ hasText: rejectName }),
+      ];
+      for (const button of candidates) {
+        if (await button.first().isVisible().catch(() => false)) {
+          await button.first().click({ timeout: 3000 });
+          await expect(button.first()).toBeHidden({ timeout: 5000 });
+          return true;
+        }
       }
     }
-    await page.waitForTimeout(150);
+    await page.waitForTimeout(200);
   }
-  return false;
+  // Do not silently continue with a consent overlay covering mobile controls.
+  throw new Error("ConsentLayer reject button was not found; cannot safely continue the UI test");
 }
 
 async function assertPublicPage(page, path) {
