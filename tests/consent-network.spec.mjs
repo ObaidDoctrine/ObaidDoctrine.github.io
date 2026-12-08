@@ -13,27 +13,65 @@ function isGARequest(rawUrl) {
   return isLoader || isCollection;
 }
 
-// ConsentLayer renders its banner inside a closed shadow root. Playwright's
-// role/text locators cannot pierce that closed root, so target the visible
-// action by its stable wide-bar layout coordinates and verify the banner
-// collapses. Keep the live network assertions as the actual consent proof.
+function nodeText(node) {
+  let value = node.nodeValue || "";
+  for (const child of node.children || []) value += " " + nodeText(child);
+  for (const child of node.shadowRoots || []) value += " " + nodeText(child);
+  return value;
+}
+
+function findConsentButton(node, expected) {
+  if (node.nodeName === "BUTTON") {
+    const attrs = node.attributes || [];
+    const attrText = [];
+    for (let i = 0; i < attrs.length; i += 2) attrText.push(attrs[i + 1]);
+    const text = (nodeText(node) + " " + attrText.join(" ")).toLowerCase();
+    if (text.includes(expected.toLowerCase())) return node;
+  }
+  for (const child of node.children || []) {
+    const found = findConsentButton(child, expected);
+    if (found) return found;
+  }
+  for (const child of node.shadowRoots || []) {
+    const found = findConsentButton(child, expected);
+    if (found) return found;
+  }
+  return null;
+}
+
+// ConsentLayer uses a closed shadow root. Chromium's CDP DOM inspection with
+// pierce:true can locate its actual labelled button without guessing screen
+// coordinates. Click the resolved backend node, then verify the banner closes.
 async function chooseConsent(page, choice) {
   const host = page.locator("[data-consentlayer]").first();
   await expect(host).toBeVisible({ timeout: 20000 });
-  const box = await host.boundingBox();
-  const viewport = page.viewportSize();
-  if (!box || !viewport || box.height < 20) {
-    throw new Error("ConsentLayer banner host is not visible or has no measurable size.");
-  }
+  const expected = choice === "accept" ? "Accept optional cookies" : "Reject optional cookies";
+  const session = await page.context().newCDPSession(page);
+  try {
+    let button = null;
+    await expect.poll(async () => {
+      const { root } = await session.send("DOM.getDocument", { depth: -1, pierce: true });
+      button = findConsentButton(root, expected);
+      return Boolean(button?.backendNodeId);
+    }, { timeout: 10000, message: "Could not locate ConsentLayer button: " + expected }).toBeTruthy();
 
-  const xRatio = choice === "accept" ? 0.925 : 0.775;
-  await page.mouse.click(viewport.width * xRatio, box.y + box.height / 2);
+    const { object } = await session.send("DOM.resolveNode", {
+      backendNodeId: button.backendNodeId
+    });
+    await session.send("Runtime.callFunctionOn", {
+      objectId: object.objectId,
+      functionDeclaration: "function () { this.click(); }",
+      returnByValue: true
+    });
+  } finally {
+    await session.detach();
+  }
   await expect.poll(
     async () => {
       const current = await host.boundingBox().catch(() => null);
-      return !current || current.height < box.height * 0.5;
+      return !current || current.height < 20;
     },
-    { timeout: 5000, message: "ConsentLayer banner should collapse after " + choice }
+    { timeout: 10000, message: "ConsentLayer banner should close after " + choice }
   ).toBeTruthy();
 }
 
