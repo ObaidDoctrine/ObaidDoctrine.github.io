@@ -1,18 +1,30 @@
 import { test, expect } from "@playwright/test";
 
 const GA_ID = "G-L4T240RQDK";
-const GA_REQUEST = /googletagmanager\.com\/gtag\/js\?id=G-L4T240RQDK|(?:google-analytics|analytics)\.com\/g\/collect/i;
+const GA_REQUEST = /googletagmanager\\.com\\/gtag\\/js\\?id=G-L4T240RQDK|(?:google-analytics|analytics)\\.com\\/g\\/collect/i;
 
-async function findConsentButton(page, name, timeout = 15000) {
-  const deadline = Date.now() + timeout;
-  while (Date.now() < deadline) {
-    for (const frame of page.frames()) {
-      const button = frame.getByRole("button", { name });
-      if (await button.isVisible().catch(() => false)) return button;
-    }
-    await page.waitForTimeout(200);
+// ConsentLayer renders its banner inside a closed shadow root. Playwright's
+// role/text locators cannot pierce that closed root, so target the visible
+// action by its stable wide-bar layout coordinates and verify the banner
+// collapses. Keep the live network assertions as the actual consent proof.
+async function chooseConsent(page, choice) {
+  const host = page.locator("[data-consentlayer]").first();
+  await expect(host).toBeVisible({ timeout: 20000 });
+  const box = await host.boundingBox();
+  const viewport = page.viewportSize();
+  if (!box || !viewport || box.height < 20) {
+    throw new Error("ConsentLayer banner host is not visible or has no measurable size.");
   }
-  throw new Error("Consent button not found in the page or its frames: " + name);
+
+  const xRatio = choice === "accept" ? 0.925 : 0.775;
+  await page.mouse.click(viewport.width * xRatio, box.y + box.height / 2);
+  await expect.poll(
+    async () => {
+      const current = await host.boundingBox().catch(() => null);
+      return !current || current.height < box.height * 0.5;
+    },
+    { timeout: 5000, message: "ConsentLayer banner should collapse after " + choice }
+  ).toBeTruthy();
 }
 
 async function openFreshPage(browser) {
@@ -23,20 +35,17 @@ async function openFreshPage(browser) {
     if (GA_REQUEST.test(request.url())) requests.push(request.url());
   });
   await page.goto("/", { waitUntil: "domcontentloaded" });
-  const rejectButton = await findConsentButton(
-    page,
-    /Reject optional cookies|اختیاری کوکیز مسترد کریں/i
-  );
-  return { context, page, requests, rejectButton };
+  await expect(page.locator("[data-consentlayer]").first()).toBeVisible({ timeout: 20000 });
+  return { context, page, requests };
 }
 
 test.describe("Live consent-first GA4 network control", () => {
   test("rejecting optional cookies keeps GA4 requests blocked", async ({ browser }) => {
-    const { context, page, requests, rejectButton } = await openFreshPage(browser);
+    const { context, page, requests } = await openFreshPage(browser);
     try {
       await page.waitForTimeout(1500);
       expect(requests, "GA4 must not load before a consent choice").toEqual([]);
-      await rejectButton.click();
+      await chooseConsent(page, "reject");
       await page.waitForTimeout(2500);
       expect(requests, "GA4 must remain blocked after rejection").toEqual([]);
     } finally {
@@ -47,8 +56,7 @@ test.describe("Live consent-first GA4 network control", () => {
   test("accepting optional cookies enables GA4", async ({ browser }) => {
     const { context, page, requests } = await openFreshPage(browser);
     try {
-      const acceptButton = await findConsentButton(page, /Accept optional cookies|اختیاری کوکیز قبول کریں/i);
-      await acceptButton.click();
+      await chooseConsent(page, "accept");
       await expect.poll(
         () => requests.some(url => url.includes("googletagmanager.com/gtag/js?id=" + GA_ID)),
         { timeout: 15000, message: "GA4 loader should be requested only after consent" }
