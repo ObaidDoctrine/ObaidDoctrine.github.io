@@ -48,6 +48,8 @@ async function chooseConsent(page, choice) {
   const expected = choice === "accept" ? "Accept optional cookies" : "Reject optional cookies";
   const session = await page.context().newCDPSession(page);
   try {
+    // The DOM domain must be enabled before requesting the flattened document.
+    await session.send("DOM.enable");
     let button = null;
     await expect.poll(async () => {
       button = await findConsentButton(session, expected);
