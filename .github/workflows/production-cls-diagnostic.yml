@@ -1,0 +1,46 @@
+name: Production CLS Attribution Diagnostic
+
+on:
+  pull_request:
+    branches: ["main"]
+    paths:
+      - "scripts/production-cls-diagnostic.mjs"
+      - ".github/workflows/production-cls-diagnostic.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diagnostic:
+    name: Measure production layout shifts
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+
+      - name: Install Playwright
+        run: npm install --no-save @playwright/test@1.63.0
+
+      - name: Install Chromium
+        run: npx playwright install chromium --with-deps
+
+      - name: Measure live production CLS
+        env:
+          DIAGNOSTIC_BASE_URL: https://www.obaiddoctrine.com
+        run: node scripts/production-cls-diagnostic.mjs
+
+      - name: Upload CLS attribution report
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: production-cls-attribution
+          path: cls-diagnostic-results/
+          if-no-files-found: warn
+          retention-days: 30
