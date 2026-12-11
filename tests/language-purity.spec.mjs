@@ -1,13 +1,13 @@
 import { test, expect } from "@playwright/test";
 
 const LATIN_LETTERS = /[A-Za-z]/g;
-const URDU_LETTERS = /[\\u0621-\\u064A\\u066E-\\u06D3\\u06FA-\\u06FC]/g;
+const URDU_LETTERS = /[\u0621-\u064A\u066E-\u06D3\u06FA-\u06FC]/g;
 
 test("site-wide rendered language purity (sitemap coverage)", async ({ page, request }) => {
   const sitemapResponse = await request.get("/sitemap.xml");
   expect(sitemapResponse.status()).toBe(200);
   const sitemap = await sitemapResponse.text();
-  const paths = [...sitemap.matchAll(/<loc>([^<]+)<\\/loc>/g)]
+  const paths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)]
     .map(match => new URL(match[1]).pathname);
 
   const violations = [];
