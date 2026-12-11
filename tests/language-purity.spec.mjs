@@ -7,7 +7,7 @@ test("site-wide rendered language purity (sitemap coverage)", async ({ page, req
   const sitemapResponse = await request.get("/sitemap.xml");
   expect(sitemapResponse.status()).toBe(200);
   const sitemap = await sitemapResponse.text();
-  const paths = [...sitemap.matchAll(/<loc>([^<]+)<\\/loc>/g)]
+  const paths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)]
     .map(match => new URL(match[1]).pathname);
 
   const violations = [];
