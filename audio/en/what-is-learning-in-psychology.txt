@@ -26,6 +26,7 @@ Every behavioural change is not automatically learning.
 Practice does not guarantee identical results for every person or task.
 One learning mechanism cannot explain every form of human learning.
 Knowing something and successfully performing it at one moment are not always the same thing.
+Definitions also vary across disciplines. A 2026 perspective in npj Science of Learning proposes a broader umbrella definition centred on information processing that changes a system’s properties and future responses. This is a useful reminder to state the context and definition being used rather than treat one introductory wording as universal.
 A simple learning framework
 Experience: What happened or what was observed?
 Processing: What information, association or strategy was formed?
