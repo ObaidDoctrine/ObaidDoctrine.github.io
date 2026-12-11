@@ -106,7 +106,7 @@
 
     // Keep the visible language selector in the current page language.
     document.querySelectorAll(".site-header .lang a, .site-header .od-language-switch a").forEach(link => {
-      const targetIsUrdu = /^(?:\\/ur(?:\\/|$))/.test(new URL(link.href, window.location.origin).pathname);
+      const targetIsUrdu = /^(?:\/ur(?:\/|$))/.test(new URL(link.href, window.location.origin).pathname);
       link.textContent = isUrdu ? (targetIsUrdu ? "اردو" : "انگریزی") : (targetIsUrdu ? "Urdu" : "English");
     });
 
@@ -120,7 +120,7 @@
     // Translate the repeated English brand strapline on Urdu pages.
     if (isUrdu) {
       document.querySelectorAll(".site-header .brand small").forEach(node => {
-        if (/BETTER\\s+MIND/i.test(node.textContent)) {
+        if (/BETTER\s+MIND/i.test(node.textContent)) {
           node.textContent = "بہتر ذہن • بہتر کردار • بہتر زندگی";
         }
       });
