@@ -124,7 +124,7 @@ test.describe("Public website smoke coverage", () => {
     }
   });
 
-  test("English and Urdu homepage heroes use the orange brand system and correct direction", async ({ page }) => {
+  test("English and Urdu homepage heroes use the Teal brand system and correct direction", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     for (const item of [{ path: "/", direction: "ltr" }, { path: "/ur/", direction: "rtl" }]) {
       await page.goto(item.path, { waitUntil: "domcontentloaded" });
@@ -140,22 +140,22 @@ test.describe("Public website smoke coverage", () => {
         mapStroke: document.querySelector(".hero-map .map-line") ? getComputedStyle(document.querySelector(".hero-map .map-line")).stroke : "absent",
       }));
       expect(palette.direction).toBe(item.direction);
-      expect(palette.heading).toBe("rgb(23, 23, 23)");
-      expect(palette.accent).toBe("rgb(232, 117, 42)");
-      expect(palette.primary).toBe("rgb(232, 117, 42)");
-      expect(palette.primaryText).toBe("rgb(23, 23, 23)");
+      expect(palette.heading).toBe("rgb(6, 78, 85)");
+      expect(palette.accent).toBe("rgb(8, 127, 140)");
+      expect(palette.primary).toBe("rgb(8, 127, 140)");
+      expect(palette.primaryText).toBe("rgb(6, 78, 85)");
       expect(palette.ghost).toBe("rgb(255, 255, 255)");
-      expect(palette.ghostText).toBe("rgb(23, 23, 23)");
+      expect(palette.ghostText).toBe("rgb(6, 78, 85)");
       if (item.path === "/ur/") {
         expect(palette.mapPosition).toBe("absolute");
-        expect(palette.mapStroke).toBe("rgb(186, 81, 10)");
+        expect(palette.mapStroke).toBe("rgb(6, 78, 85)");
       } else {
         expect(palette.mapPosition).toBe("absent");
       }
       if (item.path === "/") {
         const criticalCss = await page.locator("#od-critical-css").textContent();
-        expect(criticalCss).toContain("#E8752A");
-        expect(criticalCss).not.toContain("#31543A");
+        expect(criticalCss).toContain("#087F8C");
+        expect(criticalCss).not.toContain("#064E55");
       }
     }
   });
@@ -220,10 +220,10 @@ test.describe("Public website smoke coverage", () => {
     for (const card of await cards.all()) {
       const colors = await inspect(card);
       expect(colors.background).toBe("rgb(255, 255, 255)");
-      expect(colors.cardText).toBe("rgb(23, 23, 23)");
-      expect(colors.titleColor).toBe("rgb(23, 23, 23)");
-      expect(colors.descriptionColor).toBe("rgb(98, 86, 78)");
-      expect(colors.badgeBackground).toBe("rgb(232, 117, 42)");
+      expect(colors.cardText).toBe("rgb(6, 78, 85)");
+      expect(colors.titleColor).toBe("rgb(6, 78, 85)");
+      expect(colors.descriptionColor).toBe("rgb(66, 104, 107)");
+      expect(colors.badgeBackground).toBe("rgb(8, 127, 140)");
       for (const [element, contrast] of Object.entries(colors.ratios)) {
         expect(contrast, `${element} contrast ratio: ${contrast}`).not.toBeNull();
         expect(contrast, `${element} must meet WCAG 2.2 AA`).toBeGreaterThanOrEqual(4.5);
@@ -264,8 +264,8 @@ test.describe("Public website smoke coverage", () => {
           };
         });
         expect(result.background).toBe("rgb(255, 255, 255)");
-        expect(result.title).toBe("rgb(23, 23, 23)");
-        expect(result.description).toBe("rgb(98, 86, 78)");
+        expect(result.title).toBe("rgb(6, 78, 85)");
+        expect(result.description).toBe("rgb(66, 104, 107)");
         expect(result.width).toBeGreaterThan(0);
       }
     } finally {
@@ -291,7 +291,7 @@ test.describe("Public website smoke coverage", () => {
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
   });
 
-  test("mobile navigation uses the orange palette and correct Urdu RTL direction", async ({ page }) => {
+  test("mobile navigation uses the Teal palette and correct Urdu RTL direction", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     for (const item of [{ path: "/", direction: "ltr" }, { path: "/ur/", direction: "rtl" }]) {
       await page.goto(item.path, { waitUntil: "domcontentloaded" });
@@ -306,7 +306,7 @@ test.describe("Public website smoke coverage", () => {
         background: getComputedStyle(el).backgroundColor,
       }));
       expect(appearance.direction).toBe(item.direction);
-      expect(appearance.background).toBe("rgb(255, 250, 245)");
+      expect(appearance.background).toBe("rgb(247, 250, 249)");
     }
   });
 
@@ -321,12 +321,12 @@ test.describe("Public website smoke coverage", () => {
     expect(await robots.text()).toContain("Sitemap:");
   });
 
-  test("manifest and service worker are reachable and carry the orange brand theme", async ({ request }) => {
+  test("manifest and service worker are reachable and carry the Teal brand theme", async ({ request }) => {
     const manifestResponse = await request.get("/manifest.json");
     expect(manifestResponse.status()).toBe(200);
     const manifest = await manifestResponse.json();
-    expect(manifest.theme_color).toBe("#E8752A");
-    expect(manifest.background_color).toBe("#FFFAF5");
+    expect(manifest.theme_color).toBe("#087F8C");
+    expect(manifest.background_color).toBe("#F7FAF9");
     expect((await request.get("/sw.js")).status()).toBe(200);
   });
 });
