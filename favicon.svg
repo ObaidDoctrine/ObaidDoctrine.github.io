@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+<title id="title">OBAID DOCTRINE symbol</title><desc id="desc">An abstract rising path above an open book, representing learning and self-awareness.</desc>
+<circle cx="256" cy="256" r="226" fill="#D8F0ED" stroke="#087F8C" stroke-width="18"/>
+<path d="M256 112c-18 0-34 7-45 20-12 14-16 32-11 49 4 13 12 23 23 30-19 13-31 34-31 58 0 15 5 29 14 41" fill="none" stroke="#064E55" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M256 112c18 0 34 7 45 20 12 14 16 32 11 49-4 13-12 23-23 30 19 13 31 34 31 58 0 15-5 29-14 41" fill="none" stroke="#087F8C" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M256 156v120" fill="none" stroke="#087F8C" stroke-width="16" stroke-linecap="round"/>
+<circle cx="256" cy="145" r="13" fill="#087F8C"/>
+<path d="M112 330c57-20 105-14 144 18 39-32 87-38 144-18v64c-56-17-104-10-144 23-40-33-88-40-144-23z" fill="#FFFFFF" stroke="#064E55" stroke-width="15" stroke-linejoin="round"/>
+<path d="M256 348v69M132 352c43-12 81-6 124 23M380 352c-43-12-81-6-124 23" fill="none" stroke="#087F8C" stroke-width="13" stroke-linecap="round"/>
+<path d="M256 105V77" stroke="#087F8C" stroke-width="13" stroke-linecap="round"/>
+<circle cx="256" cy="67" r="10" fill="#064E55"/>
+</svg>
