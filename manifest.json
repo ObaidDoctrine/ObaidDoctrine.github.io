@@ -10,8 +10,8 @@
     "standalone"
   ],
   "orientation": "portrait-primary",
-  "background_color": "#FFFAF5",
-  "theme_color": "#E8752A",
+  "background_color": "#F4FBFA",
+  "theme_color": "#0F766E",
   "lang": "en",
   "dir": "ltr",
   "icons": [
