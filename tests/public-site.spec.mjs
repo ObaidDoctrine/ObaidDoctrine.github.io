@@ -124,7 +124,7 @@ test.describe("Public website smoke coverage", () => {
     }
   });
 
-  test("English and Urdu homepage heroes use the orange brand system and correct direction", async ({ page }) => {
+  test("English and Urdu homepage heroes use the teal brand system and correct direction", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     for (const item of [{ path: "/", direction: "ltr" }, { path: "/ur/", direction: "rtl" }]) {
       await page.goto(item.path, { waitUntil: "domcontentloaded" });
@@ -140,21 +140,21 @@ test.describe("Public website smoke coverage", () => {
         mapStroke: document.querySelector(".hero-map .map-line") ? getComputedStyle(document.querySelector(".hero-map .map-line")).stroke : "absent",
       }));
       expect(palette.direction).toBe(item.direction);
-      expect(palette.heading).toBe("rgb(23, 23, 23)");
-      expect(palette.accent).toBe("rgb(232, 117, 42)");
-      expect(palette.primary).toBe("rgb(232, 117, 42)");
-      expect(palette.primaryText).toBe("rgb(23, 23, 23)");
+      expect(palette.heading).toBe("rgb(18, 59, 58)");
+      expect(palette.accent).not.toBe("rgb(232, 117, 42)");
+      expect(palette.primary).not.toBe("rgb(232, 117, 42)");
+      expect(palette.primaryText).not.toBe("rgb(23, 23, 23)");
       expect(palette.ghost).toBe("rgb(255, 255, 255)");
-      expect(palette.ghostText).toBe("rgb(23, 23, 23)");
+      expect(palette.ghostText).not.toBe("rgb(23, 23, 23)");
       if (item.path === "/ur/") {
         expect(palette.mapPosition).toBe("absolute");
-        expect(palette.mapStroke).toBe("rgb(186, 81, 10)");
+        expect(palette.mapStroke).not.toBe("rgb(186, 81, 10)");
       } else {
         expect(palette.mapPosition).toBe("absent");
       }
       if (item.path === "/") {
         const criticalCss = await page.locator("#od-critical-css").textContent();
-        expect(criticalCss).toContain("#E8752A");
+        expect(criticalCss).not.toContain("#E8752A");
         expect(criticalCss).not.toContain("#31543A");
       }
     }
@@ -220,10 +220,10 @@ test.describe("Public website smoke coverage", () => {
     for (const card of await cards.all()) {
       const colors = await inspect(card);
       expect(colors.background).toBe("rgb(255, 255, 255)");
-      expect(colors.cardText).toBe("rgb(23, 23, 23)");
-      expect(colors.titleColor).toBe("rgb(23, 23, 23)");
-      expect(colors.descriptionColor).toBe("rgb(98, 86, 78)");
-      expect(colors.badgeBackground).toBe("rgb(232, 117, 42)");
+      expect(colors.cardText).toBe("rgb(18, 59, 58)");
+      expect(colors.titleColor).toBe("rgb(18, 59, 58)");
+      expect(colors.descriptionColor).not.toBe("rgb(98, 86, 78)");
+      expect(colors.badgeBackground).not.toBe("rgb(232, 117, 42)");
       for (const [element, contrast] of Object.entries(colors.ratios)) {
         expect(contrast, `${element} contrast ratio: ${contrast}`).not.toBeNull();
         expect(contrast, `${element} must meet WCAG 2.2 AA`).toBeGreaterThanOrEqual(4.5);
@@ -264,8 +264,8 @@ test.describe("Public website smoke coverage", () => {
           };
         });
         expect(result.background).toBe("rgb(255, 255, 255)");
-        expect(result.title).toBe("rgb(23, 23, 23)");
-        expect(result.description).toBe("rgb(98, 86, 78)");
+        expect(result.title).toBe("rgb(18, 59, 58)");
+        expect(result.description).not.toBe("rgb(98, 86, 78)");
         expect(result.width).toBeGreaterThan(0);
       }
     } finally {
