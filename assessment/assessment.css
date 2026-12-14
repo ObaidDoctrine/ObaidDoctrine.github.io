@@ -2,3 +2,22 @@
 /* OBAID DOCTRINE — Teal brand alignment */
 :root{--od-primary:#087F8C;--od-deep:#064E55;--od-soft:#D8F0ED;--od-bg:#F7FAF9;--od-border:#C8E1DF;--od-ink:#153A3E;--od-muted:#42686B;--lime:var(--od-primary);--forest:var(--od-deep);--forest-deep:var(--od-deep);--ivory:var(--od-bg);--sage:var(--od-soft);--ink:var(--od-ink);--muted:var(--od-muted);--line:var(--od-border)}
 body{background:var(--od-bg);color:var(--od-ink)}a{color:var(--od-deep)}:focus-visible{outline-color:var(--od-primary)!important}.site-header,.ad-header{background:rgba(255,255,255,.96);border-color:var(--od-border)}.brand,.ad-brand{color:var(--od-deep)}.brand-mark,.ad-mark{background:var(--od-primary) url('/assets/od-app-logo.svg') center/contain no-repeat;color:transparent}.btn,button[type=submit],input[type=submit]{background:var(--od-primary);color:#fff;border-color:var(--od-primary)}.btn:hover,button[type=submit]:hover,input[type=submit]:hover{background:var(--od-deep)}.footer{background:var(--od-deep);color:#fff}
+
+
+/* OBAID DOCTRINE — GLOBAL TEAL-ONLY BRAND LOCK
+   Final cascade guard: legacy accent colors must not render in site UI. */
+:root{--od-primary:#087F8C;--od-deep:#064E55;--od-soft:#D8F0ED;--od-bg:#F7FAF9;--od-border:#C8E1DF;--od-ink:#153A3E;--od-muted:#42686B;--lime:var(--od-primary);--forest:var(--od-deep);--forest-deep:var(--od-deep);--ivory:var(--od-bg);--sage:var(--od-soft);--ink:var(--od-ink);--muted:var(--od-muted);--line:var(--od-border)}
+html,body{background-color:var(--od-bg);color:var(--od-ink)}
+a{color:var(--od-deep)}
+button,.btn,[role=button],input[type=submit],input[type=button]{background-color:var(--od-primary);border-color:var(--od-primary);color:#fff}
+button:hover,.btn:hover,[role=button]:hover,input[type=submit]:hover,input[type=button]:hover{background-color:var(--od-deep);border-color:var(--od-deep);color:#fff}
+:focus-visible{outline-color:var(--od-primary)!important}
+.site-header,.ad-header,.header,.navbar{border-color:var(--od-border)}
+.brand,.ad-brand,.site-title{color:var(--od-deep)}
+.footer,.site-footer{background-color:var(--od-deep);color:#fff}
+.footer a,.site-footer a,.footer h2,.footer strong{color:#fff}
+.footer p,.footer .copyright{color:var(--od-soft)}
+input,textarea,select{border-color:var(--od-border);color:var(--od-ink)}
+input:focus,textarea:focus,select:focus{border-color:var(--od-primary);outline-color:var(--od-primary)}
+::placeholder{color:var(--od-muted);opacity:1}
+progress,input[type=range]{accent-color:var(--od-primary)}
