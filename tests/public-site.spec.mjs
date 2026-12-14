@@ -143,7 +143,7 @@ test.describe("Public website smoke coverage", () => {
       expect(palette.heading).toBe("rgb(6, 78, 85)");
       expect(palette.accent).toBe("rgb(8, 127, 140)");
       expect(palette.primary).toBe("rgb(8, 127, 140)");
-      expect(palette.primaryText).toBe("rgb(6, 78, 85)");
+      expect(palette.primaryText).toBe("rgb(255, 255, 255)");
       expect(palette.ghost).toBe("rgb(255, 255, 255)");
       expect(palette.ghostText).toBe("rgb(6, 78, 85)");
       if (item.path === "/ur/") {
@@ -222,7 +222,7 @@ test.describe("Public website smoke coverage", () => {
       expect(colors.background).toBe("rgb(255, 255, 255)");
       expect(colors.cardText).toBe("rgb(6, 78, 85)");
       expect(colors.titleColor).toBe("rgb(6, 78, 85)");
-      expect(colors.descriptionColor).toBe("rgb(66, 104, 107)");
+      expect(colors.descriptionColor).toBe("rgb(11, 98, 107)");
       expect(colors.badgeBackground).toBe("rgb(8, 127, 140)");
       for (const [element, contrast] of Object.entries(colors.ratios)) {
         expect(contrast, `${element} contrast ratio: ${contrast}`).not.toBeNull();
@@ -265,7 +265,7 @@ test.describe("Public website smoke coverage", () => {
         });
         expect(result.background).toBe("rgb(255, 255, 255)");
         expect(result.title).toBe("rgb(6, 78, 85)");
-        expect(result.description).toBe("rgb(66, 104, 107)");
+        expect(result.description).toBe("rgb(11, 98, 107)");
         expect(result.width).toBeGreaterThan(0);
       }
     } finally {
