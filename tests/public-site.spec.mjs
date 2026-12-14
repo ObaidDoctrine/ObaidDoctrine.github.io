@@ -321,12 +321,12 @@ test.describe("Public website smoke coverage", () => {
     expect(await robots.text()).toContain("Sitemap:");
   });
 
-  test("manifest and service worker are reachable and carry the orange brand theme", async ({ request }) => {
+  test("manifest and service worker are reachable and carry the teal brand theme", async ({ request }) => {
     const manifestResponse = await request.get("/manifest.json");
     expect(manifestResponse.status()).toBe(200);
     const manifest = await manifestResponse.json();
-    expect(manifest.theme_color).toBe("#E8752A");
-    expect(manifest.background_color).toBe("#FFFAF5");
+    expect(manifest.theme_color).toBe("#0F766E");
+    expect(manifest.background_color).toBe("#F4FBFA");
     expect((await request.get("/sw.js")).status()).toBe(200);
   });
 });
