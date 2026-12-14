@@ -1,13 +1,13 @@
 :root{
-  --forest:#171717;
-  --forest-deep:#25412D;
-  --lime:#F47721;
-  --ivory:#FFFAF5;
-  --sage:#FFF0E5;
-  --ink:#1F2A22;
-  --muted:#647066;
+  --forest:#064E55;
+  --forest-deep:#064E55;
+  --lime:#087F8C;
+  --ivory:#F7FAF9;
+  --sage:#F7FAF9;
+  --ink:#064E55;
+  --muted:#0B626B;
   --line:rgba(49,84,58,.16);
-  --white:#fff;
+  --white:#FFFFFF;
   --shadow:0 24px 70px rgba(37,65,45,.10);
 }
 *{box-sizing:border-box}
@@ -66,7 +66,7 @@ em{font-family:Georgia,serif;font-weight:400;letter-spacing:-.035em}
 .feature-stats div{padding-top:18px;border-top:1px solid rgba(250,250,245,.22)}
 .feature-stats span{display:block;font-size:9px;letter-spacing:.15em;color:var(--sage);font-weight:800}.feature-stats strong{font-size:17px}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.skill-card{padding:30px;background:#fff;border:1px solid var(--line);border-radius:20px;min-height:225px;box-shadow:0 12px 40px rgba(37,65,45,.04)}
+.skill-card{padding:30px;background:#FFFFFF;border:1px solid var(--line);border-radius:20px;min-height:225px;box-shadow:0 12px 40px rgba(37,65,45,.04)}
 .skill-card span{font-size:10px;font-weight:900;color:var(--forest);letter-spacing:.1em}.skill-card h3{font-size:22px;line-height:1.15;margin:38px 0 12px}.skill-card p{margin:0;color:var(--muted);font-size:14px}
 .section-heading.compact{margin-bottom:42px}
 .project-list{border-top:1px solid var(--line)}
@@ -96,3 +96,26 @@ em{font-family:Georgia,serif;font-weight:400;letter-spacing:-.035em}
   .timeline-item{grid-template-columns:65px 1fr;gap:15px}.site-footer{display:block}.site-footer span,.site-footer a{display:block;margin-bottom:7px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* OBAID DOCTRINE — Teal brand alignment */
+:root{--od-primary:#087F8C;--od-deep:#064E55;--od-soft:#D8F0ED;--od-bg:#F7FAF9;--od-border:#C8E1DF;--od-ink:#153A3E;--od-muted:#42686B;--lime:var(--od-primary);--forest:var(--od-deep);--forest-deep:var(--od-deep);--ivory:var(--od-bg);--sage:var(--od-soft);--ink:var(--od-ink);--muted:var(--od-muted);--line:var(--od-border)}
+body{background:var(--od-bg);color:var(--od-ink)}a{color:var(--od-deep)}:focus-visible{outline-color:var(--od-primary)!important}.site-header,.ad-header{background:rgba(255,255,255,.96);border-color:var(--od-border)}.brand,.ad-brand{color:var(--od-deep)}.brand-mark,.ad-mark{background:var(--od-primary) url('/assets/od-app-logo.svg') center/contain no-repeat;color:transparent}.btn,button[type=submit],input[type=submit]{background:var(--od-primary);color:#fff;border-color:var(--od-primary)}.btn:hover,button[type=submit]:hover,input[type=submit]:hover{background:var(--od-deep)}.footer{background:var(--od-deep);color:#fff}
+
+
+/* OBAID DOCTRINE — GLOBAL TEAL-ONLY BRAND LOCK
+   Final cascade guard: legacy accent colors must not render in site UI. */
+:root{--od-primary:#087F8C;--od-deep:#064E55;--od-soft:#D8F0ED;--od-bg:#F7FAF9;--od-border:#C8E1DF;--od-ink:#153A3E;--od-muted:#42686B;--lime:var(--od-primary);--forest:var(--od-deep);--forest-deep:var(--od-deep);--ivory:var(--od-bg);--sage:var(--od-soft);--ink:var(--od-ink);--muted:var(--od-muted);--line:var(--od-border)}
+html,body{background-color:var(--od-bg);color:var(--od-ink)}
+a{color:var(--od-deep)}
+button,.btn,[role=button],input[type=submit],input[type=button]{background-color:var(--od-primary);border-color:var(--od-primary);color:#fff}
+button:hover,.btn:hover,[role=button]:hover,input[type=submit]:hover,input[type=button]:hover{background-color:var(--od-deep);border-color:var(--od-deep);color:#fff}
+:focus-visible{outline-color:var(--od-primary)!important}
+.site-header,.ad-header,.header,.navbar{border-color:var(--od-border)}
+.brand,.ad-brand,.site-title{color:var(--od-deep)}
+.footer,.site-footer{background-color:var(--od-deep);color:#fff}
+.footer a,.site-footer a,.footer h2,.footer strong{color:#fff}
+.footer p,.footer .copyright{color:var(--od-soft)}
+input,textarea,select{border-color:var(--od-border);color:var(--od-ink)}
+input:focus,textarea:focus,select:focus{border-color:var(--od-primary);outline-color:var(--od-primary)}
+::placeholder{color:var(--od-muted);opacity:1}
+progress,input[type=range]{accent-color:var(--od-primary)}
