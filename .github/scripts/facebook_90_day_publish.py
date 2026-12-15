@@ -128,8 +128,9 @@ def choose_due_slot(now: dt.datetime) -> tuple[str, str] | None:
     for slot in slots:
         h, m = map(int, slot.split(":"))
         target = local.replace(hour=h, minute=m, second=0, microsecond=0)
-        delta = abs((local - target).total_seconds()) / 60
-        if delta <= SLOT_TOLERANCE_MINUTES:
+        delta = (local - target).total_seconds() / 60
+        # Never publish a future slot early if GitHub delays an earlier scheduled run.
+        if 0 <= delta <= SLOT_TOLERANCE_MINUTES:
             candidates.append((delta, slot))
     if not candidates:
         return None
