@@ -23,6 +23,7 @@ START_DATE = dt.date.fromisoformat(os.environ.get("FB_CAMPAIGN_START_DATE", "202
 TOKEN = os.environ.get("FB_PAGE_ACCESS_TOKEN", "")
 GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "")
 GITHUB_REPOSITORY = os.environ.get("GITHUB_REPOSITORY", "ObaidDoctrine/ObaidDoctrine.github.io")
+STATE_BRANCH = "facebook-publish-state"
 ENABLED = os.environ.get("FB_AUTOPUBLISH_ENABLED", "false").lower() == "true"
 DRY_RUN = os.environ.get("FB_DRY_RUN", "false").lower() == "true"
 SLOT_TOLERANCE_MINUTES = 45
@@ -60,9 +61,20 @@ def api(method: str, path: str, token: str, fields: dict | None = None) -> dict:
         raise RuntimeError("Meta API request failed") from None
 
 def load_state() -> dict:
-    if not STATE.exists():
-        return {"version": 1, "slots": {}}
-    return json.loads(STATE.read_text(encoding="utf-8"))
+    if not GITHUB_TOKEN:
+        raise RuntimeError("GITHUB_TOKEN is unavailable; persistent duplicate protection cannot be guaranteed.")
+    path = str(STATE.relative_to(ROOT))
+    api_url = f"https://api.github.com/repos/{GITHUB_REPOSITORY}/contents/{path}?ref={STATE_BRANCH}"
+    headers = {"Authorization": f"Bearer {GITHUB_TOKEN}", "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"}
+    req = urllib.request.Request(api_url, headers=headers, method="GET")
+    try:
+        with urllib.request.urlopen(req, timeout=20) as response:
+            current = json.loads(response.read().decode("utf-8"))
+        raw = base64.b64decode(current["content"]).decode("utf-8")
+        return json.loads(raw)
+    except Exception as exc:
+        safe_log(f"State ledger read failed ({type(exc).__name__}); publishing stopped.")
+        raise RuntimeError("Persistent state ledger could not be read.") from None
 
 def persist_state(state: dict, message: str) -> None:
     if not GITHUB_TOKEN:
@@ -75,12 +87,12 @@ def persist_state(state: dict, message: str) -> None:
         "X-GitHub-Api-Version": "2022-11-28",
         "Content-Type": "application/json",
     }
-    get_req = urllib.request.Request(api_url + "?ref=main", headers=headers, method="GET")
+    get_req = urllib.request.Request(api_url + f"?ref={STATE_BRANCH}", headers=headers, method="GET")
     try:
         with urllib.request.urlopen(get_req, timeout=20) as response:
             current = json.loads(response.read().decode("utf-8"))
         encoded = base64.b64encode((json.dumps(state, ensure_ascii=False, indent=2) + "\n").encode("utf-8")).decode("ascii")
-        payload = json.dumps({"message": message, "content": encoded, "sha": current["sha"], "branch": "main"}).encode("utf-8")
+        payload = json.dumps({"message": message, "content": encoded, "sha": current["sha"], "branch": STATE_BRANCH}).encode("utf-8")
         put_req = urllib.request.Request(api_url, data=payload, headers=headers, method="PUT")
         with urllib.request.urlopen(put_req, timeout=20) as response:
             result = json.loads(response.read().decode("utf-8"))
