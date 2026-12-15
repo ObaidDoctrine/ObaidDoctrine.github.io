@@ -6,7 +6,6 @@ import datetime as dt
 import hashlib
 import json
 import os
-import subprocess
 import sys
 import urllib.error
 import urllib.parse
@@ -52,7 +51,7 @@ def api(method: str, path: str, token: str, fields: dict | None = None) -> dict:
         try:
             parsed = json.loads(body.decode("utf-8"))
             err = parsed.get("error", {})
-            safe_log(f"Meta API error: HTTP {exc.code}; code={err.get('code', 'unknown')}; type={err.get('type', 'unknown')}; message={err.get('message', 'suppressed')[:240]}")
+            safe_log(f"Meta API error: HTTP {exc.code}; code={err.get('code', 'unknown')}; type={err.get('type', 'unknown')}; message suppressed.")
         except Exception:
             safe_log(f"Meta API error: HTTP {exc.code}; response suppressed.")
         raise RuntimeError(f"Meta API request failed with HTTP {exc.code}") from None
