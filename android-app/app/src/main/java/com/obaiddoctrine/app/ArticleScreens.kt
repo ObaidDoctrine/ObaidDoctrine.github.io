@@ -88,7 +88,7 @@ internal fun ArticleLibraryScreen(
                     focusedTextColor = DoctrineCream,
                     unfocusedTextColor = DoctrineCream,
                     focusedBorderColor = DoctrineOrange,
-                    unfocusedBorderColor = Color(0xFF5B554F),
+                    unfocusedBorderColor = Color(0xFF3A6865),
                     focusedLabelColor = DoctrineOrange,
                     unfocusedLabelColor = MutedText
                 )
@@ -116,7 +116,7 @@ internal fun ArticleLibraryScreen(
                             Text(article.excerpt, color = MutedText, fontSize = 13.sp, lineHeight = 19.sp, maxLines = 3)
                         }
                         Spacer(Modifier.height(10.dp))
-                        Text(if (isUrdu) "مضمون پڑھیں  ←" else "READ ARTICLE  →", color = Color(0xFFFF9B45), fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                        Text(if (isUrdu) "مضمون پڑھیں  ←" else "READ ARTICLE  →", color = Color(0xFF42D3CE), fontSize = 11.sp, fontWeight = FontWeight.Bold)
                     }
                 }
             }
@@ -188,16 +188,16 @@ internal fun ArticleReaderScreen(
                 val block = article!!.blocks[index]
                 when (block.type) {
                     ArticleBlockType.TITLE -> Text(block.text, color = DoctrineCream, fontSize = 23.sp, fontWeight = FontWeight.Bold, lineHeight = 30.sp)
-                    ArticleBlockType.HEADING -> Text(block.text, color = Color(0xFFFF9B45), fontSize = 19.sp, fontWeight = FontWeight.Bold, lineHeight = 26.sp, modifier = Modifier.padding(top = 8.dp))
+                    ArticleBlockType.HEADING -> Text(block.text, color = Color(0xFF42D3CE), fontSize = 19.sp, fontWeight = FontWeight.Bold, lineHeight = 26.sp, modifier = Modifier.padding(top = 8.dp))
                     ArticleBlockType.CALLOUT -> Card(
-                        colors = CardDefaults.cardColors(containerColor = Color(0xFF33251C)),
+                        colors = CardDefaults.cardColors(containerColor = Color(0xFF0B3F3D)),
                         shape = RoundedCornerShape(14.dp)
                     ) {
                         Text(block.text, color = DoctrineCream, fontSize = 14.sp, lineHeight = 23.sp, modifier = Modifier.padding(16.dp))
                     }
                     ArticleBlockType.BULLET -> Text("•  " + block.text, color = DoctrineCream, fontSize = 14.sp, lineHeight = 23.sp, modifier = Modifier.padding(start = 8.dp))
                     ArticleBlockType.NUMBERED -> Text((index + 1).toString() + ".  " + block.text, color = DoctrineCream, fontSize = 14.sp, lineHeight = 23.sp, modifier = Modifier.padding(start = 8.dp))
-                    ArticleBlockType.PARAGRAPH -> Text(block.text, color = Color(0xFFE2DCD5), fontSize = 14.sp, lineHeight = 24.sp)
+                    ArticleBlockType.PARAGRAPH -> Text(block.text, color = Color(0xFFCDE7E4), fontSize = 14.sp, lineHeight = 24.sp)
                 }
             }
             item {

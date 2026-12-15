@@ -72,7 +72,7 @@ internal fun MindTestsLibraryScreen(
                 color = MutedText, fontSize = 14.sp, lineHeight = 21.sp
             )
             Spacer(Modifier.height(12.dp))
-            Card(colors = CardDefaults.cardColors(containerColor = Color(0xFF33251C)), shape = RoundedCornerShape(14.dp)) {
+            Card(colors = CardDefaults.cardColors(containerColor = Color(0xFF0B3F3D)), shape = RoundedCornerShape(14.dp)) {
                 Text(
                     if (isUrdu) "اہم وضاحت: یہ اصل تعلیمی سوالنامے ہیں، طبی تشخیص یا آزادانہ طور پر validated نفسیاتی پیمانے نہیں۔ نتائج کو صرف خود غور و فکر کے لیے استعمال کریں۔"
                     else "Important: These are original educational questionnaires, not clinical diagnoses or independently validated psychometric instruments. Use results for reflection only.",
@@ -96,7 +96,7 @@ internal fun MindTestsLibraryScreen(
                         Text(test.intro, color = MutedText, fontSize = 13.sp, lineHeight = 19.sp, maxLines = 3)
                     }
                     Spacer(Modifier.height(10.dp))
-                    Text(if (isUrdu) "ٹیسٹ شروع کریں  ←" else "START TEST  →", color = Color(0xFFFF9B45), fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                    Text(if (isUrdu) "ٹیسٹ شروع کریں  ←" else "START TEST  →", color = Color(0xFF42D3CE), fontSize = 11.sp, fontWeight = FontWeight.Bold)
                 }
             }
         }
@@ -171,7 +171,7 @@ internal fun MindTestRunnerScreen(
                         selected = optionIndex
                         answers = answers.toMutableList().also { it[index] = optionIndex }
                     },
-                    colors = CardDefaults.cardColors(containerColor = if (isSelected) Color(0xFF3A2A20) else Color(0xFF252525)),
+                    colors = CardDefaults.cardColors(containerColor = if (isSelected) Color(0xFF124B48) else Color(0xFF252525)),
                     shape = RoundedCornerShape(16.dp)
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp)) {
@@ -222,7 +222,7 @@ internal fun MindTestRunnerScreen(
             }
             if (leading != null) {
                 item {
-                    Card(colors = CardDefaults.cardColors(containerColor = Color(0xFF33251C)), shape = RoundedCornerShape(16.dp)) {
+                    Card(colors = CardDefaults.cardColors(containerColor = Color(0xFF0B3F3D)), shape = RoundedCornerShape(16.dp)) {
                         Column(Modifier.padding(17.dp)) {
                             Text(leading.label, color = DoctrineOrange, fontSize = 19.sp, fontWeight = FontWeight.ExtraBold)
                             Spacer(Modifier.height(8.dp))
@@ -251,7 +251,7 @@ internal fun MindTestRunnerScreen(
                 }
             }
             item {
-                Card(colors = CardDefaults.cardColors(containerColor = Color(0xFF202B35)), shape = RoundedCornerShape(16.dp)) {
+                Card(colors = CardDefaults.cardColors(containerColor = Color(0xFF123E45)), shape = RoundedCornerShape(16.dp)) {
                     Column(Modifier.padding(17.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         Text(if (isUrdu) "تحقیقی بنیاد اور حدود" else "EVIDENCE & LIMITATIONS", color = DoctrineOrange, fontSize = 12.sp, fontWeight = FontWeight.ExtraBold)
                         if (currentTest.guidance.evidence.isNotBlank()) Text(currentTest.guidance.evidence, color = DoctrineCream, fontSize = 13.sp, lineHeight = 20.sp)
@@ -269,7 +269,7 @@ internal fun MindTestRunnerScreen(
                             currentTest.guidance.references.forEach { reference ->
                                 Text(
                                     reference.title,
-                                    color = Color(0xFFFFB16E),
+                                    color = Color(0xFF42D3CE),
                                     fontSize = 12.sp,
                                     lineHeight = 18.sp,
                                     modifier = Modifier.clickable { runCatching { uriHandler.openUri(reference.url) } }
