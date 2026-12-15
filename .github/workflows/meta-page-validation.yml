@@ -37,13 +37,21 @@ jobs:
             "$API/me")"
 
           if [[ "$HTTP_STATUS" == "200" ]] && jq -e --arg id "$FB_PAGE_ID" '.id == $id' "$RESPONSE_FILE" >/dev/null; then
-            echo "VALIDATION_SUCCESS: configured token is a Page token for the expected Page."
-            jq -r '"Page name: " + .name + "\nPage ID: " + .id + "\nPage tasks: " + ((.tasks // []) | join(", "))' "$RESPONSE_FILE"
+            PAGE_NAME="$(jq -r '.name // "Unknown"' "$RESPONSE_FILE")"
+            PAGE_TASKS="$(jq -r '(.tasks // []) | join(", ")' "$RESPONSE_FILE")"
+            echo "Page name: $PAGE_NAME"
+            echo "Page ID: $FB_PAGE_ID"
+            echo "Page tasks: $PAGE_TASKS"
+            if ! jq -e '(.tasks // []) | index("CREATE_CONTENT") != null' "$RESPONSE_FILE" >/dev/null; then
+              echo "::error::The expected Page was found, but Meta did not report the CREATE_CONTENT task. Publishing is not authorized."
+              exit 1
+            fi
+            echo "VALIDATION_SUCCESS: expected Page token and CREATE_CONTENT task confirmed."
             echo "Publishing performed: NO"
             exit 0
           fi
 
-          # Also support a User Access Token, but only report the matching Page's safe metadata.
+          # Also support a User Access Token, without printing the Page Access Token returned by Meta.
           HTTP_STATUS="$(curl --silent --show-error --output "$RESPONSE_FILE" --write-out "%{http_code}" \
             --header "Authorization: Bearer ${FB_PAGE_ACCESS_TOKEN}" \
             --get --data-urlencode "fields=id,name,tasks,access_token" \
@@ -55,10 +63,21 @@ jobs:
           fi
 
           if ! jq -e --arg id "$FB_PAGE_ID" '.data[]? | select(.id == $id)' "$RESPONSE_FILE" >/dev/null; then
-            echo "::error::The token is valid enough to list Pages, but the configured Page ID was not found. No Page details or tokens were printed."
+            echo "::error::The token can list Pages, but the configured Page ID was not found. No Page details or tokens were printed."
             exit 1
           fi
 
-          jq -r --arg id "$FB_PAGE_ID" '.data[] | select(.id == $id) | "VALIDATION_SUCCESS: configured Page found.\nPage name: " + .name + "\nPage ID: " + .id + "\nPage tasks: " + ((.tasks // []) | join(", "))' "$RESPONSE_FILE"
-          echo "Token type: User Access Token (Page Access Token was returned by Meta but not displayed)."
+          PAGE_NAME="$(jq -r --arg id "$FB_PAGE_ID" '.data[] | select(.id == $id) | .name // "Unknown"' "$RESPONSE_FILE")"
+          PAGE_TASKS="$(jq -r --arg id "$FB_PAGE_ID" '.data[] | select(.id == $id) | (.tasks // []) | join(", ")' "$RESPONSE_FILE")"
+          echo "Page name: $PAGE_NAME"
+          echo "Page ID: $FB_PAGE_ID"
+          echo "Page tasks: $PAGE_TASKS"
+
+          if ! jq -e --arg id "$FB_PAGE_ID" '.data[] | select(.id == $id) | (.tasks // []) | index("CREATE_CONTENT") != null' "$RESPONSE_FILE" >/dev/null; then
+            echo "::error::The expected Page was found, but Meta did not report the CREATE_CONTENT task. Publishing is not authorized."
+            exit 1
+          fi
+
+          echo "VALIDATION_SUCCESS: expected Page and CREATE_CONTENT task confirmed."
+          echo "Token type: User Access Token (the Page Access Token returned by Meta was not displayed)."
           echo "Publishing performed: NO"
