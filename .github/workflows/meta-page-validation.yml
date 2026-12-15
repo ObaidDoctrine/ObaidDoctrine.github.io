@@ -1,0 +1,64 @@
+name: Validate Meta Page Connection (No Publishing)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Validate configured Page token without publishing
+        env:
+          FB_PAGE_ID: "1021253154403079"
+          FB_GRAPH_VERSION: "v26.0"
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          set +x
+
+          if [[ -z "${FB_PAGE_ACCESS_TOKEN:-}" ]]; then
+            echo "::error::FB_PAGE_ACCESS_TOKEN repository secret is missing."
+            exit 1
+          fi
+
+          API="https://graph.facebook.com/${FB_GRAPH_VERSION}"
+          RESPONSE_FILE="$(mktemp)"
+          trap 'rm -f "$RESPONSE_FILE"' EXIT
+
+          # First support a Page Access Token directly.
+          HTTP_STATUS="$(curl --silent --show-error --output "$RESPONSE_FILE" --write-out "%{http_code}" \
+            --header "Authorization: Bearer ${FB_PAGE_ACCESS_TOKEN}" \
+            --get --data-urlencode "fields=id,name,tasks" \
+            "$API/me")"
+
+          if [[ "$HTTP_STATUS" == "200" ]] && jq -e --arg id "$FB_PAGE_ID" '.id == $id' "$RESPONSE_FILE" >/dev/null; then
+            echo "VALIDATION_SUCCESS: configured token is a Page token for the expected Page."
+            jq -r '"Page name: " + .name + "\nPage ID: " + .id + "\nPage tasks: " + ((.tasks // []) | join(", "))' "$RESPONSE_FILE"
+            echo "Publishing performed: NO"
+            exit 0
+          fi
+
+          # Also support a User Access Token, but only report the matching Page's safe metadata.
+          HTTP_STATUS="$(curl --silent --show-error --output "$RESPONSE_FILE" --write-out "%{http_code}" \
+            --header "Authorization: Bearer ${FB_PAGE_ACCESS_TOKEN}" \
+            --get --data-urlencode "fields=id,name,tasks,access_token" \
+            "$API/me/accounts")"
+
+          if [[ "$HTTP_STATUS" != "200" ]]; then
+            echo "::error::Meta rejected the stored token or it cannot list managed Pages. Response details are intentionally suppressed to protect credentials."
+            exit 1
+          fi
+
+          if ! jq -e --arg id "$FB_PAGE_ID" '.data[]? | select(.id == $id)' "$RESPONSE_FILE" >/dev/null; then
+            echo "::error::The token is valid enough to list Pages, but the configured Page ID was not found. No Page details or tokens were printed."
+            exit 1
+          fi
+
+          jq -r --arg id "$FB_PAGE_ID" '.data[] | select(.id == $id) | "VALIDATION_SUCCESS: configured Page found.\nPage name: " + .name + "\nPage ID: " + .id + "\nPage tasks: " + ((.tasks // []) | join(", "))' "$RESPONSE_FILE"
+          echo "Token type: User Access Token (Page Access Token was returned by Meta but not displayed)."
+          echo "Publishing performed: NO"
