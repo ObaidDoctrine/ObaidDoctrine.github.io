@@ -23,7 +23,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: obaid-doctrine-facebook-90-day-publisher
+  group: obaid-doctrine-facebook-90-day-publisher-${{ github.event_name == 'pull_request' && github.event.pull_request.number || 'production' }}
   cancel-in-progress: false
 
 jobs:
