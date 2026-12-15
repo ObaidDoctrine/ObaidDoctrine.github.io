@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Scheduled, idempotent publisher for the 90-day bilingual Facebook plan."""
 from __future__ import annotations
+import base64
 import datetime as dt
 import hashlib
 import json
@@ -21,6 +22,8 @@ GRAPH = os.environ.get("FB_GRAPH_VERSION", "v26.0")
 PAGE_ID = os.environ.get("FB_PAGE_ID", "1021253154403079")
 START_DATE = dt.date.fromisoformat(os.environ.get("FB_CAMPAIGN_START_DATE", "2026-12-17"))
 TOKEN = os.environ.get("FB_PAGE_ACCESS_TOKEN", "")
+GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "")
+GITHUB_REPOSITORY = os.environ.get("GITHUB_REPOSITORY", "ObaidDoctrine/ObaidDoctrine.github.io")
 ENABLED = os.environ.get("FB_AUTOPUBLISH_ENABLED", "false").lower() == "true"
 DRY_RUN = os.environ.get("FB_DRY_RUN", "false").lower() == "true"
 SLOT_TOLERANCE_MINUTES = 45
@@ -63,15 +66,31 @@ def load_state() -> dict:
     return json.loads(STATE.read_text(encoding="utf-8"))
 
 def persist_state(state: dict, message: str) -> None:
-    STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    subprocess.run(["git", "config", "user.name", "github-actions[bot]"], check=True)
-    subprocess.run(["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"], check=True)
-    subprocess.run(["git", "add", str(STATE.relative_to(ROOT))], cwd=ROOT, check=True)
-    diff = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT)
-    if diff.returncode == 0:
-        return
-    subprocess.run(["git", "commit", "-m", message], cwd=ROOT, check=True)
-    subprocess.run(["git", "push", "origin", "HEAD:main"], cwd=ROOT, check=True)
+    if not GITHUB_TOKEN:
+        raise RuntimeError("GITHUB_TOKEN is unavailable; persistent duplicate protection cannot be guaranteed.")
+    path = str(STATE.relative_to(ROOT))
+    api_url = f"https://api.github.com/repos/{GITHUB_REPOSITORY}/contents/{path}"
+    headers = {
+        "Authorization": f"Bearer {GITHUB_TOKEN}",
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "Content-Type": "application/json",
+    }
+    get_req = urllib.request.Request(api_url + "?ref=main", headers=headers, method="GET")
+    try:
+        with urllib.request.urlopen(get_req, timeout=20) as response:
+            current = json.loads(response.read().decode("utf-8"))
+        encoded = base64.b64encode((json.dumps(state, ensure_ascii=False, indent=2) + "\n").encode("utf-8")).decode("ascii")
+        payload = json.dumps({"message": message, "content": encoded, "sha": current["sha"], "branch": "main"}).encode("utf-8")
+        put_req = urllib.request.Request(api_url, data=payload, headers=headers, method="PUT")
+        with urllib.request.urlopen(put_req, timeout=20) as response:
+            result = json.loads(response.read().decode("utf-8"))
+        if not result.get("commit", {}).get("sha"):
+            raise RuntimeError("GitHub did not confirm the state ledger commit.")
+        STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    except Exception as exc:
+        safe_log(f"State ledger update failed ({type(exc).__name__}); publishing stopped to prevent duplicates.")
+        raise RuntimeError("Persistent state ledger could not be updated.") from None
 
 def verify_page_and_token() -> str:
     if not TOKEN:
