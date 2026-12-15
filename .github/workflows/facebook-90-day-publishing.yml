@@ -1,6 +1,12 @@
 name: OBAID DOCTRINE — 90-Day Facebook Publishing
 
 on:
+  pull_request:
+    paths:
+      - ".github/workflows/facebook-90-day-publishing.yml"
+      - ".github/scripts/facebook_90_day_publish.py"
+      - "content/facebook-90-day-posts.json"
+      - "content/facebook-90-day-state.json"
   schedule:
     - cron: "5 3 * * *"   # 08:05 Pakistan time
     - cron: "5 9 * * *"   # 14:05 Pakistan time
@@ -25,12 +31,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Checkout main with state ledger
+      - name: Checkout repository with state ledger
         uses: actions/checkout@v6
         with:
-          ref: main
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.ref || 'main' }}
           fetch-depth: 0
-          token: \${{ secrets.GITHUB_TOKEN }}
+          token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Validate Python and post library
         run: |
@@ -43,15 +49,16 @@ jobs:
           assert len(p["posts"]) == 270
           assert len({x["id"] for x in p["posts"]}) == 270
           assert all(x.get("urdu") and x.get("english") and x.get("source") for x in p["posts"])
-          print("PASS: 270 unique bilingual posts; required fields present.")
+          assert len({(x["urdu"], x["english"]) for x in p["posts"]}) == 270
+          print("PASS: 270 distinct bilingual posts; required fields present.")
           PY
 
-      - name: Run scheduled publisher
+      - name: Run publisher in safe mode for PR and manual dry runs
         env:
           FB_PAGE_ID: "1021253154403079"
           FB_GRAPH_VERSION: "v26.0"
           FB_CAMPAIGN_START_DATE: "2026-12-17"
-          FB_PAGE_ACCESS_TOKEN: \${{ secrets.FB_PAGE_ACCESS_TOKEN }}
-          FB_AUTOPUBLISH_ENABLED: \${{ vars.FB_AUTOPUBLISH_ENABLED }}
-          FB_DRY_RUN: \${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          FB_AUTOPUBLISH_ENABLED: ${{ vars.FB_AUTOPUBLISH_ENABLED }}
+          FB_DRY_RUN: ${{ github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
         run: python .github/scripts/facebook_90_day_publish.py
