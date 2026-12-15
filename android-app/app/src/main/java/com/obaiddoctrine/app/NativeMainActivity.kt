@@ -58,10 +58,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-internal val DoctrineOrange = Color(0xFFF47721)
-internal val DoctrineCream = Color(0xFFFFF3E8)
-internal val DoctrineInk = Color(0xFF171717)
-internal val MutedText = Color(0xFFB8B2AC)
+internal val DoctrineOrange = Color(0xFF0F766E)
+internal val DoctrineCream = Color(0xFFE9F7F5)
+internal val DoctrineInk = Color(0xFF062B2B)
+internal val MutedText = Color(0xFFA9C6C3)
 
 class NativeMainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -157,7 +157,7 @@ private fun DoctrineApp(initialAuthCode: String? = null, initialAuthFlow: String
         background = DoctrineInk,
         surface = Color(0xFF222222),
         onSurface = DoctrineCream,
-        secondary = Color(0xFFFF9B45)
+        secondary = Color(0xFF42D3CE)
     )) {
         Scaffold(
             containerColor = DoctrineInk,
@@ -393,7 +393,7 @@ private fun HomeScreen(padding: PaddingValues, isUrdu: Boolean, onSection: (Int)
         item {
             Column(
                 Modifier.fillMaxWidth().background(
-                    brush = androidx.compose.ui.graphics.Brush.linearGradient(listOf(Color(0xFF33251C), Color(0xFF1F1D1B))),
+                    brush = androidx.compose.ui.graphics.Brush.linearGradient(listOf(Color(0xFF0B3F3D), Color(0xFF062B2B))),
                     shape = RoundedCornerShape(26.dp)
                 ).padding(22.dp)
             ) {
