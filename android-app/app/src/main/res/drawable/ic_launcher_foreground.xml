@@ -1,33 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp"
-    android:height="108dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108">
-    <path
-        android:fillColor="#063F3D"
-        android:pathData="M54,8 C28.6,8 8,28.6 8,54 C8,79.4 28.6,100 54,100 C79.4,100 100,79.4 100,54 C100,28.6 79.4,8 54,8 Z" />
-    <path
-        android:fillColor="#00000000"
-        android:strokeColor="#42D3CE"
-        android:strokeWidth="2.5"
-        android:pathData="M54,13 C31.4,13 13,31.4 13,54 C13,76.6 31.4,95 54,95 C76.6,95 95,76.6 95,54 C95,31.4 76.6,13 54,13 Z" />
-    <path
-        android:fillColor="#E9F7F5"
-        android:pathData="M51,30 C39,30 30,39 30,51 C30,57 33,62 37,66 L32,73 C30,76 33,79 37,79 L49,79 C57,79 64,74 67,67 C72,63 77,57 77,49 C77,38 67,30 56,30 Z" />
-    <path
-        android:fillColor="#0F766E"
-        android:pathData="M53,34 C43,34 35,42 35,51 C35,56 38,60 42,63 L38,71 L49,74 C58,74 63,68 64,61 C70,58 73,53 73,47 C73,39 64,34 53,34 Z" />
-    <path
-        android:fillColor="#42D3CE"
-        android:pathData="M48,39 C43,39 40,43 40,47 C40,51 43,54 47,54 C51,54 54,51 54,47 C54,43 51,39 48,39 Z M60,39 C56,39 53,42 53,46 C53,50 56,53 60,53 C64,53 67,50 67,46 C67,42 64,39 60,39 Z M54,55 C50,55 47,58 47,62 C47,66 50,69 54,69 C58,69 61,66 61,62 C61,58 58,55 54,55 Z" />
-    <path
-        android:fillColor="#E9F7F5"
-        android:pathData="M48,45 L60,45 L60,47 L48,47 Z M48,46 L54,61 L56,60 L50,45 Z M60,46 L54,61 L56,62 L62,47 Z M46,61 L54,61 L54,63 L46,63 Z M54,61 L62,61 L62,63 L54,63 Z" />
-    <path
-        android:fillColor="#E9F7F5"
-        android:pathData="M17,79 C29,74 41,76 54,84 C67,76 79,74 91,79 L91,86 C78,82 66,83 54,91 C42,83 30,82 17,86 Z" />
-    <path
-        android:fillColor="#42D3CE"
-        android:pathData="M54,83 L54,91 L52,91 L52,83 Z" />
-</vector>
+<bitmap xmlns:android="http://schemas.android.com/apk/res/android"
+    android:src="@drawable/od_launcher_foreground"
+    android:gravity="center" />
