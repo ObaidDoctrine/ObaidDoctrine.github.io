@@ -1,0 +1,57 @@
+name: OBAID DOCTRINE — 90-Day Facebook Publishing
+
+on:
+  schedule:
+    - cron: "5 3 * * *"   # 08:05 Pakistan time
+    - cron: "5 9 * * *"   # 14:05 Pakistan time
+    - cron: "5 15 * * *"  # 20:05 Pakistan time
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Validate schedule and content only; never publish"
+        required: true
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: obaid-doctrine-facebook-90-day-publisher
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout main with state ledger
+        uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0
+          token: \${{ secrets.GITHUB_TOKEN }}
+
+      - name: Validate Python and post library
+        run: |
+          python --version
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = json.loads(Path("content/facebook-90-day-posts.json").read_text(encoding="utf-8"))
+          assert p["total_posts"] == 270
+          assert len(p["posts"]) == 270
+          assert len({x["id"] for x in p["posts"]}) == 270
+          assert all(x.get("urdu") and x.get("english") and x.get("source") for x in p["posts"])
+          print("PASS: 270 unique bilingual posts; required fields present.")
+          PY
+
+      - name: Run scheduled publisher
+        env:
+          FB_PAGE_ID: "1021253154403079"
+          FB_GRAPH_VERSION: "v26.0"
+          FB_CAMPAIGN_START_DATE: "2026-12-17"
+          FB_PAGE_ACCESS_TOKEN: \${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          FB_AUTOPUBLISH_ENABLED: \${{ vars.FB_AUTOPUBLISH_ENABLED }}
+          FB_DRY_RUN: \${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
+        run: python .github/scripts/facebook_90_day_publish.py
