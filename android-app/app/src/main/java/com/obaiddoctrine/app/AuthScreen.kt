@@ -46,15 +46,15 @@ internal fun AuthScreen(
         modifier = Modifier.fillMaxSize().padding(padding).padding(horizontal = 24.dp, vertical = 28.dp),
         verticalArrangement = Arrangement.Center
     ) {
-        Text(if (isUrdu) "آپ کے علم کا سفر" else "YOUR KNOWLEDGE JOURNEY", color = Color(0xFFF47721), fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.8.sp)
+        Text(if (isUrdu) "آپ کے علم کا سفر" else "YOUR KNOWLEDGE JOURNEY", color = Color(0xFF0F766E), fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.8.sp)
         Spacer(Modifier.height(12.dp))
-        Text(if (isUrdu) { if (isSignUp) "اپنا اکاؤنٹ بنائیں۔" else "خوش آمدید۔" } else { if (isSignUp) "Create your account." else "Welcome back." }, color = Color(0xFFFFF3E8), fontSize = 30.sp, fontWeight = FontWeight.ExtraBold)
+        Text(if (isUrdu) { if (isSignUp) "اپنا اکاؤنٹ بنائیں۔" else "خوش آمدید۔" } else { if (isSignUp) "Create your account." else "Welcome back." }, color = Color(0xFFE9F7F5), fontSize = 30.sp, fontWeight = FontWeight.ExtraBold)
         Spacer(Modifier.height(8.dp))
         Text(
             if (isUrdu) { if (isSignUp) "OBAID DOCTRINE میں شامل ہوں۔ محفوظ حصوں تک رسائی سے پہلے ای میل کی تصدیق ضروری ہے۔" else "ایپ کے محفوظ حصوں تک رسائی کے لیے اپنے OBAID DOCTRINE اکاؤنٹ میں سائن اِن کریں۔" }
             else if (isSignUp) "Join OBAID DOCTRINE. Your email must be verified before protected areas unlock."
             else "Sign in with your existing OBAID DOCTRINE account to unlock the app.",
-            color = Color(0xFFB8B2AC), fontSize = 14.sp, lineHeight = 21.sp
+            color = Color(0xFFA9C6C3), fontSize = 14.sp, lineHeight = 21.sp
         )
         Spacer(Modifier.height(24.dp))
         if (isSignUp) {
@@ -90,7 +90,7 @@ internal fun AuthScreen(
             enabled = email.isNotBlank() && password.length in 3..50 && (!isSignUp || displayName.isNotBlank()),
             modifier = Modifier.fillMaxWidth().height(54.dp),
             shape = RoundedCornerShape(16.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFF47721), contentColor = Color(0xFF171717))
+            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF0F766E), contentColor = Color(0xFF062B2B))
         ) {
             Text(if (isUrdu) { if (isSignUp) "اکاؤنٹ بنائیں" else "سائن اِن" } else { if (isSignUp) "CREATE ACCOUNT" else "SIGN IN" }, fontWeight = FontWeight.ExtraBold, letterSpacing = 1.sp)
         }
@@ -98,7 +98,7 @@ internal fun AuthScreen(
         if (!isSignUp) {
             Text(
                 if (isUrdu) "پاس ورڈ بھول گئے؟ ری سیٹ لنک بھیجیں" else "Forgot password? Send reset link",
-                color = Color(0xFFFF9B45), fontSize = 13.sp, fontWeight = FontWeight.Bold,
+                color = Color(0xFF42D3CE), fontSize = 13.sp, fontWeight = FontWeight.Bold,
                 modifier = Modifier.clickable { onPasswordReset(email.trim()) }
             )
             Spacer(Modifier.height(12.dp))
@@ -107,20 +107,20 @@ internal fun AuthScreen(
             if (isUrdu) { if (isSignUp) "پہلے سے اکاؤنٹ ہے؟ سائن اِن کریں" else "OBAID DOCTRINE پر نئے ہیں؟ اکاؤنٹ بنائیں" }
             else if (isSignUp) "Already have an account? Sign in"
             else "New to OBAID DOCTRINE? Create an account",
-            color = Color(0xFFFF9B45), fontSize = 13.sp, fontWeight = FontWeight.Bold,
+            color = Color(0xFF42D3CE), fontSize = 13.sp, fontWeight = FontWeight.Bold,
             modifier = Modifier.clickable { isSignUp = !isSignUp }
         )
         Spacer(Modifier.height(16.dp))
-        Text(if (isUrdu) "ہوم بغیر سائن اِن کے دستیاب ہے۔ ایپ کے دیگر حصوں کے لیے اکاؤنٹ ضروری ہے۔" else "Your Home remains open without signing in. Other app sections require an account.", color = Color(0xFFB8B2AC), fontSize = 12.sp, lineHeight = 18.sp)
+        Text(if (isUrdu) "ہوم بغیر سائن اِن کے دستیاب ہے۔ ایپ کے دیگر حصوں کے لیے اکاؤنٹ ضروری ہے۔" else "Your Home remains open without signing in. Other app sections require an account.", color = Color(0xFFA9C6C3), fontSize = 12.sp, lineHeight = 18.sp)
     }
 }
 
 @Composable
 private fun fieldColors() = OutlinedTextFieldDefaults.colors(
-    focusedTextColor = Color(0xFFFFF3E8),
-    unfocusedTextColor = Color(0xFFFFF3E8),
-    focusedBorderColor = Color(0xFFF47721),
-    unfocusedBorderColor = Color(0xFF5B554F),
-    focusedLabelColor = Color(0xFFF47721),
-    unfocusedLabelColor = Color(0xFFB8B2AC)
+    focusedTextColor = Color(0xFFE9F7F5),
+    unfocusedTextColor = Color(0xFFE9F7F5),
+    focusedBorderColor = Color(0xFF0F766E),
+    unfocusedBorderColor = Color(0xFF3A6865),
+    focusedLabelColor = Color(0xFF0F766E),
+    unfocusedLabelColor = Color(0xFFA9C6C3)
 )
