@@ -63,7 +63,7 @@ jobs:
         env:
           FB_PAGE_ID: "1021253154403079"
           FB_GRAPH_VERSION: "v26.0"
-          FB_CAMPAIGN_START_DATE: "2026-12-17"
+          FB_CAMPAIGN_START_DATE: "2026-12-16"
           FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           FB_AUTOPUBLISH_ENABLED: "true"
