@@ -40,7 +40,6 @@ jobs:
           sparse-checkout: |
             .github/scripts/facebook_90_day_publish.py
             content/facebook-90-day-posts.json
-            content/facebook-90-day-state.json
           sparse-checkout-cone-mode: false
           token: ${{ secrets.GITHUB_TOKEN }}
 
