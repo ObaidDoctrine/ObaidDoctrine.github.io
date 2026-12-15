@@ -66,6 +66,6 @@ jobs:
           FB_CAMPAIGN_START_DATE: "2026-12-17"
           FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          FB_AUTOPUBLISH_ENABLED: ${{ vars.FB_AUTOPUBLISH_ENABLED }}
+          FB_AUTOPUBLISH_ENABLED: "true"
           FB_DRY_RUN: ${{ github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
         run: python .github/scripts/facebook_90_day_publish.py
