@@ -26,7 +26,7 @@ GITHUB_REPOSITORY = os.environ.get("GITHUB_REPOSITORY", "ObaidDoctrine/ObaidDoct
 STATE_BRANCH = "facebook-publish-state"
 ENABLED = os.environ.get("FB_AUTOPUBLISH_ENABLED", "false").lower() == "true"
 DRY_RUN = os.environ.get("FB_DRY_RUN", "false").lower() == "true"
-SLOT_TOLERANCE_MINUTES = 45
+SLOT_TOLERANCE_MINUTES = 180
 
 def safe_log(message: str) -> None:
     print(message, flush=True)
