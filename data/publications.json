@@ -18,7 +18,44 @@
       "editorial_status": "published",
       "verification_status": "verified_against_live_publisher_page",
       "original_source_link": "https://www.psychreg.org/why-you-struggle-stick-good-habits-what-psychology-says-can-help/",
-      "peer_reviewed_journal": false
+      "peer_reviewed_journal": false,
+      "research_sources": [
+        {
+          "authors": "Lally et al.",
+          "year": 2010,
+          "title": "How are habits formed: Modelling habit formation in the real world",
+          "doi": "10.1002/ejsp.674",
+          "url": "https://onlinelibrary.wiley.com/doi/10.1002/ejsp.674"
+        },
+        {
+          "authors": "Keller et al.",
+          "year": 2021,
+          "title": "Habit formation following routine-based versus time-based cue planning: A randomized controlled trial",
+          "doi": "10.1111/bjhp.12504",
+          "url": "https://onlinelibrary.wiley.com/doi/10.1111/bjhp.12504"
+        },
+        {
+          "authors": "Judah et al.",
+          "year": 2013,
+          "title": "Forming a flossing habit: An exploratory study of the psychological determinants of habit formation",
+          "doi": "10.1111/j.2044-8287.2012.02086.x",
+          "url": "https://onlinelibrary.wiley.com/doi/10.1111/j.2044-8287.2012.02086.x/full"
+        },
+        {
+          "authors": "Stojanovic et al.",
+          "year": 2022,
+          "title": "Context Stability in Habit Building Increases Automaticity and Goal Attainment",
+          "doi": "10.3389/fpsyg.2022.883795",
+          "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2022.883795/full"
+        },
+        {
+          "authors": "Singh et al.",
+          "year": 2024,
+          "title": "Time to Form a Habit: A Systematic Review and Meta-Analysis of Health Behaviour Habit Formation and Its Determinants",
+          "doi": "10.3390/healthcare12232488",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11641623/"
+        }
+      ]
     }
   ]
 }
