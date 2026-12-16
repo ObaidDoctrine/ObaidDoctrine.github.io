@@ -8,9 +8,7 @@ on:
       - "content/facebook-90-day-posts.json"
       - "content/facebook-90-day-state.json"
   schedule:
-    - cron: "5 3 * * *"   # 08:05 Pakistan time
-    - cron: "5 9 * * *"   # 14:05 Pakistan time
-    - cron: "5 15 * * *"  # 20:05 Pakistan time
+    - cron: "*/5 * * * *" # Check every 5 minutes; publisher only sends within the active Pakistan-time slot/recovery window
   workflow_dispatch:
     inputs:
       dry_run:
