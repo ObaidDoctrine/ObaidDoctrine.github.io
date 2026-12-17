@@ -10,7 +10,7 @@
     "standalone"
   ],
   "orientation": "portrait-primary",
-  "background_color": "#FFFFFF",
+  "background_color": "#F4FBFA",
   "theme_color": "#0F766E",
   "lang": "en",
   "dir": "ltr",
