@@ -57,17 +57,17 @@ internal fun AuthenticatedProfileScreen(
                     showDeletionConfirmation = false
                     onOpenAccountDeletion()
                 }) {
-                    Text(if (isUrdu) "آگے بڑھیں" else "CONTINUE", color = Color(0xFFF47721))
+                    Text(if (isUrdu) "آگے بڑھیں" else "CONTINUE", color = Color(0xFF008C8C))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showDeletionConfirmation = false }) {
-                    Text(if (isUrdu) "منسوخ کریں" else "CANCEL", color = Color(0xFFB8B2AC))
+                    Text(if (isUrdu) "منسوخ کریں" else "CANCEL", color = Color(0xFF526868))
                 }
             },
-            containerColor = Color(0xFF252525),
-            titleContentColor = Color(0xFFFFF3E8),
-            textContentColor = Color(0xFFB8B2AC)
+            containerColor = Color(0xFFF1FAF9),
+            titleContentColor = Color(0xFF172B2B),
+            textContentColor = Color(0xFF526868)
         )
     }
 
@@ -75,11 +75,11 @@ internal fun AuthenticatedProfileScreen(
         modifier = Modifier.fillMaxSize().padding(padding).padding(24.dp),
         verticalArrangement = Arrangement.Center
     ) {
-        Text(if (isUrdu) "آپ کا اکاؤنٹ" else "YOUR ACCOUNT", color = Color(0xFFF47721), fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.8.sp)
+        Text(if (isUrdu) "آپ کا اکاؤنٹ" else "YOUR ACCOUNT", color = Color(0xFF008C8C), fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.8.sp)
         Spacer(Modifier.height(12.dp))
-        Text(if (isUrdu) "آپ کا پروفائل" else "Your Profile", color = Color(0xFFFFF3E8), fontSize = 29.sp, fontWeight = FontWeight.ExtraBold)
+        Text(if (isUrdu) "آپ کا پروفائل" else "Your Profile", color = Color(0xFF172B2B), fontSize = 29.sp, fontWeight = FontWeight.ExtraBold)
         Spacer(Modifier.height(8.dp))
-        Text(email, color = Color(0xFFB8B2AC), fontSize = 15.sp)
+        Text(email, color = Color(0xFF526868), fontSize = 15.sp)
         if (!errorMessage.isNullOrBlank()) {
             Spacer(Modifier.height(12.dp))
             Text(errorMessage, color = Color(0xFFFF9B9B), fontSize = 13.sp)
@@ -89,7 +89,7 @@ internal fun AuthenticatedProfileScreen(
             onClick = onSignOut,
             modifier = Modifier.fillMaxWidth().height(52.dp),
             shape = RoundedCornerShape(15.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFF47721), contentColor = Color(0xFF171717))
+            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF008C8C), contentColor = Color(0xFFFFFFFF))
         ) {
             Text(if (isUrdu) "سائن آؤٹ" else "SIGN OUT", fontWeight = FontWeight.ExtraBold, letterSpacing = 1.sp)
         }
