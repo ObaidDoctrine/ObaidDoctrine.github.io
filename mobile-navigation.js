@@ -449,7 +449,7 @@
   const isLearningLab = path === "/learning-lab.html" || path === "/learning-lab";
   const hero = isLearningLab
     ? document.querySelector("main.wrap")
-    : document.querySelector("main .page-hero, main .hero");
+    : document.querySelector("main .page-hero, main .pillar-hero, main .hero");
   if (!hero || hero.querySelector(".od-visual-figure")) return;
   const figure = document.createElement("figure");
   figure.className = "od-visual-figure";
