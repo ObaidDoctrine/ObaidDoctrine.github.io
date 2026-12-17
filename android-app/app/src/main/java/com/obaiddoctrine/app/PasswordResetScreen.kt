@@ -40,11 +40,11 @@ internal fun PasswordResetScreen(
         Modifier.fillMaxSize().padding(padding).padding(horizontal = 24.dp, vertical = 28.dp),
         verticalArrangement = Arrangement.Center
     ) {
-        Text(if (isUrdu) "اکاؤنٹ کی سکیورٹی" else "ACCOUNT SECURITY", color = Color(0xFFF47721), fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.8.sp)
+        Text(if (isUrdu) "اکاؤنٹ کی سکیورٹی" else "ACCOUNT SECURITY", color = Color(0xFF008C8C), fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.8.sp)
         Spacer(Modifier.height(12.dp))
-        Text(if (isUrdu) "نیا پاس ورڈ مقرر کریں۔" else "Set a new password.", color = Color(0xFFFFF3E8), fontSize = 29.sp, fontWeight = FontWeight.ExtraBold)
+        Text(if (isUrdu) "نیا پاس ورڈ مقرر کریں۔" else "Set a new password.", color = Color(0xFF172B2B), fontSize = 29.sp, fontWeight = FontWeight.ExtraBold)
         Spacer(Modifier.height(10.dp))
-        Text(if (isUrdu) "اپنے OBAID DOCTRINE اکاؤنٹ کے لیے نیا پاس ورڈ منتخب کریں۔" else "Choose a new password for your OBAID DOCTRINE account.", color = Color(0xFFB8B2AC), fontSize = 14.sp)
+        Text(if (isUrdu) "اپنے OBAID DOCTRINE اکاؤنٹ کے لیے نیا پاس ورڈ منتخب کریں۔" else "Choose a new password for your OBAID DOCTRINE account.", color = Color(0xFF526868), fontSize = 14.sp)
         Spacer(Modifier.height(24.dp))
         OutlinedTextField(
             value = password, onValueChange = { password = it }, modifier = Modifier.fillMaxWidth(),
@@ -69,7 +69,7 @@ internal fun PasswordResetScreen(
             enabled = password.length >= 3 && password == confirm,
             modifier = Modifier.fillMaxWidth().height(54.dp),
             shape = RoundedCornerShape(16.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFF47721), contentColor = Color(0xFF171717))
+            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF008C8C), contentColor = Color(0xFFFFFFFF))
         ) {
             Text(if (isUrdu) "پاس ورڈ اپ ڈیٹ کریں" else "UPDATE PASSWORD", fontWeight = FontWeight.ExtraBold, letterSpacing = 1.sp)
         }
@@ -78,10 +78,10 @@ internal fun PasswordResetScreen(
 
 @Composable
 private fun resetFieldColors() = OutlinedTextFieldDefaults.colors(
-    focusedTextColor = Color(0xFFFFF3E8),
-    unfocusedTextColor = Color(0xFFFFF3E8),
-    focusedBorderColor = Color(0xFFF47721),
-    unfocusedBorderColor = Color(0xFF5B554F),
-    focusedLabelColor = Color(0xFFF47721),
-    unfocusedLabelColor = Color(0xFFB8B2AC)
+    focusedTextColor = Color(0xFF172B2B),
+    unfocusedTextColor = Color(0xFF172B2B),
+    focusedBorderColor = Color(0xFF008C8C),
+    unfocusedBorderColor = Color(0xFF9AAEAC),
+    focusedLabelColor = Color(0xFF008C8C),
+    unfocusedLabelColor = Color(0xFF526868)
 )
