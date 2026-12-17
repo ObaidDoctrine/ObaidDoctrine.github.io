@@ -3,6 +3,7 @@ package com.obaiddoctrine.app
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -44,6 +45,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
@@ -381,9 +384,12 @@ private fun HomeScreen(padding: PaddingValues, isUrdu: Boolean, onSection: (Int)
     ) {
         item {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.size(42.dp).background(DoctrineOrange, RoundedCornerShape(14.dp)), contentAlignment = Alignment.Center) {
-                    Text("OD", color = DoctrineInk, fontWeight = FontWeight.Black, fontSize = 16.sp)
-                }
+                Image(
+                    painter = painterResource(id = R.drawable.obaid_doctrine_official_logo),
+                    contentDescription = "OBAID DOCTRINE official logo",
+                    modifier = Modifier.size(54.dp),
+                    contentScale = ContentScale.Fit
+                )
                 Column(Modifier.padding(start = 12.dp)) {
                     Text("OBAID DOCTRINE", color = DoctrineCream, fontWeight = FontWeight.Bold, letterSpacing = 1.4.sp)
                     Text(if (isUrdu) "نفسیات • علم • ترقی" else "Psychology • Knowledge • Growth", color = MutedText, fontSize = 11.sp)
