@@ -720,3 +720,31 @@ body:has(#test) .page-hero .sa-badge{display:inline!important;line-height:1.2!im
 body:has(#test) .page-hero .sa-icon{font-size:1.1rem!important;margin-inline-end:6px!important}
 body:has(#test) .page-hero .sa-badge{font-size:.68rem!important;padding-inline:.45rem!important}
 @media(max-width:700px){body:has(#test) .page-hero .sa-icon{font-size:1rem!important}body:has(#test) .page-hero .sa-badge{font-size:.62rem!important}}
+
+
+/* Verified E2E fix: compact the Self-Awareness icon/badge line without changing
+   the established hero padding. A small top offset removes the redundant gap
+   between the normal-flow site header and this individual test hero. */
+body:has(#test) .page-hero{margin-block-start:-10px!important;}
+body:has(#test) .page-hero .sa-icon{
+  display:inline-block!important;
+  width:1.1em!important;
+  height:1.1em!important;
+  line-height:1!important;
+  vertical-align:baseline!important;
+  margin:0 6px 0 0!important;
+  padding:0!important;
+  font-size:1.1rem!important;
+}
+body:has(#test) .page-hero .sa-badge{
+  display:inline-block!important;
+  line-height:1.1!important;
+  vertical-align:baseline!important;
+  margin:0!important;
+  padding:0 .45rem!important;
+  font-size:.68rem!important;
+}
+@media(max-width:700px){
+  body:has(#test) .page-hero .sa-icon{font-size:1rem!important;}
+  body:has(#test) .page-hero .sa-badge{font-size:.62rem!important;}
+}
