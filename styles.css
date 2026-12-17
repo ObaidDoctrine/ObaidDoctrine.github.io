@@ -706,3 +706,10 @@ main.wrap.od-lab-has-visual>:nth-child(n+5){grid-column:1/-1}
 html[lang="ur"] .pillar-hero.od-has-visual>*:not(.od-visual-figure){grid-column:2;text-align:right}
 html[lang="ur"] .pillar-hero.od-has-visual>.od-visual-figure{grid-column:1;grid-row:1/span 8}
 @media(max-width:760px){.pillar-hero.od-has-visual{grid-template-columns:minmax(0,1fr);row-gap:16px}.pillar-hero.od-has-visual>*:not(.od-visual-figure),html[lang="ur"] .pillar-hero.od-has-visual>*:not(.od-visual-figure){grid-column:1;grid-row:auto}.pillar-hero.od-has-visual>.od-visual-figure,html[lang="ur"] .pillar-hero.od-has-visual>.od-visual-figure{grid-column:1;grid-row:auto;max-width:640px;margin-inline:auto}}
+
+/* Compact the existing Mind Test icon/badge row; keep title spacing consistent on phones and desktop. */
+body:has(#test) .page-hero .sa-icon,
+body:has(#test) .page-hero .sa-badge{display:inline;line-height:1.2;vertical-align:baseline;margin:0;padding:0}
+body:has(#test) .page-hero .sa-icon{font-size:1.1rem!important;margin-inline-end:6px!important}
+body:has(#test) .page-hero .sa-badge{font-size:.68rem!important}
+@media(max-width:700px){body:has(#test) .page-hero .sa-icon{font-size:1rem!important}body:has(#test) .page-hero .sa-badge{font-size:.62rem!important}}
