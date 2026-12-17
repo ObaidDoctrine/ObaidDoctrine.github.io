@@ -34,7 +34,7 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -58,10 +58,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-internal val DoctrineOrange = Color(0xFFF47721)
-internal val DoctrineCream = Color(0xFFFFF3E8)
-internal val DoctrineInk = Color(0xFF171717)
-internal val MutedText = Color(0xFFB8B2AC)
+internal val DoctrineOrange = Color(0xFF008C8C)
+internal val DoctrineCream = Color(0xFF172B2B)
+internal val DoctrineInk = Color(0xFFF1FAF9)
+internal val MutedText = Color(0xFF526868)
 
 class NativeMainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -151,13 +151,13 @@ private fun DoctrineApp(initialAuthCode: String? = null, initialAuthFlow: String
     val icons = listOf(Icons.Filled.Home, Icons.Filled.Explore, Icons.Filled.MenuBook, Icons.Filled.BookmarkBorder, Icons.Filled.PersonOutline)
 
     CompositionLocalProvider(LocalLayoutDirection provides if (isUrdu) LayoutDirection.Rtl else LayoutDirection.Ltr) {
-    MaterialTheme(colorScheme = darkColorScheme(
+    MaterialTheme(colorScheme = lightColorScheme(
         primary = DoctrineOrange,
         onPrimary = DoctrineInk,
         background = DoctrineInk,
-        surface = Color(0xFF222222),
+        surface = Color(0xFFFFFFFF),
         onSurface = DoctrineCream,
-        secondary = Color(0xFFFF9B45)
+        secondary = Color(0xFF006666)
     )) {
         Scaffold(
             containerColor = DoctrineInk,
@@ -181,7 +181,7 @@ private fun DoctrineApp(initialAuthCode: String? = null, initialAuthFlow: String
                 }
             },
             bottomBar = {
-                NavigationBar(containerColor = Color(0xFF202020), contentColor = DoctrineCream) {
+                NavigationBar(containerColor = Color(0xFFE0F2F1), contentColor = DoctrineCream) {
                     tabs.forEachIndexed { index, label ->
                         NavigationBarItem(
                             selected = selectedTab == index,
@@ -393,7 +393,7 @@ private fun HomeScreen(padding: PaddingValues, isUrdu: Boolean, onSection: (Int)
         item {
             Column(
                 Modifier.fillMaxWidth().background(
-                    brush = androidx.compose.ui.graphics.Brush.linearGradient(listOf(Color(0xFF33251C), Color(0xFF1F1D1B))),
+                    brush = androidx.compose.ui.graphics.Brush.linearGradient(listOf(Color(0xFFE0F2F1), Color(0xFF1F1D1B))),
                     shape = RoundedCornerShape(26.dp)
                 ).padding(22.dp)
             ) {
@@ -445,7 +445,7 @@ private fun SectionCard(section: AppSection, isUrdu: Boolean = false, onClick: (
     Card(
         modifier = Modifier.fillMaxWidth().clickable(onClick = onClick),
         shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFF252525))
+        colors = CardDefaults.cardColors(containerColor = Color(0xFFF1FAF9))
     ) {
         Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(48.dp).background(section.tint.copy(alpha = 0.16f), CircleShape), contentAlignment = Alignment.Center) {
@@ -474,7 +474,7 @@ private fun SectionDetail(section: AppSection, padding: PaddingValues, isUrdu: B
         Spacer(Modifier.height(8.dp))
         Text(if (isUrdu) section.subtitleUr else section.subtitle, color = MutedText, fontSize = 15.sp)
         Spacer(Modifier.height(24.dp))
-        Surface(color = Color(0xFF252525), shape = RoundedCornerShape(18.dp)) {
+        Surface(color = Color(0xFFF1FAF9), shape = RoundedCornerShape(18.dp)) {
             Text(
                 if (isUrdu) "یہ حصہ تصدیق شدہ انگریزی اور اردو ویب مواد سے منسلک کیا جا رہا ہے۔ مضامین، ٹیسٹس اور اکاؤنٹ سے محفوظ وسائل اپنے اصل تعلیمی مفہوم کے ساتھ شامل کیے جائیں گے۔" else "This native section is being connected to the verified English and Urdu website content. Articles, tests and account-protected resources will be added without changing their original educational meaning.",
                 Modifier.padding(18.dp),
