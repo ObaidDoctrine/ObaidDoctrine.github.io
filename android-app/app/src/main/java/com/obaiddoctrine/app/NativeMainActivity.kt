@@ -308,7 +308,7 @@ private fun SectionDetail(section: AppSection, padding: PaddingValues, isUrdu: B
         Spacer(Modifier.height(24.dp))
         Surface(color = Color(0xFFF1FAF9), shape = RoundedCornerShape(18.dp)) {
             Text(
-                if (isUrdu) "یہ حصہ تصدیق شدہ انگریزی اور اردو ویب مواد سے منسلک کیا جا رہا ہے۔ مضامین، ٹیسٹس اور اکاؤنٹ سے محفوظ وسائل اپنے اصل تعلیمی مفہوم کے ساتھ شامل کیے جائیں گے۔" else "This native section is being connected to the verified English and Urdu website content. Articles, tests and account-protected resources will be added without changing their original educational meaning.",
+                if (isUrdu) "یہ حصہ تصدیق شدہ انگریزی اور اردو ویب مواد سے منسلک کیا جا رہا ہے۔ مضامین، ٹیسٹس اور اکاؤنٹ سے محفوظ وسائل اپنے اصل تعلیمی مفہوم کے ساتھ شامل کیے جائیں گے۔" else "This native section is being connected to the verified English and Urdu website content. Articles, tests and public learning resources will be added without changing their original educational meaning.",
                 Modifier.padding(18.dp),
                 color = DoctrineCream,
                 lineHeight = 23.sp
