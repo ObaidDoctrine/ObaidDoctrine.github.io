@@ -10,15 +10,15 @@
     "standalone"
   ],
   "orientation": "portrait-primary",
-  "background_color": "#F4FBFA",
+  "background_color": "#FFFFFF",
   "theme_color": "#0F766E",
   "lang": "en",
   "dir": "ltr",
   "icons": [
     {
-      "src": "/assets/od-app-logo.svg",
+      "src": "/assets/brand-profile.png",
       "sizes": "any",
-      "type": "image/svg+xml",
+      "type": "image/png",
       "purpose": "any"
     }
   ],
