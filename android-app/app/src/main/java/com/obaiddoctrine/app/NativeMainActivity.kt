@@ -37,12 +37,10 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.layout.ContentScale
@@ -50,10 +48,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
-import kotlinx.coroutines.launch
 import com.obaiddoctrine.app.content.BookmarkRepository
-import com.obaiddoctrine.app.auth.NhostAuthRepository
-import com.obaiddoctrine.app.auth.MfaRequiredException
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -70,8 +65,6 @@ class NativeMainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent { DoctrineApp(
-            initialAuthCode = intent?.data?.getQueryParameter("code"),
-            initialAuthFlow = intent?.data?.getQueryParameter("flow")
         ) }
     }
 
@@ -104,53 +97,23 @@ private val sections = listOf(
 )
 
 @Composable
-private fun DoctrineApp(initialAuthCode: String? = null, initialAuthFlow: String? = null) {
+private fun DoctrineApp() {
     var selectedTab by remember { mutableIntStateOf(0) }
     var selectedSection by remember { mutableIntStateOf(-1) }
-    var session by remember { mutableStateOf<NhostAuthRepository.Session?>(null) }
-    var authLoading by remember { mutableStateOf(true) }
-    var authMessage by remember { mutableStateOf<String?>(null) }
-    var authMessageIsError by remember { mutableStateOf(false) }
-    var passwordResetMode by remember { mutableStateOf(false) }
-    var mfaRequired by remember { mutableStateOf(false) }
     var selectedArticlePath by remember { mutableStateOf<String?>(null) }
     var selectedTestSlug by remember { mutableStateOf<String?>(null) }
     val context = LocalContext.current
-    val authRepository = remember { NhostAuthRepository(context) }
     val bookmarkRepository = remember { BookmarkRepository(context) }
     var bookmarks by remember { mutableStateOf(bookmarkRepository.getAll()) }
-    val scope = rememberCoroutineScope()
 
-    LaunchedEffect(initialAuthCode, initialAuthFlow) {
-        if (!initialAuthCode.isNullOrBlank()) {
-            authLoading = true
-            try {
-                session = authRepository.exchangeAuthorizationCode(initialAuthCode)
-                passwordResetMode = initialAuthFlow == "reset"
-                authMessage = "Your email is verified. Your account is ready."
-                authMessageIsError = false
-                selectedTab = 1
-            } catch (error: Exception) {
-                authMessage = error.message ?: "Unable to complete email verification."
-                authMessageIsError = true
-            } finally {
-                authLoading = false
-            }
-        } else {
-            session = authRepository.restoreSession()
-            authLoading = false
-        }
-    }
-
-    val isAuthenticated = session != null
     var isUrdu by remember {
         mutableStateOf(
             context.getSharedPreferences("od_app_preferences", android.content.Context.MODE_PRIVATE)
                 .getBoolean("language_urdu", java.util.Locale.getDefault().language == "ur")
         )
     }
-    val tabs = if (isUrdu) listOf("ہوم", "دریافت", "مضامین", "لائبریری", "پروفائل")
-        else listOf("Home", "Explore", "Articles", "Library", "Profile")
+    val tabs = if (isUrdu) listOf("ہوم", "دریافت", "مضامین", "لائبریری", "تعارف")
+        else listOf("Home", "Explore", "Articles", "Library", "About")
     val icons = listOf(Icons.Filled.Home, Icons.Filled.Explore, Icons.Filled.MenuBook, Icons.Filled.BookmarkBorder, Icons.Filled.PersonOutline)
 
     CompositionLocalProvider(LocalLayoutDirection provides if (isUrdu) LayoutDirection.Rtl else LayoutDirection.Ltr) {
@@ -198,111 +161,6 @@ private fun DoctrineApp(initialAuthCode: String? = null, initialAuthFlow: String
         ) { padding ->
             when {
                 selectedTab == 0 && selectedSection < 0 && selectedArticlePath == null -> HomeScreen(padding, isUrdu, onSection = { selectedSection = it })
-                authLoading -> SimpleStateScreen("Secure account check", "Restoring your OBAID DOCTRINE account session…", padding)
-                mfaRequired -> MfaScreen(
-                    padding = padding,
-                    isUrdu = isUrdu,
-                    statusMessage = authMessage,
-                    statusIsError = authMessageIsError,
-                    onVerify = { otp ->
-                        authMessage = null
-                        scope.launch {
-                            authLoading = true
-                            try {
-                                session = authRepository.verifyMfaTotp(otp)
-                                mfaRequired = false
-                            } catch (error: Exception) {
-                                authMessage = error.message ?: "Unable to verify the authenticator code."
-                                authMessageIsError = true
-                            } finally {
-                                authLoading = false
-                            }
-                        }
-                    }
-                )
-                passwordResetMode -> PasswordResetScreen(
-                    padding = padding,
-                    isUrdu = isUrdu,
-                    statusMessage = authMessage,
-                    statusIsError = authMessageIsError,
-                    onSubmit = { newPassword ->
-                        authMessage = null
-                        scope.launch {
-                            authLoading = true
-                            try {
-                                authRepository.changePassword(newPassword)
-                                session = null
-                                passwordResetMode = false
-                                authMessage = "Password updated. Please sign in with your new password."
-                                authMessageIsError = false
-                                selectedTab = 1
-                            } catch (error: Exception) {
-                                authMessage = error.message ?: "Unable to update your password."
-                                authMessageIsError = true
-                            } finally {
-                                authLoading = false
-                            }
-                        }
-                    }
-                )
-                !isAuthenticated -> AuthScreen(
-                    padding = padding,
-                    isUrdu = isUrdu,
-                    statusMessage = authMessage,
-                    statusIsError = authMessageIsError,
-                    onSignIn = { email, password ->
-                        authMessage = null
-                        scope.launch {
-                            authLoading = true
-                            try {
-                                session = authRepository.signIn(email, password)
-                            } catch (_: MfaRequiredException) {
-                                mfaRequired = true
-                                authMessage = "Two-factor authentication is enabled for this account."
-                                authMessageIsError = false
-                            } catch (error: Exception) {
-                                authMessage = error.message ?: "Unable to sign in. Please try again."
-                                authMessageIsError = true
-                            } finally {
-                                authLoading = false
-                            }
-                        }
-                    },
-                    onPasswordReset = { email ->
-                        authMessage = null
-                        scope.launch {
-                            authLoading = true
-                            try {
-                                authRepository.requestPasswordReset(email)
-                                authMessage = "If this email belongs to an account, a password reset link will be sent."
-                                authMessageIsError = false
-                            } catch (error: Exception) {
-                                authMessage = error.message ?: "Unable to request a password reset."
-                                authMessageIsError = true
-                            } finally {
-                                authLoading = false
-                            }
-                        }
-                    },
-                    onSignUp = { email, password, displayName ->
-                        authMessage = null
-                        scope.launch {
-                            authLoading = true
-                            try {
-                                session = authRepository.signUp(email, password, displayName)
-                                if (session == null) {
-                                    authMessage = "Account created. Open the verification email on this device to finish setup."
-                                    authMessageIsError = false
-                                }
-                            } catch (error: Exception) {
-                                authMessage = error.message ?: "Unable to create your account. Please try again."
-                                authMessageIsError = true
-                            } finally {
-                                authLoading = false
-                            }
-                        }
-                    }
-                )
                 selectedArticlePath != null -> ArticleReaderScreen(
                     padding = padding,
                     path = selectedArticlePath.orEmpty(),
@@ -336,39 +194,7 @@ private fun DoctrineApp(initialAuthCode: String? = null, initialAuthFlow: String
                     onOpenArticle = { selectedArticlePath = it },
                     onRemoveBookmark = { path -> bookmarkRepository.remove(path); bookmarks = bookmarkRepository.getAll() }
                 )
-                else -> AuthenticatedProfileScreen(
-                    padding = padding,
-                    isUrdu = isUrdu,
-                    email = session?.user?.email.orEmpty(),
-                    errorMessage = authMessage,
-                    onOpenAccountDeletion = {
-                        val deletionIntent = android.content.Intent(
-                            android.content.Intent.ACTION_VIEW,
-                            android.net.Uri.parse("https://www.obaiddoctrine.com/delete-account/")
-                        )
-                        try {
-                            context.startActivity(deletionIntent)
-                        } catch (_: android.content.ActivityNotFoundException) {
-                            authMessage = if (isUrdu) "ویب براؤزر دستیاب نہیں۔ براہِ کرم ویب سائٹ کھولیں۔" else "No browser is available. Please open the website manually."
-                            authMessageIsError = true
-                        }
-                    },
-                    onSignOut = {
-                        authMessage = null
-                        scope.launch {
-                            authLoading = true
-                            try {
-                                authRepository.signOut()
-                                session = null
-                                selectedSection = -1
-                            } catch (error: Exception) {
-                                authMessage = error.message ?: "Unable to sign out. Please try again."
-                            } finally {
-                                authLoading = false
-                            }
-                        }
-                    }
-                )
+                else -> AboutSettingsScreen(padding, isUrdu)
             }
         }
     }
@@ -497,5 +323,28 @@ private fun SimpleStateScreen(title: String, message: String, padding: PaddingVa
         Text(title, color = DoctrineCream, fontSize = 28.sp, fontWeight = FontWeight.Bold)
         Spacer(Modifier.height(12.dp))
         Text(message, color = MutedText, fontSize = 15.sp, lineHeight = 23.sp)
+    }
+}
+
+@Composable
+private fun AboutSettingsScreen(padding: PaddingValues, isUrdu: Boolean) {
+    Column(Modifier.fillMaxSize().padding(padding).padding(24.dp)) {
+        Text(if (isUrdu) "OBAID DOCTRINE" else "OBAID DOCTRINE", color = DoctrineOrange, fontSize = 12.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.5.sp)
+        Spacer(Modifier.height(12.dp))
+        Text(if (isUrdu) "تعارف اور ترتیبات" else "About & Settings", color = DoctrineCream, fontSize = 27.sp, fontWeight = FontWeight.ExtraBold)
+        Spacer(Modifier.height(12.dp))
+        Text(if (isUrdu) "نفسیات، انسانی رویّوں، تعلقات اور ذاتی نشوونما کے بارے میں آزاد تعلیمی مواد۔ یہ ایپ بغیر اکاؤنٹ، سائن اِن یا ذاتی رجسٹریشن کے استعمال کی جا سکتی ہے۔" else "Independent educational content about psychology, human behaviour, relationships and personal development. This app is open to everyone without an account, sign-in or registration.", color = MutedText, fontSize = 15.sp, lineHeight = 24.sp)
+        Spacer(Modifier.height(20.dp))
+        Surface(color = Color(0xFFE0F2F1), shape = RoundedCornerShape(16.dp)) {
+            Column(Modifier.fillMaxWidth().padding(18.dp)) {
+                Text(if (isUrdu) "زبان" else "Language", color = DoctrineCream, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                Spacer(Modifier.height(6.dp))
+                Text(if (isUrdu) "اوپر موجود زبان کے بٹن سے اردو یا English منتخب کریں۔" else "Use the language switch at the top of the app to choose English or Urdu.", color = MutedText, fontSize = 13.sp, lineHeight = 20.sp)
+                Spacer(Modifier.height(10.dp))
+                Text(if (isUrdu) "بک مارکس اسی ڈیوائس پر محفوظ ہوتے ہیں۔" else "Bookmarks are stored locally on this device.", color = MutedText, fontSize = 13.sp, lineHeight = 20.sp)
+            }
+        }
+        Spacer(Modifier.height(20.dp))
+        Text("BETTER MIND • BETTER CHARACTER • BETTER LIFE", color = DoctrineOrange, fontSize = 11.sp, fontWeight = FontWeight.Bold)
     }
 }
