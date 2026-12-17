@@ -79,7 +79,7 @@ internal fun AuthScreen(
         )
         if (!statusMessage.isNullOrBlank()) {
             Spacer(Modifier.height(12.dp))
-            Text(statusMessage, color = if (statusIsError) Color(0xFFFF9B9B) else Color(0xFF9AD7A8), fontSize = 13.sp, lineHeight = 19.sp)
+            Text(statusMessage, color = if (statusIsError) Color(0xFFFF9B9B) else Color(0xFF006666), fontSize = 13.sp, lineHeight = 19.sp)
         }
         Spacer(Modifier.height(20.dp))
         Button(
