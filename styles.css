@@ -748,3 +748,33 @@ body:has(#test) .page-hero .sa-badge{
   body:has(#test) .page-hero .sa-icon{font-size:1rem!important;}
   body:has(#test) .page-hero .sa-badge{font-size:.62rem!important;}
 }
+
+
+/* Final geometry correction: keep the icon visually present but out of the
+   badge/title flow. This removes the extra inline line-box while preserving
+   the tested 12px desktop / 8px mobile hero padding. */
+body:has(#test) .page-hero{position:relative!important;margin-block-start:-5px!important;}
+body:has(#test) .page-hero .sa-icon{
+  position:absolute!important;
+  inset-block-start:8px!important;
+  inset-inline-start:0!important;
+  display:inline-block!important;
+  width:1.1em!important;height:1.1em!important;
+  line-height:1!important;
+  margin:0!important;padding:0!important;
+  font-size:1.1rem!important;
+  vertical-align:baseline!important;
+}
+body:has(#test) .page-hero .sa-badge{
+  display:inline-block!important;
+  margin:0 0 0 24px!important;
+  margin-inline-start:24px!important;
+  padding:0 .45rem!important;
+  line-height:1.1!important;
+  vertical-align:baseline!important;
+  font-size:.68rem!important;
+}
+@media(max-width:700px){
+  body:has(#test) .page-hero .sa-icon{font-size:1rem!important;}
+  body:has(#test) .page-hero .sa-badge{font-size:.62rem!important;}
+}
