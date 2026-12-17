@@ -713,3 +713,10 @@ body:has(#test) .page-hero .sa-badge{display:inline;line-height:1.2;vertical-ali
 body:has(#test) .page-hero .sa-icon{font-size:1.1rem!important;margin-inline-end:6px!important}
 body:has(#test) .page-hero .sa-badge{font-size:.68rem!important}
 @media(max-width:700px){body:has(#test) .page-hero .sa-icon{font-size:1rem!important}body:has(#test) .page-hero .sa-badge{font-size:.62rem!important}}
+
+/* Override later page-local badge declarations as well as the base stylesheet. */
+body:has(#test) .page-hero .sa-icon,
+body:has(#test) .page-hero .sa-badge{display:inline!important;line-height:1.2!important;vertical-align:baseline!important;margin-block:0!important;padding-block:0!important}
+body:has(#test) .page-hero .sa-icon{font-size:1.1rem!important;margin-inline-end:6px!important}
+body:has(#test) .page-hero .sa-badge{font-size:.68rem!important;padding-inline:.45rem!important}
+@media(max-width:700px){body:has(#test) .page-hero .sa-icon{font-size:1rem!important}body:has(#test) .page-hero .sa-badge{font-size:.62rem!important}}
