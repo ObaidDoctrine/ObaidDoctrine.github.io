@@ -689,3 +689,11 @@ html,body{background-color:var(--od-brand-pale);color:var(--od-ink)}
 html[lang="ur"] .page-hero.od-has-visual>*:not(.od-visual-figure){grid-column:2;text-align:right}
 html[lang="ur"] .page-hero.od-has-visual>.od-visual-figure{grid-column:1;grid-row:1/span 12}
 @media(max-width:760px){.page-hero.od-has-visual{grid-template-columns:minmax(0,1fr);row-gap:18px;padding-inline:20px}.page-hero.od-has-visual>*:not(.od-visual-figure),html[lang="ur"] .page-hero.od-has-visual>*:not(.od-visual-figure){grid-column:1;grid-row:auto}.page-hero.od-has-visual>.od-visual-figure,html[lang="ur"] .page-hero.od-has-visual>.od-visual-figure{grid-column:1;grid-row:auto;max-width:640px;margin-inline:auto}.od-visual-figure img{border-radius:18px}}
+
+
+/* Learning Lab intro visual — preserves the bilingual activity flow below. */
+main.wrap.od-lab-has-visual{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr);column-gap:clamp(24px,5vw,68px);align-items:center}
+main.wrap.od-lab-has-visual>:nth-child(-n+3){grid-column:1;min-width:0}
+main.wrap.od-lab-has-visual>.od-visual-figure{grid-column:2;grid-row:1/4;width:100%;margin:0}
+main.wrap.od-lab-has-visual>:nth-child(n+5){grid-column:1/-1}
+@media(max-width:760px){main.wrap.od-lab-has-visual{grid-template-columns:minmax(0,1fr);row-gap:16px}main.wrap.od-lab-has-visual>:nth-child(-n+3),main.wrap.od-lab-has-visual>:nth-child(n+5){grid-column:1;grid-row:auto}main.wrap.od-lab-has-visual>.od-visual-figure{grid-column:1;grid-row:4;max-width:640px;margin-inline:auto}}

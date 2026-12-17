@@ -446,9 +446,11 @@
   const path = rawPath.length > 1 ? rawPath.replace(/\/+$/, "") : rawPath;
   const item = covers[path] || urTestCovers[path];
   if (!item) return;
-  const hero = document.querySelector("main .page-hero, main .hero");
+  const isLearningLab = path === "/learning-lab.html" || path === "/learning-lab";
+  const hero = isLearningLab
+    ? document.querySelector("main.wrap")
+    : document.querySelector("main .page-hero, main .hero");
   if (!hero || hero.querySelector(".od-visual-figure")) return;
-  hero.classList.add("od-has-visual");
   const figure = document.createElement("figure");
   figure.className = "od-visual-figure";
   const image = document.createElement("img");
@@ -456,5 +458,13 @@
   image.width = item.width || 1200; image.height = item.height || 675;
   image.loading = "eager"; image.decoding = "async";
   image.setAttribute("fetchpriority", "high");
-  figure.appendChild(image); hero.appendChild(figure);
+  figure.appendChild(image);
+  if (isLearningLab) {
+    hero.classList.add("od-lab-has-visual");
+    const lead = hero.querySelector(":scope > .lead");
+    if (lead) lead.after(figure); else hero.prepend(figure);
+  } else {
+    hero.classList.add("od-has-visual");
+    hero.appendChild(figure);
+  }
 })();
