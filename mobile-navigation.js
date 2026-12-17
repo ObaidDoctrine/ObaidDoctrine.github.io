@@ -444,7 +444,7 @@
   };
   const rawPath = window.location.pathname || "/";
   const path = rawPath.length > 1 ? rawPath.replace(/\/+$/, "") : rawPath;
-  const item = covers[path];
+  const item = covers[path] || urTestCovers[path];
   if (!item) return;
   const hero = document.querySelector("main .page-hero, main .hero");
   if (!hero || hero.querySelector(".od-visual-figure")) return;
