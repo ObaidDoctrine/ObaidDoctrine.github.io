@@ -89,15 +89,15 @@ private data class AppSection(
 )
 
 private val sections = listOf(
-    AppSection("Psychology", "Understand the mind and how it works", "Ψ", Color(0xFFB79AE8), "نفسیات", "ذہن اور اس کے کام کرنے کے طریقے کو سمجھیں"),
-    AppSection("Human Behaviour", "Explore the patterns behind behaviour", "◉", Color(0xFF73B9C7), "انسانی رویّے", "انسانی رویّوں کے پیچھے موجود نمونے دریافت کریں"),
-    AppSection("Relationships", "Build healthier human connections", "♡", Color(0xFFE58D9A), "تعلقات", "صحت مند انسانی روابط استوار کریں"),
-    AppSection("Marriage & Family", "Knowledge for stronger family life", "⌂", Color(0xFF80B99A), "شادی اور خاندان", "مضبوط خاندانی زندگی کے لیے علم"),
-    AppSection("Women", "Research-led knowledge and perspectives", "✳", Color(0xFFD6A45E), "خواتین", "تحقیق پر مبنی علم اور نقطۂ نظر"),
-    AppSection("Self Improvement", "Develop awareness and character", "↗", Color(0xFF8DA9E8), "ذاتی بہتری", "شعور اور کردار کو پروان چڑھائیں"),
+    AppSection("Psychology", "Understand the mind and how it works", "Ψ", Color(0xFF008C8C), "نفسیات", "ذہن اور اس کے کام کرنے کے طریقے کو سمجھیں"),
+    AppSection("Human Behaviour", "Explore the patterns behind behaviour", "◉", Color(0xFF006666), "انسانی رویّے", "انسانی رویّوں کے پیچھے موجود نمونے دریافت کریں"),
+    AppSection("Relationships", "Build healthier human connections", "♡", Color(0xFF008C8C), "تعلقات", "صحت مند انسانی روابط استوار کریں"),
+    AppSection("Marriage & Family", "Knowledge for stronger family life", "⌂", Color(0xFF006666), "شادی اور خاندان", "مضبوط خاندانی زندگی کے لیے علم"),
+    AppSection("Women", "Research-led knowledge and perspectives", "✳", Color(0xFF008C8C), "خواتین", "تحقیق پر مبنی علم اور نقطۂ نظر"),
+    AppSection("Self Improvement", "Develop awareness and character", "↗", Color(0xFF006666), "ذاتی بہتری", "شعور اور کردار کو پروان چڑھائیں"),
     AppSection("Mind Tests", "Reflect on your thinking and behaviour", "◇", DoctrineOrange, "ذہنی ٹیسٹس", "اپنی سوچ اور رویّوں پر غور کریں"),
-    AppSection("Research Insights", "Explore evidence and new findings", "⌕", Color(0xFF75B8A7), "تحقیقی بصیرت", "شواہد اور نئی دریافتیں دریافت کریں"),
-    AppSection("Learning Lab", "Learn through guided knowledge", "▤", Color(0xFFB39AD6), "سیکھنے کی تجربہ گاہ", "رہنمائی کے ساتھ علم حاصل کریں")
+    AppSection("Research Insights", "Explore evidence and new findings", "⌕", Color(0xFF008C8C), "تحقیقی بصیرت", "شواہد اور نئی دریافتیں دریافت کریں"),
+    AppSection("Learning Lab", "Learn through guided knowledge", "▤", Color(0xFF006666), "سیکھنے کی تجربہ گاہ", "رہنمائی کے ساتھ علم حاصل کریں")
 )
 
 @Composable
@@ -393,7 +393,7 @@ private fun HomeScreen(padding: PaddingValues, isUrdu: Boolean, onSection: (Int)
         item {
             Column(
                 Modifier.fillMaxWidth().background(
-                    brush = androidx.compose.ui.graphics.Brush.linearGradient(listOf(Color(0xFFE0F2F1), Color(0xFF1F1D1B))),
+                    brush = androidx.compose.ui.graphics.Brush.linearGradient(listOf(Color(0xFFE0F2F1), Color(0xFFE0F2F1))),
                     shape = RoundedCornerShape(26.dp)
                 ).padding(22.dp)
             ) {
