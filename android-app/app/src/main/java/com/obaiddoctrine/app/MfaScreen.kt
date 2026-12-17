@@ -40,11 +40,11 @@ internal fun MfaScreen(
         Modifier.fillMaxSize().padding(padding).padding(horizontal = 24.dp, vertical = 28.dp),
         verticalArrangement = Arrangement.Center
     ) {
-        Text(if (isUrdu) "اکاؤنٹ کی سکیورٹی" else "ACCOUNT SECURITY", color = Color(0xFFF47721), fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.8.sp)
+        Text(if (isUrdu) "اکاؤنٹ کی سکیورٹی" else "ACCOUNT SECURITY", color = Color(0xFF008C8C), fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.8.sp)
         Spacer(Modifier.height(12.dp))
-        Text(if (isUrdu) "اپنی شناخت کی تصدیق کریں۔" else "Verify it’s you.", color = Color(0xFFFFF3E8), fontSize = 29.sp, fontWeight = FontWeight.ExtraBold)
+        Text(if (isUrdu) "اپنی شناخت کی تصدیق کریں۔" else "Verify it’s you.", color = Color(0xFF172B2B), fontSize = 29.sp, fontWeight = FontWeight.ExtraBold)
         Spacer(Modifier.height(10.dp))
-        Text(if (isUrdu) "سائن اِن مکمل کرنے کے لیے اپنی Authenticator ایپ کا موجودہ کوڈ درج کریں۔" else "Enter the current code from your authenticator app to complete sign in.", color = Color(0xFFB8B2AC), fontSize = 14.sp, lineHeight = 21.sp)
+        Text(if (isUrdu) "سائن اِن مکمل کرنے کے لیے اپنی Authenticator ایپ کا موجودہ کوڈ درج کریں۔" else "Enter the current code from your authenticator app to complete sign in.", color = Color(0xFF526868), fontSize = 14.sp, lineHeight = 21.sp)
         Spacer(Modifier.height(24.dp))
         OutlinedTextField(
             value = otp,
@@ -55,12 +55,12 @@ internal fun MfaScreen(
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
             shape = RoundedCornerShape(14.dp),
             colors = OutlinedTextFieldDefaults.colors(
-                focusedTextColor = Color(0xFFFFF3E8),
-                unfocusedTextColor = Color(0xFFFFF3E8),
-                focusedBorderColor = Color(0xFFF47721),
-                unfocusedBorderColor = Color(0xFF5B554F),
-                focusedLabelColor = Color(0xFFF47721),
-                unfocusedLabelColor = Color(0xFFB8B2AC)
+                focusedTextColor = Color(0xFF172B2B),
+                unfocusedTextColor = Color(0xFF172B2B),
+                focusedBorderColor = Color(0xFF008C8C),
+                unfocusedBorderColor = Color(0xFF9AAEAC),
+                focusedLabelColor = Color(0xFF008C8C),
+                unfocusedLabelColor = Color(0xFF526868)
             )
         )
         if (!statusMessage.isNullOrBlank()) {
@@ -73,7 +73,7 @@ internal fun MfaScreen(
             enabled = otp.length in 6..8,
             modifier = Modifier.fillMaxWidth().height(54.dp),
             shape = RoundedCornerShape(16.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFF47721), contentColor = Color(0xFF171717))
+            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF008C8C), contentColor = Color(0xFFFFFFFF))
         ) {
             Text(if (isUrdu) "تصدیق کرکے سائن اِن کریں" else "VERIFY & SIGN IN", fontWeight = FontWeight.ExtraBold, letterSpacing = 1.sp)
         }
