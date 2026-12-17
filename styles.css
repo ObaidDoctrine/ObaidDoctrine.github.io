@@ -679,3 +679,102 @@ html,body{background-color:var(--od-brand-pale);color:var(--od-ink)}
 .form input:focus,.form textarea:focus{border-color:var(--od-brand);outline-color:rgba(25,108,105,.2)}
 .od-skip-link{border-color:var(--od-brand);color:var(--od-brand);background:#FFFFFF}
 .od-skip-link:focus{outline-color:var(--od-brand-bright)}
+
+
+/* Page-specific editorial visuals — teal identity, responsive and language-aware. */
+.page-hero.od-has-visual{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(260px,.88fr);align-items:center;column-gap:clamp(24px,5vw,68px);row-gap:8px;max-width:1360px;margin-inline:auto;padding-inline:clamp(20px,4vw,64px)}
+.page-hero.od-has-visual>*:not(.od-visual-figure){grid-column:1;min-width:0}
+.page-hero.od-has-visual>.od-visual-figure{grid-column:2;grid-row:1/span 12;width:100%;margin:0;align-self:center}
+.od-visual-figure img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;border:1px solid rgba(45,73,72,.12);border-radius:24px;background:#F0FCFB;box-shadow:0 18px 48px rgba(45,73,72,.10)}
+html[lang="ur"] .page-hero.od-has-visual>*:not(.od-visual-figure){grid-column:2;text-align:right}
+html[lang="ur"] .page-hero.od-has-visual>.od-visual-figure{grid-column:1;grid-row:1/span 12}
+@media(max-width:760px){.page-hero.od-has-visual{grid-template-columns:minmax(0,1fr);row-gap:18px;padding-inline:20px}.page-hero.od-has-visual>*:not(.od-visual-figure),html[lang="ur"] .page-hero.od-has-visual>*:not(.od-visual-figure){grid-column:1;grid-row:auto}.page-hero.od-has-visual>.od-visual-figure,html[lang="ur"] .page-hero.od-has-visual>.od-visual-figure{grid-column:1;grid-row:auto;max-width:640px;margin-inline:auto}.od-visual-figure img{border-radius:18px}}
+
+
+/* Learning Lab intro visual — preserves the bilingual activity flow below. */
+main.wrap.od-lab-has-visual{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr);column-gap:clamp(24px,5vw,68px);align-items:center}
+main.wrap.od-lab-has-visual>:nth-child(-n+3){grid-column:1;min-width:0}
+main.wrap.od-lab-has-visual>.od-visual-figure{grid-column:2;grid-row:1/4;width:100%;margin:0}
+main.wrap.od-lab-has-visual>:nth-child(n+5){grid-column:1/-1}
+@media(max-width:760px){main.wrap.od-lab-has-visual{grid-template-columns:minmax(0,1fr);row-gap:16px}main.wrap.od-lab-has-visual>:nth-child(-n+3),main.wrap.od-lab-has-visual>:nth-child(n+5){grid-column:1;grid-row:auto}main.wrap.od-lab-has-visual>.od-visual-figure{grid-column:1;grid-row:4;max-width:640px;margin-inline:auto}}
+
+
+/* Urdu pillar hubs use their existing .pillar-hero component. */
+.pillar-hero.od-has-visual{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(260px,.88fr);align-items:center;column-gap:clamp(24px,5vw,68px);row-gap:8px;padding:clamp(20px,4vw,48px)}
+.pillar-hero.od-has-visual>*:not(.od-visual-figure){grid-column:1;min-width:0}
+.pillar-hero.od-has-visual>.od-visual-figure{grid-column:2;grid-row:1/span 8;width:100%;margin:0}
+html[lang="ur"] .pillar-hero.od-has-visual>*:not(.od-visual-figure){grid-column:2;text-align:right}
+html[lang="ur"] .pillar-hero.od-has-visual>.od-visual-figure{grid-column:1;grid-row:1/span 8}
+@media(max-width:760px){.pillar-hero.od-has-visual{grid-template-columns:minmax(0,1fr);row-gap:16px}.pillar-hero.od-has-visual>*:not(.od-visual-figure),html[lang="ur"] .pillar-hero.od-has-visual>*:not(.od-visual-figure){grid-column:1;grid-row:auto}.pillar-hero.od-has-visual>.od-visual-figure,html[lang="ur"] .pillar-hero.od-has-visual>.od-visual-figure{grid-column:1;grid-row:auto;max-width:640px;margin-inline:auto}}
+
+/* Compact the existing Mind Test icon/badge row; keep title spacing consistent on phones and desktop. */
+body:has(#test) .page-hero .sa-icon,
+body:has(#test) .page-hero .sa-badge{display:inline;line-height:1.2;vertical-align:baseline;margin:0;padding:0}
+body:has(#test) .page-hero .sa-icon{font-size:1.1rem!important;margin-inline-end:6px!important}
+body:has(#test) .page-hero .sa-badge{font-size:.68rem!important}
+@media(max-width:700px){body:has(#test) .page-hero .sa-icon{font-size:1rem!important}body:has(#test) .page-hero .sa-badge{font-size:.62rem!important}}
+
+/* Override later page-local badge declarations as well as the base stylesheet. */
+body:has(#test) .page-hero .sa-icon,
+body:has(#test) .page-hero .sa-badge{display:inline!important;line-height:1.2!important;vertical-align:baseline!important;margin-block:0!important;padding-block:0!important}
+body:has(#test) .page-hero .sa-icon{font-size:1.1rem!important;margin-inline-end:6px!important}
+body:has(#test) .page-hero .sa-badge{font-size:.68rem!important;padding-inline:.45rem!important}
+@media(max-width:700px){body:has(#test) .page-hero .sa-icon{font-size:1rem!important}body:has(#test) .page-hero .sa-badge{font-size:.62rem!important}}
+
+
+/* Verified E2E fix: compact the Self-Awareness icon/badge line without changing
+   the established hero padding. A small top offset removes the redundant gap
+   between the normal-flow site header and this individual test hero. */
+body:has(#test) .page-hero{margin-block-start:-10px!important;}
+body:has(#test) .page-hero .sa-icon{
+  display:inline-block!important;
+  width:1.1em!important;
+  height:1.1em!important;
+  line-height:1!important;
+  vertical-align:baseline!important;
+  margin:0 6px 0 0!important;
+  padding:0!important;
+  font-size:1.1rem!important;
+}
+body:has(#test) .page-hero .sa-badge{
+  display:inline-block!important;
+  line-height:1.1!important;
+  vertical-align:baseline!important;
+  margin:0!important;
+  padding:0 .45rem!important;
+  font-size:.68rem!important;
+}
+@media(max-width:700px){
+  body:has(#test) .page-hero .sa-icon{font-size:1rem!important;}
+  body:has(#test) .page-hero .sa-badge{font-size:.62rem!important;}
+}
+
+
+/* Final geometry correction: keep the icon visually present but out of the
+   badge/title flow. This removes the extra inline line-box while preserving
+   the tested 12px desktop / 8px mobile hero padding. */
+body:has(#test) .page-hero{position:relative!important;margin-block-start:-5px!important;}
+body:has(#test) .page-hero .sa-icon{
+  position:absolute!important;
+  inset-block-start:8px!important;
+  inset-inline-start:0!important;
+  display:inline-block!important;
+  width:1.1em!important;height:1.1em!important;
+  line-height:1!important;
+  margin:0!important;padding:0!important;
+  font-size:1.1rem!important;
+  vertical-align:baseline!important;
+}
+body:has(#test) .page-hero .sa-badge{
+  display:inline-block!important;
+  margin:0 0 0 24px!important;
+  margin-inline-start:24px!important;
+  padding:0 .45rem!important;
+  line-height:1.1!important;
+  vertical-align:baseline!important;
+  font-size:.68rem!important;
+}
+@media(max-width:700px){
+  body:has(#test) .page-hero .sa-icon{font-size:1rem!important;}
+  body:has(#test) .page-hero .sa-badge{font-size:.62rem!important;}
+}
