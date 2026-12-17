@@ -430,7 +430,7 @@
   }
 };
   const rawPath = window.location.pathname || "/";
-  const path = rawPath.length > 1 ? rawPath.replace(/\\/+$/, "") : rawPath;
+  const path = rawPath.length > 1 ? rawPath.replace(/\/+$/, "") : rawPath;
   const item = covers[path];
   if (!item) return;
   const hero = document.querySelector("main .page-hero, main .hero");
