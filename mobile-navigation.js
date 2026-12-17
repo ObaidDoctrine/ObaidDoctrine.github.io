@@ -429,6 +429,19 @@
     "height": 630
   }
 };
+
+  const urTestCovers = {
+    "/ur/mind-tests/emotional-intelligence": { src: "/assets/visuals/mind-test-emotional-intelligence-ur.svg", alt: "جذبات کو پہچاننے، سمجھنے اور مناسب جواب دینے کی تعلیمی مشق۔" },
+    "/ur/mind-tests/communication-style": { src: "/assets/visuals/mind-test-communication-style-ur.svg", alt: "گفتگو اور اظہار کے مختلف انداز سمجھنے کی تعلیمی مشق۔" },
+    "/ur/mind-tests/self-awareness": { src: "/assets/visuals/mind-test-self-awareness-ur.svg", alt: "اپنے خیالات، احساسات اور رویوں کو پہچاننے کی تعلیمی مشق۔" },
+    "/ur/mind-tests/conflict-style": { src: "/assets/visuals/mind-test-conflict-style-ur.svg", alt: "اختلاف کے دوران ردعمل اور حل کے انداز سمجھنے کی تعلیمی مشق۔" },
+    "/ur/mind-tests/motivation-goals": { src: "/assets/visuals/mind-test-motivation-goals-ur.svg", alt: "مقاصد، حوصلے اور پیش رفت کے انداز سمجھنے کی تعلیمی مشق۔" },
+    "/ur/mind-tests/stress-response": { src: "/assets/visuals/mind-test-stress-response-ur.svg", alt: "دباؤ کے دوران اپنے ردعمل کو سمجھنے کی تعلیمی مشق۔" },
+    "/ur/mind-tests/resilience-adaptability": { src: "/assets/visuals/mind-test-resilience-adaptability-ur.svg", alt: "مشکل حالات سے سنبھلنے اور تبدیلی سے مطابقت کی تعلیمی مشق۔" },
+    "/ur/mind-tests/decision-making-style": { src: "/assets/visuals/mind-test-decision-making-style-ur.svg", alt: "فیصلہ سازی کے انداز اور ترجیحات سمجھنے کی تعلیمی مشق۔" },
+    "/ur/mind-tests/relationship-communication": { src: "/assets/visuals/mind-test-relationship-communication-ur.svg", alt: "تعلقات میں گفتگو اور باہمی سمجھ بوجھ کے انداز کی تعلیمی مشق۔" },
+    "/ur/mind-tests/personality-traits": { src: "/assets/visuals/mind-test-personality-traits-ur.svg", alt: "شخصیت کے عمومی رجحانات پر غور کرنے کی تعلیمی مشق۔" }
+  };
   const rawPath = window.location.pathname || "/";
   const path = rawPath.length > 1 ? rawPath.replace(/\/+$/, "") : rawPath;
   const item = covers[path];
