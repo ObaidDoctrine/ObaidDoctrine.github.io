@@ -73,7 +73,7 @@ jobs:
       - name: Upload verified AAB artifact
         uses: actions/upload-artifact@v4
         with:
-          name: OBAID-DOCTRINE-Android-v1.0.7-AAB
+          name: OBAID-DOCTRINE-Android-v1.0.10-AAB
           path: android-app/app/build/outputs/bundle/release/app-release.aab
           if-no-files-found: error
           retention-days: 30

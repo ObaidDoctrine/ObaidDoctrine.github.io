@@ -88,7 +88,7 @@ internal fun ArticleLibraryScreen(
                     focusedTextColor = DoctrineCream,
                     unfocusedTextColor = DoctrineCream,
                     focusedBorderColor = DoctrineOrange,
-                    unfocusedBorderColor = Color(0xFF5B554F),
+                    unfocusedBorderColor = Color(0xFF9AAEAC),
                     focusedLabelColor = DoctrineOrange,
                     unfocusedLabelColor = MutedText
                 )
@@ -105,7 +105,7 @@ internal fun ArticleLibraryScreen(
                 Card(
                     modifier = Modifier.fillMaxWidth().clickable { onOpenArticle(article.path) },
                     shape = RoundedCornerShape(18.dp),
-                    colors = CardDefaults.cardColors(containerColor = Color(0xFF252525))
+                    colors = CardDefaults.cardColors(containerColor = Color(0xFFF1FAF9))
                 ) {
                     Column(Modifier.padding(17.dp)) {
                         Text(article.category.uppercase(), color = DoctrineOrange, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.1.sp)
@@ -116,7 +116,7 @@ internal fun ArticleLibraryScreen(
                             Text(article.excerpt, color = MutedText, fontSize = 13.sp, lineHeight = 19.sp, maxLines = 3)
                         }
                         Spacer(Modifier.height(10.dp))
-                        Text(if (isUrdu) "مضمون پڑھیں  ←" else "READ ARTICLE  →", color = Color(0xFFFF9B45), fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                        Text(if (isUrdu) "مضمون پڑھیں  ←" else "READ ARTICLE  →", color = Color(0xFF006666), fontSize = 11.sp, fontWeight = FontWeight.Bold)
                     }
                 }
             }
@@ -188,16 +188,16 @@ internal fun ArticleReaderScreen(
                 val block = article!!.blocks[index]
                 when (block.type) {
                     ArticleBlockType.TITLE -> Text(block.text, color = DoctrineCream, fontSize = 23.sp, fontWeight = FontWeight.Bold, lineHeight = 30.sp)
-                    ArticleBlockType.HEADING -> Text(block.text, color = Color(0xFFFF9B45), fontSize = 19.sp, fontWeight = FontWeight.Bold, lineHeight = 26.sp, modifier = Modifier.padding(top = 8.dp))
+                    ArticleBlockType.HEADING -> Text(block.text, color = Color(0xFF006666), fontSize = 19.sp, fontWeight = FontWeight.Bold, lineHeight = 26.sp, modifier = Modifier.padding(top = 8.dp))
                     ArticleBlockType.CALLOUT -> Card(
-                        colors = CardDefaults.cardColors(containerColor = Color(0xFF33251C)),
+                        colors = CardDefaults.cardColors(containerColor = Color(0xFFE0F2F1)),
                         shape = RoundedCornerShape(14.dp)
                     ) {
                         Text(block.text, color = DoctrineCream, fontSize = 14.sp, lineHeight = 23.sp, modifier = Modifier.padding(16.dp))
                     }
                     ArticleBlockType.BULLET -> Text("•  " + block.text, color = DoctrineCream, fontSize = 14.sp, lineHeight = 23.sp, modifier = Modifier.padding(start = 8.dp))
                     ArticleBlockType.NUMBERED -> Text((index + 1).toString() + ".  " + block.text, color = DoctrineCream, fontSize = 14.sp, lineHeight = 23.sp, modifier = Modifier.padding(start = 8.dp))
-                    ArticleBlockType.PARAGRAPH -> Text(block.text, color = Color(0xFFE2DCD5), fontSize = 14.sp, lineHeight = 24.sp)
+                    ArticleBlockType.PARAGRAPH -> Text(block.text, color = Color(0xFF526868), fontSize = 14.sp, lineHeight = 24.sp)
                 }
             }
             item {
@@ -236,7 +236,7 @@ internal fun SavedArticlesScreen(
         }
         if (bookmarks.isEmpty()) {
             item {
-                Card(colors = CardDefaults.cardColors(containerColor = Color(0xFF252525)), shape = RoundedCornerShape(18.dp)) {
+                Card(colors = CardDefaults.cardColors(containerColor = Color(0xFFF1FAF9)), shape = RoundedCornerShape(18.dp)) {
                     Text(
                         if (isUrdu) "ابھی کوئی مضمون محفوظ نہیں۔ مضمون کھول کر 'بک مارک کریں' منتخب کریں۔"
                         else "No saved articles yet. Open an article and choose “Save to Library”.",
@@ -246,7 +246,7 @@ internal fun SavedArticlesScreen(
             }
         } else {
             items(bookmarks, key = { it.path }) { bookmark ->
-                Card(colors = CardDefaults.cardColors(containerColor = Color(0xFF252525)), shape = RoundedCornerShape(16.dp)) {
+                Card(colors = CardDefaults.cardColors(containerColor = Color(0xFFF1FAF9)), shape = RoundedCornerShape(16.dp)) {
                     Column(Modifier.padding(16.dp)) {
                         Text(bookmark.title, color = DoctrineCream, fontSize = 16.sp, fontWeight = FontWeight.Bold, lineHeight = 23.sp)
                         Spacer(Modifier.height(10.dp))
