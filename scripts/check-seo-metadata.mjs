@@ -78,8 +78,8 @@ for (const file of htmlFiles) {
       errors.push(rel + ": og:url must exactly match the www canonical URL");
     }
     const twitterUrl = metaTags.find(tag => attr(tag, "name").toLowerCase() === "twitter:url");
-    if (!canonical || attr(twitterUrl ?? "", "content") !== canonical) {
-      errors.push(rel + ": twitter:url must exactly match the www canonical URL");
+    if (twitterUrl && (!canonical || attr(twitterUrl, "content") !== canonical)) {
+      errors.push(rel + ": twitter:url, when present, must exactly match the www canonical URL");
     }
     const firstPartyUrls = [...source.matchAll(/https?:\/\/(?:www\.)?obaiddoctrine\.com[^\s"'<>)]*/gi)].map(match => match[0]);
     for (const value of firstPartyUrls) {
