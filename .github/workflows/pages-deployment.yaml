@@ -239,7 +239,7 @@ jobs:
           import re, sys
           path = Path('.github/workflows/pages-deployment.yaml')
           workflow = path.read_text(encoding='utf-8')
-          if re.search(r'--request\\s+(PUT|POST|PATCH|DELETE)', workflow, re.I):
+          if re.search(r'--request\s+(PUT|POST|PATCH|DELETE)', workflow, re.I):
               sys.exit('Unsafe deployment workflow: HTTP mutation request found')
           if 'https://obaid-doctrine.pages.dev/' not in workflow:
               sys.exit('Cloudflare Pages project hostname verification is missing')
