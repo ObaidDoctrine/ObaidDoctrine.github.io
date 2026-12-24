@@ -228,10 +228,12 @@ jobs:
     runs-on: ubuntu-latest
     name: Validate deployment safety (read-only DNS)
     steps:
-      - name: Checkout pull request
+      - name: Checkout deployment workflow only
         uses: actions/checkout@v6
         with:
           ref: ${{ github.event.pull_request.head.sha }}
+          sparse-checkout: .github/workflows/pages-deployment.yaml
+          sparse-checkout-cone-mode: false
       - name: Ensure deployment workflow cannot mutate DNS or domain bindings
         run: |
           python3 - <<'PY'
