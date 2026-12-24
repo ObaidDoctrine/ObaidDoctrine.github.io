@@ -70,6 +70,27 @@ for (const file of htmlFiles) {
       errors.push(rel + ": canonical path should use the site's trailing-slash convention: " + canonical);
     }
   }
+
+  // Article pages must advertise the same www HTTPS URL in social metadata and first-party absolute URLs.
+  if (/(^|\/)articles\//i.test(rel)) {
+    const ogUrl = metaTags.find(tag => attr(tag, "property").toLowerCase() === "og:url");
+    if (!canonical || attr(ogUrl ?? "", "content") !== canonical) {
+      errors.push(rel + ": og:url must exactly match the www canonical URL");
+    }
+    const twitterUrl = metaTags.find(tag => attr(tag, "name").toLowerCase() === "twitter:url");
+    if (twitterUrl && (!canonical || attr(twitterUrl, "content") !== canonical)) {
+      errors.push(rel + ": twitter:url, when present, must exactly match the www canonical URL");
+    }
+    const firstPartyUrls = [...source.matchAll(/https?:\/\/(?:www\.)?obaiddoctrine\.com[^\s"'<>)]*/gi)].map(match => match[0]);
+    for (const value of firstPartyUrls) {
+      let parsed;
+      try { parsed = new URL(value); } catch {}
+      if (!parsed || parsed.protocol !== "https:" || parsed.hostname !== "www.obaiddoctrine.com") {
+        errors.push(rel + ": first-party absolute URL must use https://www.obaiddoctrine.com: " + value);
+        break;
+      }
+    }
+  }
   if (!title) errors.push(rel + ": missing title");
   else {
     const key = title.toLowerCase();
