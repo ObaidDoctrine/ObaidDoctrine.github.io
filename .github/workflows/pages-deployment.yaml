@@ -68,72 +68,11 @@ jobs:
             echo "No explicit www DNS record exists in this Cloudflare zone."
           fi
 
-      - name: Point www DNS to the verified Cloudflare Pages project
-        shell: bash
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: |
-          set -euo pipefail
-          zones="$(curl --fail-with-body --silent --show-error \
-            "https://api.cloudflare.com/client/v4/zones?name=obaiddoctrine.com" \
-            --header "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
-            --header "Content-Type: application/json")"
-          zone_id="$(printf '%s' "$zones" | jq -r '.result[0].id // empty')"
-          [ -n "$zone_id" ] || { echo "::error::Cloudflare zone not found."; exit 1; }
-          records="$(curl --fail-with-body --silent --show-error \
-            "https://api.cloudflare.com/client/v4/zones/${zone_id}/dns_records?name=www.obaiddoctrine.com" \
-            --header "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
-            --header "Content-Type: application/json")"
-          count="$(printf '%s' "$records" | jq '.result | length')"
-          if [ "$count" -ne 1 ] || [ "$(printf '%s' "$records" | jq -r '.result[0].type')" != "CNAME" ]; then
-            echo "::error::Expected exactly one www CNAME record; refusing to modify ambiguous DNS."
-            printf '%s' "$records" | jq '.result[]? | {type,name,content,proxied}'
-            exit 1
-          fi
-          record_id="$(printf '%s' "$records" | jq -r '.result[0].id')"
-          current_target="$(printf '%s' "$records" | jq -r '.result[0].content')"
-          current_proxy="$(printf '%s' "$records" | jq -r '.result[0].proxied')"
-          if [ "$current_target" = "obaid-doctrine.pages.dev" ]; then
-            echo "www CNAME already points to obaid-doctrine.pages.dev; no DNS change needed."
-            exit 0
-          fi
-          if [ "$current_target" != "f6db4aa67edb9af1.vercel-dns-017.com" ]; then
-            echo "::error::www CNAME target changed from the verified Vercel target; refusing automatic overwrite."
-            echo "Current target: $current_target"
-            exit 1
-          fi
-          payload="$(jq -n --arg name "www.obaiddoctrine.com" --arg content "obaid-doctrine.pages.dev" --argjson proxied "$current_proxy" '{type:"CNAME",name:$name,content:$content,ttl:1,proxied:$proxied}')"
-          updated="$(curl --fail-with-body --silent --show-error --request PUT \
-            "https://api.cloudflare.com/client/v4/zones/${zone_id}/dns_records/${record_id}" \
-            --header "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
-            --header "Content-Type: application/json" \
-            --data "$payload")"
-          printf '%s' "$updated" | jq -e '.success == true' >/dev/null
-          printf '%s' "$updated" | jq -r '"Updated DNS: type=\(.result.type) name=\(.result.name) target=\(.result.content) proxied=\(.result.proxied)"'
-
-      - name: Attach the canonical www domain to Cloudflare Pages when missing
-        shell: bash
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: |
-          set -euo pipefail
-          endpoint="https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/pages/projects/obaid-doctrine/domains"
-          response="$(curl --fail-with-body --silent --show-error "$endpoint" \
-            --header "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
-            --header "Content-Type: application/json")"
-          if printf '%s' "$response" | jq -e '.success == true and any(.result[]?; .name == "www.obaiddoctrine.com")' >/dev/null; then
-            echo "www.obaiddoctrine.com is already attached to this Pages project."
-          else
-            echo "Attaching www.obaiddoctrine.com to the existing Cloudflare Pages project."
-            added="$(curl --fail-with-body --silent --show-error --request POST "$endpoint" \
-              --header "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
-              --header "Content-Type: application/json" \
-              --data '{"name":"www.obaiddoctrine.com"}')"
-            printf '%s' "$added" | jq -e '.success == true' >/dev/null
-            printf '%s' "$added" | jq -r '.result.name // "Domain attachment accepted; status pending"'
-          fi
-
+      # DNS is intentionally never changed by CI. www.obaiddoctrine.com may be
+      # assigned to Vercel while Cloudflare Pages remains available on pages.dev.
+      # Changing a shared production hostname here could silently break the other host.
+      # Custom-domain attachment is an infrastructure decision and is not
+      # performed automatically by the deployment workflow.
       - name: Inspect Cloudflare Pages custom-domain bindings
         shell: bash
         env:
@@ -162,7 +101,7 @@ jobs:
             --project-name=obaid-doctrine \
             --branch "$CLOUDFLARE_PRODUCTION_BRANCH"
 
-      - name: Wait for www custom domain activation
+      - name: Report Cloudflare Pages custom-domain status without changing DNS
         shell: bash
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -170,22 +109,12 @@ jobs:
         run: |
           set -euo pipefail
           endpoint="https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/pages/projects/obaid-doctrine/domains"
-          status=""
-          for attempt in {1..36}; do
-            response="$(curl --connect-timeout 5 --max-time 15 --fail-with-body --silent --show-error "$endpoint" \
-              --header "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
-              --header "Content-Type: application/json")"
-            status="$(printf '%s' "$response" | jq -r '.result[]? | select(.name == "www.obaiddoctrine.com") | .status' | head -n 1)"
-            echo "www.obaiddoctrine.com Pages status: ${status:-not-attached} (check ${attempt}/36)"
-            if [ "$status" = "active" ]; then
-              echo "Custom domain is active on Cloudflare Pages."
-              exit 0
-            fi
-            sleep 10
-          done
-          echo "::error::www.obaiddoctrine.com did not become active on Cloudflare Pages within six minutes."
-          printf '%s' "$response" | jq '.result[]? | select(.name == "www.obaiddoctrine.com")'
-          exit 1
+          response="$(curl --fail-with-body --silent --show-error "$endpoint" \
+            --header "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
+            --header "Content-Type: application/json")"
+          printf '%s' "$response" | jq -e '.success == true' >/dev/null
+          printf '%s' "$response" | jq -r '.result[]? | "\(.name) | status=\(.status // "unknown")"'
+          echo "No DNS or custom-domain changes were made by this workflow."
 
       - name: Verify consent and analytics on production URLs
         shell: bash
@@ -293,6 +222,31 @@ jobs:
           echo "::error::Production HTML did not pass consent/analytics verification."
           exit 1
 
+
+  validate-deployment-safety:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    name: Validate deployment safety (read-only DNS)
+    steps:
+      - name: Checkout deployment workflow only
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          sparse-checkout: .github/workflows/pages-deployment.yaml
+          sparse-checkout-cone-mode: false
+      - name: Ensure deployment workflow cannot mutate DNS or domain bindings
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re, sys
+          path = Path('.github/workflows/pages-deployment.yaml')
+          workflow = path.read_text(encoding='utf-8')
+          if re.search(r'--request\s+(PUT|POST|PATCH|DELETE)', workflow, re.I):
+              sys.exit('Unsafe deployment workflow: HTTP mutation request found')
+          if 'https://obaid-doctrine.pages.dev/' not in workflow:
+              sys.exit('Cloudflare Pages project hostname verification is missing')
+          print('PASS: deployment workflow contains no DNS/domain mutation requests.')
+          PY
 
   deploy-pr58-preview:
     # Isolated preview only for PR 58. This job can never target the production branch.
