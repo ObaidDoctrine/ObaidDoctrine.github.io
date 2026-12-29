@@ -1,11 +1,18 @@
 The short answer
-Self-awareness involves directing attention toward your own thoughts, emotions, motives, values and behaviour, including how your actions affect other people. The APA Dictionary describes self-awareness as self-focused attention or knowledge, while research distinguishes several related concepts such as self-knowledge, self-reflection and self-focused attention. APA Dictionary: Self-awareness
+Self-awareness involves directing attention toward your own thoughts, emotions, motives, values and behaviour, including how your actions affect other people. The APA Dictionary describes self-awareness as self-focused attention or knowledge, while research distinguishes several related concepts such as self-knowledge, self-reflection and self-focused attention. Self-awareness is one topic within the wider scientific field explained in our guide to what psychology studies . APA Dictionary: Self-awareness
 Self-awareness is not the same as self-knowledge
 Being aware of a feeling is different from accurately understanding why you feel it. In a 2026 consensus statement, experts defined self-knowledge around the accuracy of a person's perceptions of their relatively stable characteristics and momentary states. They also emphasized that self-knowledge can be domain-specific and context-dependent, and that measuring it is difficult. Nature Reviews Psychology: 2026 consensus statement on self-knowledge
 Two useful sides of self-awareness
 Internal awareness: noticing thoughts, emotions, values, motives, goals and physical or emotional states.
 External or interpersonal awareness: considering your behaviour and its effects on other people, including information from appropriate feedback.
 A major review describes both internal and external components and notes that self-awareness can develop through reflection, experience, feedback and coaching. Annual Review: Developing Self-Awareness
+Are there different types of self-awareness?
+Psychology does not use one universally accepted list of self-awareness “types.” A useful way to describe its content is to distinguish awareness of your own internal experience from awareness of how your behaviour affects other people. These are related perspectives, not a fixed diagnostic classification.
+You may also encounter the terms private and public self-consciousness . In classic research, these refer to tendencies to focus on private aspects of the self, such as thoughts and feelings, or public aspects, such as appearance and observable behaviour. They are related to, but not interchangeable with, internal and external self-awareness. A systematic review found substantial overlap and inconsistency in how self-awareness, self-consciousness and self-knowledge are defined across the literature. Carden, Jones & Passmore: Systematic Literature Review (2022)
+Everyday examples of self-awareness
+Emotional awareness: noticing that you feel defensive during feedback before reacting.
+Behavioural awareness: recognizing that interrupting others may make it harder for them to finish explaining an idea.
+Context awareness: noticing that you concentrate less when your phone is within reach and adjusting your study environment.
 Awareness does not guarantee accuracy
 You can think carefully about yourself and still be mistaken. Memory, expectations, emotions, social feedback and the situation can influence self-perception. The 2026 consensus statement also notes that researchers need external criteria to evaluate accuracy and that those criteria are themselves often imperfect.
 Reflection versus rumination
