@@ -291,7 +291,7 @@ test.describe("Public website smoke coverage", () => {
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
   });
 
-  test("mobile navigation uses the orange palette and correct Urdu RTL direction", async ({ page }) => {
+  test("mobile navigation uses the teal palette and correct Urdu RTL direction", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     for (const item of [{ path: "/", direction: "ltr" }, { path: "/ur/", direction: "rtl" }]) {
       await page.goto(item.path, { waitUntil: "domcontentloaded" });
@@ -306,7 +306,7 @@ test.describe("Public website smoke coverage", () => {
         background: getComputedStyle(el).backgroundColor,
       }));
       expect(appearance.direction).toBe(item.direction);
-      expect(appearance.background).toBe("rgb(255, 250, 245)");
+      expect(appearance.background).toBe("rgb(240, 252, 251)");
     }
   });
 
