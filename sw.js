@@ -1,4 +1,4 @@
-const CACHE_NAME = "obaid-doctrine-pwa-v2";
+const CACHE_NAME = "obaid-doctrine-pwa-v3";
 const APP_SHELL = ["/", "/manifest.json"];
 
 self.addEventListener("install", event => {
@@ -22,6 +22,7 @@ self.addEventListener("fetch", event => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
+  // Network-first: always prefer the current deployed response; use cache only offline.
   event.respondWith(
     fetch(event.request)
       .then(response => {
