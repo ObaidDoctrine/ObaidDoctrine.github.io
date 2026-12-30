@@ -113,6 +113,7 @@ function showResult(){
  var ranked=scores.map(function(s,i){return{i:i,s:s,max:maxes[i]||0};}).sort(function(a,b){return b.s-a.s;});
  var top=ranked[0],topLabel=labelAt(top.i);
  var introText=isRTL?"آپ کے جوابات میں یہ رجحان سب سے زیادہ نمایاں رہا۔":"This was the most represented response tendency in your answers.";
+ introText += isRTL ? " یہ پروفائل آپ کے منتخب جوابات کو اس سوال نامے کے مقررہ زمروں میں جمع کرتا ہے۔ یہ مستند نفسیاتی پیمانہ، دوسروں سے موازنہ، تشخیص یا کسی صلاحیت کا حتمی نمبر نہیں ہے۔" : " This profile groups your selected answers into the response categories defined for this questionnaire. It is not a validated psychological measure, a comparison with other people, a diagnosis, or a definitive score of ability.";
  var html='<p class="eyebrow">'+(isRTL?"آپ کا تعلیمی خود شناسی نتیجہ":"YOUR EDUCATIONAL REFLECTION RESULT")+'</p><h2>'+esc(topLabel)+'</h2><p>'+esc(descAt(top.i))+'</p>';
  html+='<div class="od-test-note"><strong>'+(isRTL?"اس نتیجے کو کیسے سمجھیں:":"How to read this result:")+'</strong> '+esc(introText+" "+(meta.evidence||"This is an original educational self-reflection tool, not a validated clinical instrument."))+'</div>';
  html+='<h3 style="margin-top:28px">'+(isRTL?"آپ کا مکمل جواب پروفائل":"Your response profile")+'</h3><div class="od-result-grid">';
