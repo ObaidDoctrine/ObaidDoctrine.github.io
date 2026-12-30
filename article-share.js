@@ -15,44 +15,6 @@
     if (!article) return;
     const isUrdu = (document.documentElement.lang || "").toLowerCase().startsWith("ur");
 
-    // Consent-gated Adsterra Native Banner. ConsentLayer releases Marketing scripts only after consent.
-    if (!article.querySelector("[data-od-adsterra-native]")) {
-      let intro = article.querySelector("h1")?.nextElementSibling || article.querySelector("p");
-      while (intro && intro.tagName !== "P") intro = intro.nextElementSibling;
-      if (intro) {
-        const slot = document.createElement("div");
-        slot.className = "od-native-ad";
-        slot.setAttribute("data-od-adsterra-native", "true");
-        slot.setAttribute("aria-label", isUrdu ? "اشتہار" : "Advertisement");
-
-        const label = document.createElement("p");
-        label.className = "od-native-ad-label";
-        label.textContent = isUrdu ? "اشتہار" : "Advertisement";
-
-        const container = document.createElement("div");
-        container.id = "container-27f5a396008c5155d4f836ccdf495d33";
-        slot.append(label, container);
-
-        if (!document.getElementById("od-native-ad-style")) {
-          const style = document.createElement("style");
-          style.id = "od-native-ad-style";
-          style.textContent = ".od-native-ad{margin:1.5rem 0;padding:.75rem 0;border-top:1px solid rgba(120,130,130,.2);border-bottom:1px solid rgba(120,130,130,.2);text-align:center}.od-native-ad-label{margin:0 0 .5rem;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;opacity:.65}";
-          document.head.appendChild(style);
-        }
-
-        intro.insertAdjacentElement("afterend", slot);
-
-        const adScript = document.createElement("script");
-        adScript.type = "text/plain";
-        adScript.setAttribute("data-cl-category", "marketing");
-        adScript.async = true;
-        adScript.fetchPriority = "high";
-        adScript.setAttribute("data-cfasync", "false");
-        adScript.src = "https://bauval.org/21/27f5a396008c5155d4f836ccdf495d33";
-        slot.appendChild(adScript);
-      }
-    }
-
     if (document.querySelector("[data-od-article-share]")) return;
     const title = (document.querySelector("h1") || document.querySelector("title"))?.textContent?.trim() || document.title;
     const url = window.location.href.split("#")[0];
