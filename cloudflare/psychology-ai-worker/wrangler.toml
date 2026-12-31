@@ -1,0 +1,6 @@
+name = "obaid-doctrine-psychology-ai"
+main = "src/index.js"
+compatibility_date = "2026-12-31"
+
+[ai]
+binding = "AI"
