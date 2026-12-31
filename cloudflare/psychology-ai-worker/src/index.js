@@ -75,22 +75,25 @@ export default {
       return json({ error: "A valid sign-in session is required." }, 401, cors);
     }
 
-    // Per-user and per-IP controls. Cloudflare's simple limiter remains approximate.
-    if (env.AI_RATE_LIMITER) {
-      const ip = request.headers.get("cf-connecting-ip") || "unknown";
-      const userLimit = await env.AI_RATE_LIMITER.limit({ key: `user:${auth.userId}` });
-      if (!userLimit.success) return json({ error: "Too many requests. Please try again later." }, 429, cors);
-      const ipLimit = await env.AI_RATE_LIMITER.limit({ key: `ip:${ip}` });
-      if (!ipLimit.success) return json({ error: "Too many requests. Please try again later." }, 429, cors);
-    }
+    // Required per-user and per-IP controls. Cloudflare's simple limiter remains approximate.
+    if (!env.AI_RATE_LIMITER) return json({ error: "Abuse protection is not configured." }, 503, cors);
+    const ip = request.headers.get("cf-connecting-ip") || "unknown";
+    const userLimit = await env.AI_RATE_LIMITER.limit({ key: `user:${auth.userId}` });
+    if (!userLimit.success) return json({ error: "Too many requests. Please try again later." }, 429, cors);
+    const ipLimit = await env.AI_RATE_LIMITER.limit({ key: `ip:${ip}` });
+    if (!ipLimit.success) return json({ error: "Too many requests. Please try again later." }, 429, cors);
 
     if (!env.AI) return json({ error: "AI service is not configured yet." }, 503, cors);
 
-    const contentLength = Number(request.headers.get("content-length") || 0);
-    if (contentLength > 16000) return json({ error: "Request too large." }, 413, cors);
+    let rawBody;
+    try { rawBody = await request.text(); }
+    catch { return json({ error: "Invalid request body." }, 400, cors); }
+    if (new TextEncoder().encode(rawBody).byteLength > 16000) {
+      return json({ error: "Request too large." }, 413, cors);
+    }
 
     let body;
-    try { body = await request.json(); }
+    try { body = JSON.parse(rawBody); }
     catch { return json({ error: "Invalid JSON." }, 400, cors); }
 
     const messages = body?.messages;
