@@ -1,7 +1,7 @@
 /**
  * OBAID DOCTRINE Psychology Assistant API
  *
- * Not deployed. Configure the Workers AI binding in Cloudflare before publishing.
+ * Staging deployment only. No workers.dev endpoint or custom route is enabled.
  * Keep this endpoint behind a rate limiter / Turnstile or authenticated app gateway
  * before enabling public traffic. Do not put Cloudflare credentials in the mobile app.
  */
@@ -51,6 +51,12 @@ export default {
     if (origin && !ALLOWED_ORIGINS.has(origin)) {
       return json({ error: "Origin not allowed" }, 403);
     }
+    const ip = request.headers.get("cf-connecting-ip") || "unknown";
+    if (env.AI_RATE_LIMITER) {
+      const { success } = await env.AI_RATE_LIMITER.limit({ key: ip });
+      if (!success) return json({ error: "Too many requests. Please try again later." }, 429, cors);
+    }
+
     if (!env.AI) {
       return json({ error: "AI service is not configured yet." }, 503, cors);
     }
@@ -81,7 +87,7 @@ export default {
     }
 
     try {
-      const result = await env.AI.run("@cf/meta/llama-3.1-8b-instruct", {
+      const result = await env.AI.run("@cf/zai-org/glm-4.7-flash", {
         messages: [
           { role: "system", content: SYSTEM_PROMPT },
           ...cleanMessages,
