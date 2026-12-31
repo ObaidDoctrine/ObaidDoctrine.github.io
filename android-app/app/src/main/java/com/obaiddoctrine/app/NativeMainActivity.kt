@@ -34,23 +34,18 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
-import kotlinx.coroutines.launch
 import com.obaiddoctrine.app.content.BookmarkRepository
-import com.obaiddoctrine.app.auth.NhostAuthRepository
-import com.obaiddoctrine.app.auth.MfaRequiredException
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -58,25 +53,17 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-internal val DoctrineOrange = Color(0xFFF47721)
-internal val DoctrineCream = Color(0xFFFFF3E8)
-internal val DoctrineInk = Color(0xFF171717)
-internal val MutedText = Color(0xFFB8B2AC)
+internal val DoctrineOrange = Color(0xFF0F766E)
+internal val DoctrineCream = Color(0xFF173B39)
+internal val DoctrineInk = Color(0xFFF0FCFB)
+internal val MutedText = Color(0xFF607A77)
 
 class NativeMainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContent { DoctrineApp(
-            initialAuthCode = intent?.data?.getQueryParameter("code"),
-            initialAuthFlow = intent?.data?.getQueryParameter("flow")
-        ) }
+        setContent { DoctrineApp() }
     }
 
-    override fun onNewIntent(intent: android.content.Intent) {
-        super.onNewIntent(intent)
-        setIntent(intent)
-        recreate()
-    }
 }
 
 private data class AppSection(
@@ -101,45 +88,15 @@ private val sections = listOf(
 )
 
 @Composable
-private fun DoctrineApp(initialAuthCode: String? = null, initialAuthFlow: String? = null) {
+private fun DoctrineApp() {
     var selectedTab by remember { mutableIntStateOf(0) }
     var selectedSection by remember { mutableIntStateOf(-1) }
-    var session by remember { mutableStateOf<NhostAuthRepository.Session?>(null) }
-    var authLoading by remember { mutableStateOf(true) }
-    var authMessage by remember { mutableStateOf<String?>(null) }
-    var authMessageIsError by remember { mutableStateOf(false) }
-    var passwordResetMode by remember { mutableStateOf(false) }
-    var mfaRequired by remember { mutableStateOf(false) }
     var selectedArticlePath by remember { mutableStateOf<String?>(null) }
     var selectedTestSlug by remember { mutableStateOf<String?>(null) }
     val context = LocalContext.current
-    val authRepository = remember { NhostAuthRepository(context) }
     val bookmarkRepository = remember { BookmarkRepository(context) }
     var bookmarks by remember { mutableStateOf(bookmarkRepository.getAll()) }
-    val scope = rememberCoroutineScope()
 
-    LaunchedEffect(initialAuthCode, initialAuthFlow) {
-        if (!initialAuthCode.isNullOrBlank()) {
-            authLoading = true
-            try {
-                session = authRepository.exchangeAuthorizationCode(initialAuthCode)
-                passwordResetMode = initialAuthFlow == "reset"
-                authMessage = "Your email is verified. Your account is ready."
-                authMessageIsError = false
-                selectedTab = 1
-            } catch (error: Exception) {
-                authMessage = error.message ?: "Unable to complete email verification."
-                authMessageIsError = true
-            } finally {
-                authLoading = false
-            }
-        } else {
-            session = authRepository.restoreSession()
-            authLoading = false
-        }
-    }
-
-    val isAuthenticated = session != null
     var isUrdu by remember {
         mutableStateOf(
             context.getSharedPreferences("od_app_preferences", android.content.Context.MODE_PRIVATE)
@@ -151,13 +108,13 @@ private fun DoctrineApp(initialAuthCode: String? = null, initialAuthFlow: String
     val icons = listOf(Icons.Filled.Home, Icons.Filled.Explore, Icons.Filled.MenuBook, Icons.Filled.BookmarkBorder, Icons.Filled.PersonOutline)
 
     CompositionLocalProvider(LocalLayoutDirection provides if (isUrdu) LayoutDirection.Rtl else LayoutDirection.Ltr) {
-    MaterialTheme(colorScheme = darkColorScheme(
+    MaterialTheme(colorScheme = lightColorScheme(
         primary = DoctrineOrange,
-        onPrimary = DoctrineInk,
+        onPrimary = Color.White,
         background = DoctrineInk,
-        surface = Color(0xFF222222),
+        surface = Color.White,
         onSurface = DoctrineCream,
-        secondary = Color(0xFFFF9B45)
+        secondary = Color(0xFF40D2CD)
     )) {
         Scaffold(
             containerColor = DoctrineInk,
@@ -181,7 +138,7 @@ private fun DoctrineApp(initialAuthCode: String? = null, initialAuthFlow: String
                 }
             },
             bottomBar = {
-                NavigationBar(containerColor = Color(0xFF202020), contentColor = DoctrineCream) {
+                NavigationBar(containerColor = Color.White, contentColor = DoctrineCream) {
                     tabs.forEachIndexed { index, label ->
                         NavigationBarItem(
                             selected = selectedTab == index,
@@ -194,112 +151,6 @@ private fun DoctrineApp(initialAuthCode: String? = null, initialAuthFlow: String
             }
         ) { padding ->
             when {
-                selectedTab == 0 && selectedSection < 0 && selectedArticlePath == null -> HomeScreen(padding, isUrdu, onSection = { selectedSection = it })
-                authLoading -> SimpleStateScreen("Secure account check", "Restoring your OBAID DOCTRINE account session…", padding)
-                mfaRequired -> MfaScreen(
-                    padding = padding,
-                    isUrdu = isUrdu,
-                    statusMessage = authMessage,
-                    statusIsError = authMessageIsError,
-                    onVerify = { otp ->
-                        authMessage = null
-                        scope.launch {
-                            authLoading = true
-                            try {
-                                session = authRepository.verifyMfaTotp(otp)
-                                mfaRequired = false
-                            } catch (error: Exception) {
-                                authMessage = error.message ?: "Unable to verify the authenticator code."
-                                authMessageIsError = true
-                            } finally {
-                                authLoading = false
-                            }
-                        }
-                    }
-                )
-                passwordResetMode -> PasswordResetScreen(
-                    padding = padding,
-                    isUrdu = isUrdu,
-                    statusMessage = authMessage,
-                    statusIsError = authMessageIsError,
-                    onSubmit = { newPassword ->
-                        authMessage = null
-                        scope.launch {
-                            authLoading = true
-                            try {
-                                authRepository.changePassword(newPassword)
-                                session = null
-                                passwordResetMode = false
-                                authMessage = "Password updated. Please sign in with your new password."
-                                authMessageIsError = false
-                                selectedTab = 1
-                            } catch (error: Exception) {
-                                authMessage = error.message ?: "Unable to update your password."
-                                authMessageIsError = true
-                            } finally {
-                                authLoading = false
-                            }
-                        }
-                    }
-                )
-                !isAuthenticated -> AuthScreen(
-                    padding = padding,
-                    isUrdu = isUrdu,
-                    statusMessage = authMessage,
-                    statusIsError = authMessageIsError,
-                    onSignIn = { email, password ->
-                        authMessage = null
-                        scope.launch {
-                            authLoading = true
-                            try {
-                                session = authRepository.signIn(email, password)
-                            } catch (_: MfaRequiredException) {
-                                mfaRequired = true
-                                authMessage = "Two-factor authentication is enabled for this account."
-                                authMessageIsError = false
-                            } catch (error: Exception) {
-                                authMessage = error.message ?: "Unable to sign in. Please try again."
-                                authMessageIsError = true
-                            } finally {
-                                authLoading = false
-                            }
-                        }
-                    },
-                    onPasswordReset = { email ->
-                        authMessage = null
-                        scope.launch {
-                            authLoading = true
-                            try {
-                                authRepository.requestPasswordReset(email)
-                                authMessage = "If this email belongs to an account, a password reset link will be sent."
-                                authMessageIsError = false
-                            } catch (error: Exception) {
-                                authMessage = error.message ?: "Unable to request a password reset."
-                                authMessageIsError = true
-                            } finally {
-                                authLoading = false
-                            }
-                        }
-                    },
-                    onSignUp = { email, password, displayName ->
-                        authMessage = null
-                        scope.launch {
-                            authLoading = true
-                            try {
-                                session = authRepository.signUp(email, password, displayName)
-                                if (session == null) {
-                                    authMessage = "Account created. Open the verification email on this device to finish setup."
-                                    authMessageIsError = false
-                                }
-                            } catch (error: Exception) {
-                                authMessage = error.message ?: "Unable to create your account. Please try again."
-                                authMessageIsError = true
-                            } finally {
-                                authLoading = false
-                            }
-                        }
-                    }
-                )
                 selectedArticlePath != null -> ArticleReaderScreen(
                     padding = padding,
                     path = selectedArticlePath.orEmpty(),
@@ -333,39 +184,7 @@ private fun DoctrineApp(initialAuthCode: String? = null, initialAuthFlow: String
                     onOpenArticle = { selectedArticlePath = it },
                     onRemoveBookmark = { path -> bookmarkRepository.remove(path); bookmarks = bookmarkRepository.getAll() }
                 )
-                else -> AuthenticatedProfileScreen(
-                    padding = padding,
-                    isUrdu = isUrdu,
-                    email = session?.user?.email.orEmpty(),
-                    errorMessage = authMessage,
-                    onOpenAccountDeletion = {
-                        val deletionIntent = android.content.Intent(
-                            android.content.Intent.ACTION_VIEW,
-                            android.net.Uri.parse("https://www.obaiddoctrine.com/delete-account/")
-                        )
-                        try {
-                            context.startActivity(deletionIntent)
-                        } catch (_: android.content.ActivityNotFoundException) {
-                            authMessage = if (isUrdu) "ویب براؤزر دستیاب نہیں۔ براہِ کرم ویب سائٹ کھولیں۔" else "No browser is available. Please open the website manually."
-                            authMessageIsError = true
-                        }
-                    },
-                    onSignOut = {
-                        authMessage = null
-                        scope.launch {
-                            authLoading = true
-                            try {
-                                authRepository.signOut()
-                                session = null
-                                selectedSection = -1
-                            } catch (error: Exception) {
-                                authMessage = error.message ?: "Unable to sign out. Please try again."
-                            } finally {
-                                authLoading = false
-                            }
-                        }
-                    }
-                )
+                else -> GuestProfileScreen(padding = padding, isUrdu = isUrdu)
             }
         }
     }
@@ -393,7 +212,7 @@ private fun HomeScreen(padding: PaddingValues, isUrdu: Boolean, onSection: (Int)
         item {
             Column(
                 Modifier.fillMaxWidth().background(
-                    brush = androidx.compose.ui.graphics.Brush.linearGradient(listOf(Color(0xFF33251C), Color(0xFF1F1D1B))),
+                    brush = androidx.compose.ui.graphics.Brush.linearGradient(listOf(Color(0xFFE2F5F2), Color(0xFF1F1D1B))),
                     shape = RoundedCornerShape(26.dp)
                 ).padding(22.dp)
             ) {
@@ -445,7 +264,7 @@ private fun SectionCard(section: AppSection, isUrdu: Boolean = false, onClick: (
     Card(
         modifier = Modifier.fillMaxWidth().clickable(onClick = onClick),
         shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFF252525))
+        colors = CardDefaults.cardColors(containerColor = Color.White)
     ) {
         Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(48.dp).background(section.tint.copy(alpha = 0.16f), CircleShape), contentAlignment = Alignment.Center) {
@@ -482,6 +301,72 @@ private fun SectionDetail(section: AppSection, padding: PaddingValues, isUrdu: B
                 lineHeight = 23.sp
             )
         }
+    }
+}
+
+@Composable
+private fun GuestProfileScreen(padding: PaddingValues, isUrdu: Boolean) {
+    val context = LocalContext.current
+    Column(
+        Modifier.fillMaxSize().padding(padding).padding(22.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp)
+    ) {
+        Text(
+            if (isUrdu) "آپ کی OBAID DOCTRINE" else "YOUR OBAID DOCTRINE",
+            color = DoctrineOrange,
+            fontSize = 11.sp,
+            fontWeight = FontWeight.ExtraBold,
+            letterSpacing = 1.4.sp
+        )
+        Text(
+            if (isUrdu) "علم، خود آگاہی اور بہتر زندگی" else "Knowledge for a more aware life",
+            color = DoctrineCream,
+            fontSize = 25.sp,
+            fontWeight = FontWeight.ExtraBold,
+            lineHeight = 32.sp
+        )
+        Text(
+            if (isUrdu) "ایپ استعمال کرنے کے لیے اکاؤنٹ یا لاگ اِن کی ضرورت نہیں۔ اپنی زبان منتخب کریں، مضامین پڑھیں اور ذہنی ٹیسٹس مکمل کریں۔"
+            else "No account or sign-in is required. Choose your language, read articles and explore educational mind tests.",
+            color = MutedText,
+            fontSize = 14.sp,
+            lineHeight = 22.sp
+        )
+        Card(
+            colors = CardDefaults.cardColors(containerColor = Color.White),
+            shape = RoundedCornerShape(18.dp)
+        ) {
+            Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(if (isUrdu) "زبان" else "LANGUAGE", color = DoctrineTeal, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                Text(if (isUrdu) "اردو فعال ہے۔ اوپر موجود سوئچ سے English منتخب کریں۔" else "English is active. Use the language switch above to select Urdu.", color = DoctrineCream, fontSize = 14.sp, lineHeight = 21.sp)
+            }
+        }
+        Text(
+            if (isUrdu) "ویب سائٹ کھولیں  ↗" else "OPEN WEBSITE  ↗",
+            color = DoctrineTeal,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.clickable {
+                runCatching {
+                    context.startActivity(android.content.Intent(
+                        android.content.Intent.ACTION_VIEW,
+                        android.net.Uri.parse("https://www.obaiddoctrine.com/")
+                    ))
+                }
+            }.padding(vertical = 10.dp)
+        )
+        Text(
+            if (isUrdu) "رازداری کی پالیسی  ↗" else "PRIVACY POLICY  ↗",
+            color = DoctrineTeal,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.clickable {
+                runCatching {
+                    context.startActivity(android.content.Intent(
+                        android.content.Intent.ACTION_VIEW,
+                        android.net.Uri.parse("https://www.obaiddoctrine.com/privacy-policy/")
+                    ))
+                }
+            }.padding(vertical = 10.dp)
+        )
     }
 }
 
