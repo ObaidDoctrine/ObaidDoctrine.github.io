@@ -26,6 +26,7 @@ import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.MenuBook
+import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.PersonOutline
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -104,9 +105,9 @@ private fun DoctrineApp() {
                 .getBoolean("language_urdu", java.util.Locale.getDefault().language == "ur")
         )
     }
-    val tabs = if (isUrdu) listOf("ہوم", "دریافت", "مضامین", "لائبریری", "مزید")
-        else listOf("Home", "Explore", "Articles", "Library", "More")
-    val icons = listOf(Icons.Filled.Home, Icons.Filled.Explore, Icons.Filled.MenuBook, Icons.Filled.BookmarkBorder, Icons.Filled.Info)
+    val tabs = if (isUrdu) listOf("ہوم", "دریافت", "مضامین", "لائبریری", "AI مددگار", "مزید")
+        else listOf("Home", "Explore", "Articles", "Library", "AI Assistant", "More")
+    val icons = listOf(Icons.Filled.Home, Icons.Filled.Explore, Icons.Filled.MenuBook, Icons.Filled.BookmarkBorder, Icons.Filled.AutoAwesome, Icons.Filled.Info)
 
     CompositionLocalProvider(LocalLayoutDirection provides if (isUrdu) LayoutDirection.Rtl else LayoutDirection.Ltr) {
     MaterialTheme(colorScheme = lightColorScheme(
@@ -186,6 +187,7 @@ private fun DoctrineApp() {
                     onOpenArticle = { selectedArticlePath = it },
                     onRemoveBookmark = { path -> bookmarkRepository.remove(path); bookmarks = bookmarkRepository.getAll() }
                 )
+                selectedTab == 4 -> PsychologyAssistantScreen(padding = padding, isUrdu = isUrdu)
                 else -> GuestProfileScreen(padding = padding, isUrdu = isUrdu)
             }
         }
