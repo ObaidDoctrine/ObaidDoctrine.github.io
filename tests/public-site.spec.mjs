@@ -102,6 +102,59 @@ test.describe("Public website smoke coverage", () => {
     await expect(page.locator('a[href="/mind-tests/"]:visible').first()).toBeVisible();
   });
 
+  test("homepage desktop-to-mobile visual viewport matrix", async ({ page }, testInfo) => {
+    const viewports = [
+      { width: 1920, height: 1080, label: "1920x1080" },
+      { width: 1600, height: 900, label: "1600x900" },
+      { width: 1440, height: 900, label: "1440x900" },
+      { width: 1366, height: 768, label: "1366x768" },
+      { width: 1024, height: 768, label: "1024x768" },
+      { width: 768, height: 1024, label: "768x1024" },
+      { width: 390, height: 844, label: "390x844" },
+      { width: 360, height: 800, label: "360x800" },
+    ];
+    for (const viewport of viewports) {
+      await page.setViewportSize({ width: viewport.width, height: viewport.height });
+      await page.goto("/", { waitUntil: "domcontentloaded" });
+      await expect(page.locator(".hero h1")).toBeVisible();
+      const layout = await page.evaluate(() => ({
+        viewport: document.documentElement.clientWidth,
+        document: document.documentElement.scrollWidth,
+        hero: document.querySelector(".hero").getBoundingClientRect().width,
+        heading: document.querySelector(".hero h1").getBoundingClientRect().width,
+        navVisible: getComputedStyle(document.querySelector(".site-header > .nav")).display !== "none",
+        mobileVisible: getComputedStyle(document.querySelector(".site-header > .mobile")).display !== "none",
+      }));
+      expect(layout.document, "No horizontal overflow at " + viewport.label).toBeLessThanOrEqual(layout.viewport);
+      expect(layout.hero).toBeGreaterThan(0);
+      if (viewport.width >= 1366) {
+        expect(layout.navVisible, "Desktop navigation visible at " + viewport.label).toBeTruthy();
+        expect(layout.mobileVisible, "Mobile menu hidden at " + viewport.label).toBeFalsy();
+      } else {
+        expect(layout.mobileVisible, "Mobile navigation available at " + viewport.label).toBeTruthy();
+      }
+      await testInfo.attach("homepage-" + viewport.label + ".png", {
+        body: await page.screenshot({ animations: "disabled" }),
+        contentType: "image/png",
+      });
+    }
+    for (const viewport of [{ width: 1440, height: 900, label: "desktop" }, { width: 390, height: 844, label: "mobile" }]) {
+      await page.setViewportSize({ width: viewport.width, height: viewport.height });
+      await page.goto("/ur/", { waitUntil: "domcontentloaded" });
+      const rtl = await page.evaluate(() => ({
+        direction: getComputedStyle(document.body).direction,
+        document: document.documentElement.scrollWidth,
+        viewport: document.documentElement.clientWidth,
+      }));
+      expect(rtl.direction).toBe("rtl");
+      expect(rtl.document, "No Urdu horizontal overflow at " + viewport.label).toBeLessThanOrEqual(rtl.viewport);
+      await testInfo.attach("urdu-homepage-" + viewport.label + ".png", {
+        body: await page.screenshot({ animations: "disabled" }),
+        contentType: "image/png",
+      });
+    }
+  });
+
   test("GA4 loader and inline config are blocked until statistics consent on representative pages", async ({ page }) => {
     for (const path of ["/", "/ur/mind-tests/emotional-intelligence/", "/articles/attachment-in-relationships/"]) {
       await page.goto(path, { waitUntil: "domcontentloaded" });
