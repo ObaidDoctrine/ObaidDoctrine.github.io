@@ -24,6 +24,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.PersonOutline
 import androidx.compose.material3.Card
@@ -103,9 +104,9 @@ private fun DoctrineApp() {
                 .getBoolean("language_urdu", java.util.Locale.getDefault().language == "ur")
         )
     }
-    val tabs = if (isUrdu) listOf("ہوم", "دریافت", "مضامین", "لائبریری", "پروفائل")
-        else listOf("Home", "Explore", "Articles", "Library", "Profile")
-    val icons = listOf(Icons.Filled.Home, Icons.Filled.Explore, Icons.Filled.MenuBook, Icons.Filled.BookmarkBorder, Icons.Filled.PersonOutline)
+    val tabs = if (isUrdu) listOf("ہوم", "دریافت", "مضامین", "لائبریری", "مزید")
+        else listOf("Home", "Explore", "Articles", "Library", "More")
+    val icons = listOf(Icons.Filled.Home, Icons.Filled.Explore, Icons.Filled.MenuBook, Icons.Filled.BookmarkBorder, Icons.Filled.Info)
 
     CompositionLocalProvider(LocalLayoutDirection provides if (isUrdu) LayoutDirection.Rtl else LayoutDirection.Ltr) {
     MaterialTheme(colorScheme = lightColorScheme(
@@ -213,7 +214,7 @@ private fun HomeScreen(padding: PaddingValues, isUrdu: Boolean, onSection: (Int)
         item {
             Column(
                 Modifier.fillMaxWidth().background(
-                    brush = androidx.compose.ui.graphics.Brush.linearGradient(listOf(Color(0xFFE2F5F2), Color(0xFF1F1D1B))),
+                    brush = androidx.compose.ui.graphics.Brush.linearGradient(listOf(Color(0xFFE2F5F2), Color(0xFFDDF4F1))),
                     shape = RoundedCornerShape(26.dp)
                 ).padding(22.dp)
             ) {
