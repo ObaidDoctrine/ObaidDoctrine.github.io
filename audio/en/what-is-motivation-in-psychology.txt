@@ -1,5 +1,6 @@
 The short answer
 In psychology, motivation refers to processes that help activate, direct and sustain behaviour toward something a person wants, values or needs. A goal can influence what someone chooses, how much effort they invest and whether they continue after difficulty. Motivation is therefore not simply “feeling inspired.” It can operate when enthusiasm is low, and it can change as circumstances, expectations and goals change.
+Motivation is one of the processes examined in psychology , alongside learning, emotion, attention and individual differences.
 How does motivation influence behaviour?
 A useful way to think about motivation is as a relationship between a desired outcome and the behaviour that may move a person toward it. The process is not perfectly linear, but a simple model is:
 Need / Value / Goal → Motivation → Behaviour → Persistence or Adjustment

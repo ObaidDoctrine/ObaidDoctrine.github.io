@@ -13,6 +13,13 @@ Individual differences: patterns in personality, abilities and behaviour, while 
 Health and wellbeing: psychological factors connected with health, coping and functioning.
 Major areas of psychology
 Psychology is not one narrow subject. Cognitive, developmental, social, personality, health, clinical, educational, organizational, biological and other areas ask different questions and use overlapping but sometimes different methods. The field also connects with neuroscience, medicine, education, sociology and other disciplines.
+The four goals of psychology
+Psychological research is often described through four broad goals: describe, explain, predict and influence or change behaviour and mental processes. These goals help show how psychological knowledge moves from careful observation to practical use. Different research questions may focus on different goals, and not every study aims to achieve all four.
+Describe: identify and measure what is happening. For example, researchers may record when students lose focus during a lesson.
+Explain: investigate why a pattern occurs and test possible explanations, rather than assuming a cause from an observation alone.
+Predict: use reliable patterns to estimate when or under what conditions a behaviour may be more likely. A prediction is not a guarantee about an individual.
+Influence or change: apply evidence to improve conditions or support a desired outcome, while considering ethics, context and possible unintended effects.
+Some textbooks use the word control for the fourth goal; influence or change can make the practical meaning clearer without suggesting that people can be controlled like machines. The American Psychological Association's teaching materials describe psychological science as using evidence to describe, measure, predict and explain phenomena, while introductory texts also discuss applying findings to change behaviour. APA: Research Methods and Statistics teaching resource · OpenStax: Approaches to Research
 Research question → method → evidence
 A useful way to understand psychological science is to start with the question. If researchers want to estimate how common an experience is, a well-designed survey may be useful. If they want to test whether an intervention causes a change, an experimental or controlled design may be more informative. If they want to understand lived experience in depth, qualitative methods may be appropriate. No single method answers every psychological question.
 What psychology can—and cannot—tell you

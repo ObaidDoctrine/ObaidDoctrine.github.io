@@ -1,5 +1,6 @@
 The short answer
 Cognitive biases are systematic tendencies that can influence how people notice information, interpret events, estimate probabilities and make decisions. They are studied across psychology and decision science, but a bias should not be treated as a label that explains every decision a person makes.
+Cognitive biases are studied within the broader science of psychology , particularly research on thinking, perception and decision-making.
 Why “biased” does not mean “stupid”
 Human decisions often have to be made with incomplete information, limited time and competing goals. Mental shortcuts, or heuristics , can make judgment faster and can sometimes be useful. Bias becomes important when a predictable tendency consistently pulls judgment away from information that would be relevant to the decision.
 Research on decision-making distinguishes cognitive processes such as schemas, heuristics, biases, attributions, affect and attitudes. Which process matters can depend on the person, the environment and the decision itself.
