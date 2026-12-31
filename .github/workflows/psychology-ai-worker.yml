@@ -1,0 +1,23 @@
+name: Psychology AI Worker Tests
+
+on:
+  pull_request:
+    paths:
+      - "cloudflare/psychology-ai-worker/**"
+      - ".github/workflows/psychology-ai-worker.yml"
+  push:
+    branches: [main]
+    paths:
+      - "cloudflare/psychology-ai-worker/**"
+      - ".github/workflows/psychology-ai-worker.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+        working-directory: cloudflare/psychology-ai-worker
