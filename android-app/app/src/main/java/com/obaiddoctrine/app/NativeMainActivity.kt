@@ -151,6 +151,7 @@ private fun DoctrineApp() {
             }
         ) { padding ->
             when {
+                selectedTab == 0 && selectedSection < 0 && selectedArticlePath == null -> HomeScreen(padding, isUrdu, onSection = { selectedSection = it })
                 selectedArticlePath != null -> ArticleReaderScreen(
                     padding = padding,
                     path = selectedArticlePath.orEmpty(),
@@ -337,13 +338,13 @@ private fun GuestProfileScreen(padding: PaddingValues, isUrdu: Boolean) {
             shape = RoundedCornerShape(18.dp)
         ) {
             Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text(if (isUrdu) "زبان" else "LANGUAGE", color = DoctrineTeal, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                Text(if (isUrdu) "زبان" else "LANGUAGE", color = DoctrineOrange, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                 Text(if (isUrdu) "اردو فعال ہے۔ اوپر موجود سوئچ سے English منتخب کریں۔" else "English is active. Use the language switch above to select Urdu.", color = DoctrineCream, fontSize = 14.sp, lineHeight = 21.sp)
             }
         }
         Text(
             if (isUrdu) "ویب سائٹ کھولیں  ↗" else "OPEN WEBSITE  ↗",
-            color = DoctrineTeal,
+            color = DoctrineOrange,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.clickable {
                 runCatching {
@@ -356,7 +357,7 @@ private fun GuestProfileScreen(padding: PaddingValues, isUrdu: Boolean) {
         )
         Text(
             if (isUrdu) "رازداری کی پالیسی  ↗" else "PRIVACY POLICY  ↗",
-            color = DoctrineTeal,
+            color = DoctrineOrange,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.clickable {
                 runCatching {
