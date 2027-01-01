@@ -360,7 +360,7 @@ test.describe("Public website smoke coverage", () => {
         background: getComputedStyle(el).backgroundColor,
       }));
       expect(appearance.direction).toBe(item.direction);
-      expect(appearance.background).toBe("rgb(240, 252, 251)");
+      expect(appearance.background).toBe("rgb(255, 255, 255)");
     }
   });
 
@@ -379,8 +379,8 @@ test.describe("Public website smoke coverage", () => {
     const manifestResponse = await request.get("/manifest.json");
     expect(manifestResponse.status()).toBe(200);
     const manifest = await manifestResponse.json();
-    expect(manifest.theme_color).toBe("#0F766E");
-    expect(manifest.background_color).toBe("#F4FBFA");
+    expect(manifest.theme_color).toBe("#087F8C");
+    expect(manifest.background_color).toBe("#FFFFFF");
     expect((await request.get("/sw.js")).status()).toBe(200);
   });
 });
