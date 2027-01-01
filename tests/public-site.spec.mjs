@@ -630,7 +630,7 @@ test.describe("Mind Tests mobile viewport", () => {
           viewport: document.documentElement.clientWidth,
           document: document.documentElement.scrollWidth,
           articleWidth: article.getBoundingClientRect().width,
-          frameworkColumns: getComputedStyle(document.querySelector(".framework-grid")).gridTemplateColumns.trim().split(/\\s+/).length,
+          frameworkColumns: getComputedStyle(document.querySelector(".framework-grid")).gridTemplateColumns.trim().split(/\s+/).length,
           tableOverflow: getComputedStyle(tableWrap).overflowX,
           tableClientWidth: tableWrap.clientWidth,
           tableScrollWidth: tableWrap.scrollWidth,
