@@ -98,7 +98,7 @@ The repository documents the Agent Skills structure: self-contained folders with
 
 ## 9. Existing release controls and deployment notes
 
-The repository's `.github/workflows/public-site-e2e.yml` runs Playwright checks on pull requests and includes a read-only live consent/GA4 network check. The repository also contains a Cloudflare Pages preview deployment workflow for pull requests. Therefore, this working branch has not been opened as a PR during this audit, to avoid triggering an external preview deployment before its effects are reviewed.
+The repository's `.github/workflows/public-site-e2e.yml` runs Playwright checks on pull requests and includes a read-only live consent/GA4 network check. The current `.github/workflows/pages-deployment.yaml` deploys production only on pushes to `main`; its pull-request path performs a read-only deployment-safety check. A legacy Cloudflare preview job is restricted to one specifically named older branch and does not match this working branch. No PR was opened during this audit, so CI has not yet run against these changes and no deployment was triggered.
 
 A separate open draft PR #116 already exists for a global teal rebrand, and draft PR #140 covers a homepage hero copy QA change. Neither was modified or merged by this work.
 
