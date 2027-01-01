@@ -11,7 +11,7 @@ Production deployment: not performed.
 - GitHub repository access confirmed; default branch is `main`.
 - Recursive Git tree inspected: 842 tracked entries, including 183 HTML documents.
 - Existing platform is a static HTML/CSS/JavaScript site. No root `package.json` was found; a framework migration is not justified by the inspected architecture.
-- Shared stylesheet: `styles.css` (137,404 bytes before this change; 143,114 bytes after the initial design layer).
+- Shared stylesheet: `styles.css` (137,404 bytes before this change; 144,362 bytes after the final design layer).
 - Shared navigation script: `mobile-navigation.js` (15,495 bytes before palette alignment).
 - PWA assets include `manifest.json`, `pwa-register.js` and `sw.js`.
 - The repository also contains GitHub Actions workflows for public-site Playwright E2E, SEO metadata, internal links, placeholder checks and related quality gates.
