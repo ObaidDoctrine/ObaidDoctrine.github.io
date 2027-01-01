@@ -25,6 +25,9 @@ jobs:
       - name: Prepare consent-first analytics for every HTML page
         run: python3 scripts/prepare-production-site.py
 
+      - name: Prepare Cloudflare Pages payload within per-file size limits
+        run: python3 .github/scripts/prepare-cloudflare-pages-deploy.py
+
       - name: Resolve the configured Cloudflare production branch
         id: cloudflare-production
         shell: bash
