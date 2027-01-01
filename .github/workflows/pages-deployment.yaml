@@ -226,6 +226,44 @@ jobs:
           exit 1
 
 
+      - name: Verify legacy URL recovery on both production hostnames
+        shell: bash
+        run: |
+          set -euo pipefail
+          hosts=("https://www.obaiddoctrine.com" "https://assess.obaiddoctrine.com")
+
+          check_status() {
+            local host="$1" path="$2" expected="$3" actual
+            actual="$(curl --connect-timeout 5 --max-time 20 --silent --show-error --output /dev/null --write-out '%{http_code}' "$host$path")"
+            if [[ "$actual" != "$expected" ]]; then
+              echo "::error::Expected HTTP $expected for $host$path, received $actual"
+              exit 1
+            fi
+            echo "PASS HTTP $actual $host$path"
+          }
+
+          check_redirect() {
+            local host="$1" path="$2" target="$3" actual
+            actual="$(curl --connect-timeout 5 --max-time 20 --silent --show-error --output /dev/null --write-out '%{http_code} %{redirect_url}' "$host$path")"
+            if [[ "$actual" != "301 $target" ]]; then
+              echo "::error::Unexpected redirect for $host$path: $actual (expected 301 $target)"
+              exit 1
+            fi
+            echo "PASS 301 $host$path -> $target"
+          }
+
+          for host in "${hosts[@]}"; do
+            check_status "$host" /ur/contact/ 200
+            check_redirect "$host" /articles/habits-form-and-change/ https://www.obaiddoctrine.com/articles/how-habits-form/
+            check_redirect "$host" /ur/articles/how-habits-form/ https://www.obaiddoctrine.com/ur/articles/habits-form-and-change/
+            check_redirect "$host" /articles/family-communication/ https://www.obaiddoctrine.com/articles/family-communication-patterns/
+            check_redirect "$host" /ur/portfolio/ur/ https://www.obaiddoctrine.com/portfolio/ur/
+            for path in /ur/terms-and-conditions/ /ur/learning-lab/ /ur/cookie-policy/ /today/ /ur/today/ /pakistani-society-media/ /ur/disclaimer/ /ur/privacy-policy/ /ur/learning-lab; do
+              check_status "$host" "$path" 404
+            done
+          done
+
+
   validate-deployment-safety:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
