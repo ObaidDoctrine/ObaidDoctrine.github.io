@@ -62,7 +62,7 @@ jobs:
             echo "PASS 301 $path -> $target"
           }
 
-          for path in / /articles/how-habits-form/ /ur/articles/habits-form-and-change/ /articles/family-communication-patterns/ /portfolio/ur/ /ur/contact/; do
+          for path in / /robots.txt /sitemap.xml /articles/how-habits-form/ /ur/articles/habits-form-and-change/ /articles/family-communication-patterns/ /portfolio/ur/ /ur/contact/; do
             check_status "$path" 200
           done
 
