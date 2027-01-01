@@ -605,4 +605,51 @@ test.describe("Mind Tests mobile viewport", () => {
     }
   });
 
+
+  test("target behaviour article remains readable across mobile and desktop widths", async ({ page }) => {
+    const viewports = [
+      { width: 360, height: 800 },
+      { width: 390, height: 844 },
+      { width: 430, height: 932 },
+      { width: 1366, height: 768 },
+      { width: 1440, height: 900 },
+      { width: 1920, height: 1080 },
+    ];
+    for (const viewport of viewports) {
+      await page.setViewportSize(viewport);
+      await assertPublicPage(page, "/articles/why-people-behave-differently/");
+      await expect(page.locator("h1")).toHaveCount(1);
+      await expect(page.locator("h1")).toContainText("Why Do People Behave Differently in the Same Situation?");
+      await expect(page.locator(".od-behaviour-article .framework-factor")).toHaveCount(4);
+      await expect(page.locator(".od-behaviour-article .faq details")).toHaveCount(8);
+
+      const layout = await page.evaluate(() => {
+        const article = document.querySelector(".od-behaviour-article");
+        const tableWrap = document.querySelector(".od-behaviour-article .table-wrap");
+        return {
+          viewport: document.documentElement.clientWidth,
+          document: document.documentElement.scrollWidth,
+          articleWidth: article.getBoundingClientRect().width,
+          frameworkColumns: getComputedStyle(document.querySelector(".framework-grid")).gridTemplateColumns.trim().split(/\s+/).length,
+          tableOverflow: getComputedStyle(tableWrap).overflowX,
+          tableClientWidth: tableWrap.clientWidth,
+          tableScrollWidth: tableWrap.scrollWidth,
+        };
+      });
+      expect(layout.document, "No horizontal page overflow at " + viewport.width + "px").toBeLessThanOrEqual(layout.viewport);
+      expect(layout.articleWidth).toBeLessThanOrEqual(layout.viewport);
+      expect(layout.tableOverflow).toBe("auto");
+      if (viewport.width <= 640) {
+        expect(layout.frameworkColumns).toBe(1);
+        expect(layout.tableScrollWidth).toBeGreaterThan(layout.tableClientWidth);
+      } else {
+        expect(layout.frameworkColumns).toBe(2);
+      }
+    }
+
+    const firstFaq = page.locator(".od-behaviour-article .faq details").first();
+    await firstFaq.locator("summary").click();
+    await expect(firstFaq).toHaveAttribute("open", "");
+  });
+
 });
