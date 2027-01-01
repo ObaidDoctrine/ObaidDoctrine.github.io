@@ -905,3 +905,185 @@ body.home-page:not([data-design]) .btn:focus-visible,body.home-page:not([data-de
 @media(prefers-reduced-motion:reduce){
  body.home-page:not([data-design]) .hero-actions .btn,body.home-page:not([data-design]) .question-card{transition:none}
 }
+
+
+/* OBAID DOCTRINE — Premium International Design Layer
+   Shared visual tokens and accessible interaction polish.
+   Scoped to the default theme; data-design previews remain untouched. */
+body:not([data-design]) {
+  --f: #102A43;
+  --l: #087F8C;
+  --i: #FFFFFF;
+  --s: #E8F4F3;
+  --m: #526779;
+  --line: #DCE5EA;
+  --blue: #087F8C;
+  --rose: #087F8C;
+  --gold: #087F8C;
+  --teal: #087F8C;
+  --od-brand-orange: #087F8C;
+  --od-brand-orange-text: #075B63;
+  --od-ink: #102A43;
+  --od-paper: #FFFFFF;
+  --od-muted: #526779;
+  --od-border: #DCE5EA;
+  --od-brand: #087F8C;
+  --od-brand-strong: #075B63;
+  --od-surface: #F7FAFC;
+  --od-focus: #0F766E;
+  background: #FFFFFF;
+  color: #102A43;
+}
+body:not([data-design]) :is(h1,h2,h3,h4,h5,h6) { color: #102A43; }
+body:not([data-design]) :focus-visible {
+  outline: 3px solid #087F8C;
+  outline-offset: 4px;
+}
+body:not([data-design]) .site-header {
+  background: rgba(255,255,255,.97);
+  border-bottom: 1px solid #DCE5EA;
+  box-shadow: 0 5px 22px rgba(16,42,67,.055);
+  backdrop-filter: blur(14px);
+}
+body:not([data-design]) .brand,
+body:not([data-design]) .brand strong { color: #102A43; }
+body:not([data-design]) .brand small { color: #526779; }
+body:not([data-design]) .brand-mark {
+  border-color: #B9D9D8;
+  background: #FFFFFF;
+  box-shadow: none;
+}
+body:not([data-design]) .nav a,
+body:not([data-design]) .lang a { color: #102A43; }
+body:not([data-design]) .nav a:hover,
+body:not([data-design]) .nav a:focus-visible,
+body:not([data-design]) .lang a:focus-visible,
+body:not([data-design]) .mobile summary:focus-visible,
+body:not([data-design]) .mobile-panel a:focus-visible {
+  background: #E8F4F3;
+}
+body:not([data-design]) .lang { border-color: #DCE5EA; background: #FFFFFF; }
+body:not([data-design]) .lang .active {
+  background: #087F8C;
+  color: #FFFFFF;
+}
+body:not([data-design]) .account-link {
+  border-color: #B9D9D8;
+  color: #075B63;
+}
+body:not([data-design]) .hero,
+body:not([data-design]) .page-hero {
+  background: #FFFFFF;
+}
+body.home-page:not([data-design]) .hero h1 { color: #102A43; }
+body.home-page:not([data-design]) .hero h1 .accent {
+  background: transparent;
+  color: #087F8C;
+  text-decoration-color: #A9D5D2;
+}
+body.home-page:not([data-design]) .hero-sub { color: #075B63; }
+body.home-page:not([data-design]) .hero-lead,
+body:not([data-design]) .page-hero .lead { color: #526779; }
+body:not([data-design]) .eyebrow { color: #075B63; }
+body:not([data-design]) .primary,
+body:not([data-design]) .btn.primary,
+body:not([data-design]) .mt-cta {
+  background: #087F8C;
+  border-color: #087F8C;
+  color: #FFFFFF;
+  box-shadow: 0 6px 18px rgba(8,127,140,.14);
+}
+body:not([data-design]) .primary:hover,
+body:not([data-design]) .btn.primary:hover,
+body:not([data-design]) .mt-cta:hover {
+  background: #075B63;
+  border-color: #075B63;
+}
+body:not([data-design]) .ghost,
+body:not([data-design]) .btn.ghost {
+  border-color: #B9D9D8;
+  background: #FFFFFF;
+  color: #075B63;
+}
+body:not([data-design]) a:not(.btn):not(.primary):not(.ghost):not(.footer-social-link) {
+  text-underline-offset: 3px;
+}
+body:not([data-design]) .article-body {
+  max-width: 760px;
+  color: #263D52;
+}
+body:not([data-design]) .article-body p,
+body:not([data-design]) .article-body li {
+  color: #344B60;
+  line-height: 1.82;
+}
+body:not([data-design]) .article-body h2,
+body:not([data-design]) .article-body h3 { color: #102A43; }
+body:not([data-design]) .article-body blockquote {
+  border-left-color: #087F8C;
+  background: #F1F8F7;
+}
+body:not([data-design]) .article-list a,
+body:not([data-design]) .topic-card,
+body:not([data-design]) .source-box,
+body:not([data-design]) .notice,
+body:not([data-design]) .mind-test-card {
+  border-color: #DCE5EA;
+  background: #FFFFFF;
+}
+body:not([data-design]) .form input,
+body:not([data-design]) .form textarea,
+body:not([data-design]) input,
+body:not([data-design]) textarea,
+body:not([data-design]) select {
+  border-color: #C8D5DE;
+}
+body:not([data-design]) .form input:focus,
+body:not([data-design]) .form textarea:focus,
+body:not([data-design]) input:focus,
+body:not([data-design]) textarea:focus,
+body:not([data-design]) select:focus {
+  border-color: #087F8C;
+  outline: 3px solid rgba(8,127,140,.16);
+}
+body:not([data-design]) .footer {
+  background: #102A43;
+  color: #F4F8FB;
+}
+body:not([data-design]) .footer strong,
+body:not([data-design]) .footer-social h2 { color: #BDE5E1; }
+body:not([data-design]) .footer p,
+body:not([data-design]) .footer-links a { color: #E1EAF0; }
+body:not([data-design]) .copyright { border-top-color: rgba(255,255,255,.2); }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  body:not([data-design]) .question-card,
+  body:not([data-design]) .cat,
+  body:not([data-design]) .test-card,
+  body:not([data-design]) .topic-card,
+  body:not([data-design]) .article-list a {
+    transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+  }
+  body:not([data-design]) .question-card:hover,
+  body:not([data-design]) .cat:hover,
+  body:not([data-design]) .test-card:hover,
+  body:not([data-design]) .topic-card:hover,
+  body:not([data-design]) .article-list a:hover {
+    transform: translateY(-2px);
+    border-color: #A9D5D2;
+    box-shadow: 0 12px 28px rgba(16,42,67,.075);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body:not([data-design]) *,
+  body:not([data-design]) *::before,
+  body:not([data-design]) *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+@media (max-width: 640px) {
+  body:not([data-design]) .wrap { width: calc(100% - 32px); }
+  body:not([data-design]) .article-body p,
+  body:not([data-design]) .article-body li { font-size: 16px; }
+}
