@@ -1,0 +1,4 @@
+# Source WAV masters are retained in Git for archival/editing.
+# The site audio player serves the matching MP3 files, so WAV files are not
+# required at runtime and can exceed Cloudflare Pages' 25 MiB per-file limit.
+**/*.wav
