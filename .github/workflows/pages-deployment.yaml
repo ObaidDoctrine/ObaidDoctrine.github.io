@@ -253,6 +253,9 @@ jobs:
           }
 
           for host in "${hosts[@]}"; do
+            check_status "$host" / 200
+            check_status "$host" /robots.txt 200
+            check_status "$host" /sitemap.xml 200
             check_status "$host" /ur/contact/ 200
             check_redirect "$host" /articles/habits-form-and-change/ https://www.obaiddoctrine.com/articles/how-habits-form/
             check_redirect "$host" /ur/articles/how-habits-form/ https://www.obaiddoctrine.com/ur/articles/habits-form-and-change/
