@@ -1,0 +1,76 @@
+name: OBAID DOCTRINE SEO recovery preview
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  deployments: write
+
+jobs:
+  preview:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'seo-recovery/2027-01-01'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout exact recovery commit
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+
+      - name: Prepare production HTML
+        run: python3 scripts/prepare-production-site.py
+
+      - name: Exclude only oversized WAV masters from the deployment payload
+        run: python3 .github/scripts/prepare-cloudflare-pages-deploy.py
+
+      - name: Deploy isolated Cloudflare Pages preview
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          test -n "$CLOUDFLARE_API_TOKEN" || { echo "::error::CLOUDFLARE_API_TOKEN is missing"; exit 1; }
+          test -n "$CLOUDFLARE_ACCOUNT_ID" || { echo "::error::CLOUDFLARE_ACCOUNT_ID is missing"; exit 1; }
+          npx --yes wrangler@4 pages deploy . --project-name=obaid-doctrine --branch=seo-recovery-preview
+
+      - name: Verify preview routes and redirects
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="https://seo-recovery-preview.obaid-doctrine.pages.dev"
+
+          check_status() {
+            local path="$1" expected="$2" actual
+            actual="$(curl --connect-timeout 5 --max-time 20 --silent --show-error --output /dev/null --write-out '%{http_code}' "$base$path")"
+            if [[ "$actual" != "$expected" ]]; then
+              echo "::error::Expected HTTP $expected for $path, received $actual"
+              exit 1
+            fi
+            echo "PASS HTTP $actual $path"
+          }
+
+          check_redirect() {
+            local path="$1" target="$2" actual
+            actual="$(curl --connect-timeout 5 --max-time 20 --silent --show-error --output /dev/null --write-out '%{http_code} %{redirect_url}' "$base$path")"
+            if [[ "$actual" != "301 $target" ]]; then
+              echo "::error::Unexpected redirect for $path: $actual (expected 301 $target)"
+              exit 1
+            fi
+            echo "PASS 301 $path -> $target"
+          }
+
+          for path in / /articles/how-habits-form/ /ur/articles/habits-form-and-change/ /articles/family-communication-patterns/ /portfolio/ur/ /ur/contact/; do
+            check_status "$path" 200
+          done
+
+          check_redirect /articles/habits-form-and-change/ https://www.obaiddoctrine.com/articles/how-habits-form/
+          check_redirect /ur/articles/how-habits-form/ https://www.obaiddoctrine.com/ur/articles/habits-form-and-change/
+          check_redirect /articles/family-communication/ https://www.obaiddoctrine.com/articles/family-communication-patterns/
+          check_redirect /ur/portfolio/ur/ https://www.obaiddoctrine.com/portfolio/ur/
+
+          for path in /ur/terms-and-conditions/ /ur/learning-lab/ /ur/cookie-policy/ /today/ /ur/today/ /pakistani-society-media/ /ur/disclaimer/ /ur/privacy-policy/ /ur/learning-lab; do
+            check_status "$path" 404
+          done
