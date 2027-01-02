@@ -31,6 +31,9 @@ jobs:
       - name: Build bilingual full-site search index
         run: npx --yes pagefind@1.6.0 --site . --exclude-selectors 'header, nav, footer, script, style, .site-search'
 
+      - name: Verify English and Urdu search indexes
+        run: python3 scripts/check-pagefind-index.py
+
       - name: Resolve the configured Cloudflare production branch
         id: cloudflare-production
         shell: bash
