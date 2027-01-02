@@ -1,0 +1,36 @@
+name: OBAID DOCTRINE — Psychology Research Discovery
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: psychology-research-discovery
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Discover recent psychology literature
+        run: python scripts/research-discovery-europepmc.py
+      - name: Upload research discovery brief
+        uses: actions/upload-artifact@v5
+        with:
+          name: psychology-research-discovery
+          path: |
+            research-output/europepmc-discovery.md
+            research-output/europepmc-discovery.json
+          if-no-files-found: error
+          retention-days: 30
