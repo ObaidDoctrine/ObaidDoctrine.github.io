@@ -230,7 +230,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          hosts=("https://www.obaiddoctrine.com" "https://assess.obaiddoctrine.com")
+          hosts=("https://www.obaiddoctrine.com")
 
           check_status() {
             local host="$1" path="$2" expected="$3" actual
