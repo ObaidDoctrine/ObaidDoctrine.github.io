@@ -11,7 +11,6 @@
   const originalNodes = [...list.childNodes];
   let pagefind = null;
   let requestNumber = 0;
-  let fallback = false;
 
   function restoreList() {
     list.replaceChildren(...originalNodes);
@@ -22,7 +21,6 @@
   }
 
   function localFallback(query) {
-    fallback = true;
     const cards = [...list.querySelectorAll(":scope > a")];
     let visible = 0;
     cards.forEach(card => {
@@ -49,7 +47,6 @@
     const query = input.value.trim();
     const currentRequest = ++requestNumber;
     if (!query) {
-      fallback = false;
       restoreList();
       return;
     }
@@ -83,7 +80,6 @@
       status.textContent = isUrdu
         ? cards.length + " نتائج"
         : cards.length + " results";
-      fallback = false;
     } catch (error) {
       if (currentRequest !== requestNumber) return;
       restoreList();
@@ -99,7 +95,6 @@
   clear.addEventListener("click", () => {
     input.value = "";
     requestNumber++;
-    fallback = false;
     restoreList();
     input.focus();
   });
