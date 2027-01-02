@@ -28,6 +28,9 @@ jobs:
       - name: Prepare Cloudflare Pages payload within per-file size limits
         run: python3 .github/scripts/prepare-cloudflare-pages-deploy.py
 
+      - name: Build bilingual full-site search index
+        run: npx --yes pagefind@1.6.0 --site . --exclude-selectors 'header, nav, footer, script, style, .site-search'
+
       - name: Resolve the configured Cloudflare production branch
         id: cloudflare-production
         shell: bash
