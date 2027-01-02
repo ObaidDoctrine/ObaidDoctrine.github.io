@@ -279,7 +279,15 @@
     });
   }
 
+  function updateCopyrightYears() {
+    const currentYear = String(new Date().getFullYear());
+    document.querySelectorAll(".copyright").forEach(element => {
+      element.textContent = element.textContent.replace(/\\b(?:19|20)\\d{2}\\b/, currentYear);
+    });
+  }
+
   function init() {
+    updateCopyrightYears();
     initLanguageSwitch();
     document.querySelectorAll(".site-header").forEach(header => {
       const details = header.querySelector(":scope > details.mobile");
