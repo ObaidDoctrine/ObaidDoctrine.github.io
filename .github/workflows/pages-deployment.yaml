@@ -273,6 +273,25 @@ jobs:
           done
 
 
+  validate-pagefind-search:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    name: Validate bilingual Pagefind search (no deployment)
+    steps:
+      - name: Checkout the exact PR commit
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+
+      - name: Build bilingual full-site search index
+        run: npx --yes pagefind@1.6.0 --site . --exclude-selectors 'header, nav, footer, script, style, .site-search'
+
+      - name: Verify English and Urdu search indexes
+        run: python3 scripts/check-pagefind-index.py
+
   validate-deployment-safety:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
